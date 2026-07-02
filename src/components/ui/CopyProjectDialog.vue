@@ -137,14 +137,10 @@
           </div>
 
           <!-- Progress bar -->
-          <div
-            v-if="submitting"
-            class="progress-container q-pa-sm bg-primary-light border-rounded border-primary-light q-mb-sm"
-          >
+          <div v-if="submitting" class="q-mb-md">
             <div
-              class="row justify-between text-caption text-primary text-weight-bold q-mb-xs"
+              class="row justify-end text-caption text-primary text-weight-bold q-mb-xs"
             >
-              <span>{{ $gettext('Copying...') }}</span>
               <span>{{ progressLabel }}</span>
             </div>
             <q-linear-progress
@@ -551,14 +547,6 @@ watch(
 
 [data-theme='dark'] .item-row:hover {
   background: rgba(255, 255, 255, 0.06);
-}
-
-.bg-primary-light {
-  background-color: rgba(var(--brand-primary-rgb), 0.05);
-}
-
-.border-primary-light {
-  border: 1px solid rgba(var(--brand-primary-rgb), 0.12);
 }
 
 .premium-progress {
