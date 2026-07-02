@@ -22,32 +22,32 @@ msgstr ""
 msgid "Please login again"
 msgstr ""
 
-#: src/boot/axios.js:125
+#: src/boot/axios.js:132
 msgid "Internal Server Error"
 msgstr ""
 
-#: src/boot/axios.js:126
+#: src/boot/axios.js:133
 msgid "Please try again later"
 msgstr ""
 
-#: src/boot/axios.js:134
+#: src/boot/axios.js:141
 msgid "An unexpected error occurred"
 msgstr ""
 
-#: src/boot/axios.js:140
+#: src/boot/axios.js:147
 msgid "The server returned an HTML error page."
 msgstr ""
 
-#: src/boot/axios.js:153
+#: src/boot/axios.js:160
 #: src/pages/data/errors/results/detail.vue:121
 msgid "Error"
 msgstr ""
 
-#: src/boot/axios.js:163
+#: src/boot/axios.js:170
 msgid "Network Error"
 msgstr ""
 
-#: src/boot/axios.js:164
+#: src/boot/axios.js:171
 msgid "Unable to connect to the server. Please check your connection."
 msgstr ""
 
@@ -183,12 +183,12 @@ msgstr ""
 #: src/pages/golden-images/flavours/results/list.vue:96
 #: src/pages/golden-images/releases/results/list.vue:74
 #: src/pages/release/applications/results/detail.vue:27
-#: src/pages/release/applications/results/list.vue:94
+#: src/pages/release/applications/results/list.vue:99
 #: src/pages/release/categories/results/detail.vue:37
 #: src/pages/release/categories/results/list.vue:61
-#: src/pages/release/deployments/results/list.vue:162
+#: src/pages/release/deployments/results/list.vue:168
 #: src/pages/release/package-sets/results/detail.vue:25
-#: src/pages/release/package-sets/results/list.vue:103
+#: src/pages/release/package-sets/results/list.vue:108
 #: src/pages/release/packages/results/detail.vue:235
 #: src/pages/release/stores/results/detail.vue:59
 #: src/pages/release/stores/results/list.vue:70
@@ -274,7 +274,7 @@ msgstr ""
 #: src/pages/devices/devices/results/list.vue:68
 #: src/pages/devices/devices/results/list.vue:71
 #: src/pages/devices/drivers/results/detail.vue:160
-#: src/pages/devices/drivers/results/list.vue:122
+#: src/pages/devices/drivers/results/list.vue:127
 #: src/pages/devices/logical-devices/results/detail.vue:135
 #: src/pages/devices/logical-devices/results/list.vue:62
 #: src/pages/devices/manufacturers/results/detail.vue:51
@@ -343,7 +343,7 @@ msgstr ""
 
 #: src/components/computer/HardwareResume.vue:107
 #: src/components/computer/Identity.vue:54
-#: src/components/ui/CopyProjectDialog.vue:171
+#: src/components/ui/CopyProjectDialog.vue:179
 #: src/components/ui/ItemDetail.vue:128
 #: src/components/ui/ItemDetail.vue:133
 #: src/pages/configuration/projects/results/list.vue:187
@@ -359,8 +359,8 @@ msgstr ""
 #: src/composables/dataGrid/dataOperations.js:87
 #: src/pages/configuration/user-profiles/results/detail.vue:454
 #: src/pages/golden-images/builds/results/detail.vue:373
-#: src/pages/golden-images/builds/results/list.vue:148
-#: src/pages/golden-images/builds/results/list.vue:176
+#: src/pages/golden-images/builds/results/list.vue:149
+#: src/pages/golden-images/builds/results/list.vue:177
 #: src/pages/golden-images/releases/results/detail.vue:290
 #: src/pages/golden-images/releases/results/detail.vue:322
 msgid "Cancel"
@@ -431,7 +431,7 @@ msgstr ""
 #: src/pages/data/computers/results/events.vue:563
 #: src/pages/data/status-logs/results/list.vue:83
 #: src/pages/golden-images/builds/results/detail.vue:71
-#: src/pages/golden-images/builds/results/list.vue:275
+#: src/pages/golden-images/builds/results/list.vue:276
 #: src/pages/golden-images/releases/results/detail.vue:389
 msgid "Status"
 msgstr ""
@@ -734,8 +734,8 @@ msgstr ""
 #: src/pages/devices/devices/results/detail.vue:133
 #: src/pages/devices/models/results/detail.vue:94
 #: src/pages/golden-images/builds/results/detail.vue:191
-#: src/pages/golden-images/builds/results/list.vue:104
-#: src/pages/golden-images/builds/results/list.vue:143
+#: src/pages/golden-images/builds/results/list.vue:105
+#: src/pages/golden-images/builds/results/list.vue:144
 #: src/pages/golden-images/releases/results/detail.vue:196
 #: src/pages/golden-images/releases/results/detail.vue:285
 #: src/pages/release/applications/results/detail.vue:159
@@ -796,7 +796,7 @@ msgstr ""
 #: src/pages/data/packages-history/results/list.vue:122
 #: src/pages/data/syncs/results/list.vue:128
 #: src/pages/devices/drivers/results/detail.vue:68
-#: src/pages/devices/drivers/results/list.vue:156
+#: src/pages/devices/drivers/results/list.vue:161
 #: src/pages/devices/models/results/detail.vue:104
 #: src/pages/golden-images/configs/results/detail.vue:28
 #: src/pages/golden-images/configs/results/detail.vue:40
@@ -804,9 +804,9 @@ msgstr ""
 #: src/pages/golden-images/flavours/results/list.vue:18
 #: src/pages/golden-images/releases/results/list.vue:18
 #: src/pages/release/applications/results/detail.vue:169
-#: src/pages/release/deployments/results/list.vue:176
+#: src/pages/release/deployments/results/list.vue:182
 #: src/pages/release/package-sets/results/detail.vue:44
-#: src/pages/release/package-sets/results/list.vue:117
+#: src/pages/release/package-sets/results/list.vue:122
 #: src/pages/release/packages/results/detail.vue:65
 #: src/pages/release/packages/results/list.vue:105
 #: src/pages/release/stores/results/detail.vue:46
@@ -844,7 +844,7 @@ msgstr ""
 #: src/components/computer/Telemetry.vue:198
 #: src/components/computer/Telemetry.vue:264
 #: src/pages/devices/models/index.vue:121
-#: src/pages/release/applications/index.vue:173
+#: src/pages/release/applications/index.vue:182
 msgid "Total"
 msgstr ""
 
@@ -999,7 +999,7 @@ msgstr ""
 #: src/components/deployment/Info.vue:25
 #: src/components/deployment/Info.vue:43
 #: src/components/ui/CopyProjectDialog.vue:48
-#: src/components/ui/CopyProjectDialog.vue:129
+#: src/components/ui/CopyProjectDialog.vue:141
 #: src/components/ui/DetailViewTemplate.vue:28
 #: src/pages/configuration/attribute-sets/results/detail.vue:27
 #: src/pages/configuration/domains/results/detail.vue:74
@@ -1108,7 +1108,7 @@ msgstr ""
 #: src/pages/data/computers/replacement.vue:36
 #: src/pages/data/computers/softwareCompare.vue:11
 #: src/pages/devices/devices/replacement.vue:36
-#: src/pages/release/deployments/results/list.vue:198
+#: src/pages/release/deployments/results/list.vue:204
 msgid "Source"
 msgstr ""
 
@@ -1151,14 +1151,14 @@ msgid "Frozen?"
 msgstr ""
 
 #: src/components/deployment/Packages.vue:196
-#: src/pages/release/deployments/results/list.vue:205
-#: src/pages/release/deployments/results/list.vue:284
+#: src/pages/release/deployments/results/list.vue:211
+#: src/pages/release/deployments/results/list.vue:290
 msgid "Internal"
 msgstr ""
 
 #: src/components/deployment/Packages.vue:200
-#: src/pages/release/deployments/results/list.vue:206
-#: src/pages/release/deployments/results/list.vue:285
+#: src/pages/release/deployments/results/list.vue:212
+#: src/pages/release/deployments/results/list.vue:291
 msgid "External"
 msgstr ""
 
@@ -1169,7 +1169,7 @@ msgstr ""
 #: src/components/deployment/Schedule.vue:19
 #: src/pages/data/computers/results/events.vue:393
 #: src/pages/data/syncs/results/list.vue:82
-#: src/pages/release/deployments/results/list.vue:224
+#: src/pages/release/deployments/results/list.vue:230
 msgid "Start Date"
 msgstr ""
 
@@ -1177,7 +1177,7 @@ msgstr ""
 #: src/components/deployment/Timeline.vue:28
 #: src/components/deployment/Timeline.vue:46
 #: src/pages/configuration/schedules/results/detail.vue:140
-#: src/pages/release/deployments/results/list.vue:232
+#: src/pages/release/deployments/results/list.vue:238
 msgid "Schedule"
 msgstr ""
 
@@ -1361,7 +1361,7 @@ msgstr ""
 
 #: src/components/ui/AppMenu.vue:315
 #: src/pages/devices/drivers/results/detail.vue:164
-#: src/pages/devices/drivers/results/list.vue:118
+#: src/pages/devices/drivers/results/list.vue:123
 #: src/pages/devices/models/results/detail.vue:82
 msgid "Drivers"
 msgstr ""
@@ -1489,16 +1489,16 @@ msgstr ""
 #: src/pages/configuration/schedules/results/list.vue:54
 #: src/pages/golden-images/builds/results/detail.vue:115
 #: src/pages/golden-images/releases/results/detail.vue:272
-#: src/pages/release/applications/index.vue:100
+#: src/pages/release/applications/index.vue:109
 #: src/pages/release/applications/results/detail.vue:256
-#: src/pages/release/applications/results/list.vue:88
+#: src/pages/release/applications/results/list.vue:93
 #: src/pages/release/categories/results/detail.vue:80
 #: src/pages/release/categories/results/list.vue:55
-#: src/pages/release/deployments/index.vue:131
+#: src/pages/release/deployments/index.vue:142
 #: src/pages/release/deployments/results/detail.vue:139
-#: src/pages/release/deployments/results/list.vue:156
+#: src/pages/release/deployments/results/list.vue:162
 #: src/pages/release/package-sets/results/detail.vue:182
-#: src/pages/release/package-sets/results/list.vue:97
+#: src/pages/release/package-sets/results/list.vue:102
 #: src/pages/release/packages/index.vue:57
 #: src/pages/release/packages/results/detail.vue:177
 #: src/pages/release/packages/results/information.vue:86
@@ -1512,9 +1512,9 @@ msgstr ""
 #: src/components/ui/AppMenu.vue:423
 #: src/components/ui/SearchBox.vue:111
 #: src/pages/data/computers/results/simulate.vue:172
-#: src/pages/release/deployments/index.vue:100
+#: src/pages/release/deployments/index.vue:111
 #: src/pages/release/deployments/results/detail.vue:143
-#: src/pages/release/deployments/results/list.vue:152
+#: src/pages/release/deployments/results/list.vue:158
 msgid "Deployments"
 msgstr ""
 
@@ -1543,17 +1543,17 @@ msgstr ""
 
 #: src/components/ui/AppMenu.vue:444
 #: src/pages/release/package-sets/results/detail.vue:186
-#: src/pages/release/package-sets/results/list.vue:93
+#: src/pages/release/package-sets/results/list.vue:98
 msgid "Package Sets"
 msgstr ""
 
 #: src/components/ui/AppMenu.vue:450
 #: src/components/ui/SearchBox.vue:123
 #: src/pages/configuration/policies/results/detail.vue:138
-#: src/pages/release/applications/index.vue:88
-#: src/pages/release/applications/index.vue:164
+#: src/pages/release/applications/index.vue:97
+#: src/pages/release/applications/index.vue:173
 #: src/pages/release/applications/results/detail.vue:260
-#: src/pages/release/applications/results/list.vue:84
+#: src/pages/release/applications/results/list.vue:89
 msgid "Applications"
 msgstr ""
 
@@ -1572,7 +1572,7 @@ msgstr ""
 #: src/components/ui/AppMenu.vue:470
 #: src/pages/golden-images/builds/index.vue:147
 #: src/pages/golden-images/builds/results/detail.vue:399
-#: src/pages/golden-images/builds/results/list.vue:264
+#: src/pages/golden-images/builds/results/list.vue:265
 #: src/pages/golden-images/configs/index.vue:58
 #: src/pages/golden-images/configs/results/detail.vue:253
 #: src/pages/golden-images/configs/results/list.vue:82
@@ -1611,8 +1611,8 @@ msgstr ""
 #: src/components/ui/AppMenu.vue:489
 #: src/pages/golden-images/builds/index.vue:134
 #: src/pages/golden-images/builds/results/detail.vue:403
-#: src/pages/golden-images/builds/results/list.vue:260
 #: src/pages/golden-images/builds/results/list.vue:261
+#: src/pages/golden-images/builds/results/list.vue:262
 msgid "Builds"
 msgstr ""
 
@@ -1713,36 +1713,32 @@ msgstr ""
 msgid "No items found in source project."
 msgstr ""
 
-#: src/components/ui/CopyProjectDialog.vue:85
+#: src/components/ui/CopyProjectDialog.vue:97
 #: src/composables/dataGrid/useTableAccessibility.js:25
 msgid "Select All"
 msgstr ""
 
-#: src/components/ui/CopyProjectDialog.vue:114
+#: src/components/ui/CopyProjectDialog.vue:126
 msgid "Destination Project"
 msgstr ""
 
-#: src/components/ui/CopyProjectDialog.vue:132
+#: src/components/ui/CopyProjectDialog.vue:144
 msgid "Destination project must be different from source project"
 msgstr ""
 
-#: src/components/ui/CopyProjectDialog.vue:147
-msgid "Copying..."
-msgstr ""
-
-#: src/components/ui/CopyProjectDialog.vue:384
+#: src/components/ui/CopyProjectDialog.vue:397
 msgid "%{count} items copied successfully."
 msgstr ""
 
-#: src/components/ui/CopyProjectDialog.vue:393
+#: src/components/ui/CopyProjectDialog.vue:406
 msgid "Skipped (already existed in target): %{names}"
 msgstr ""
 
-#: src/components/ui/CopyProjectDialog.vue:402
+#: src/components/ui/CopyProjectDialog.vue:415
 msgid "All selected items already existed in the destination project."
 msgstr ""
 
-#: src/components/ui/CopyProjectDialog.vue:411
+#: src/components/ui/CopyProjectDialog.vue:424
 msgid "Failed to copy %{count} items. Errors: %{errors}"
 msgstr ""
 
@@ -1806,7 +1802,7 @@ msgstr[1] ""
 
 #: src/components/ui/RemoveDialog.vue:54
 #: src/composables/dataGrid/dataOperations.js:67
-#: src/pages/golden-images/builds/results/list.vue:140
+#: src/pages/golden-images/builds/results/list.vue:141
 #: src/pages/golden-images/releases/results/detail.vue:282
 msgid "Are you sure you want to remove this item?"
 msgstr ""
@@ -1949,7 +1945,7 @@ msgstr ""
 #: src/pages/data/computers/results/hardware.vue:299
 #: src/pages/data/computers/results/label.vue:166
 #: src/pages/data/computers/results/simulate.vue:460
-#: src/pages/golden-images/builds/results/detail.vue:407
+#: src/pages/golden-images/builds/results/detail.vue:408
 #: src/pages/release/packages/results/information.vue:95
 msgid "Results"
 msgstr ""
@@ -2113,22 +2109,22 @@ msgstr ""
 #: src/pages/devices/devices/results/list.vue:99
 #: src/pages/devices/devices/results/list.vue:113
 #: src/pages/devices/devices/results/list.vue:127
-#: src/pages/devices/drivers/results/list.vue:147
-#: src/pages/devices/drivers/results/list.vue:161
-#: src/pages/devices/drivers/results/list.vue:175
+#: src/pages/devices/drivers/results/list.vue:152
+#: src/pages/devices/drivers/results/list.vue:166
+#: src/pages/devices/drivers/results/list.vue:180
 #: src/pages/devices/logical-devices/results/list.vue:96
 #: src/pages/devices/models/results/list.vue:79
 #: src/pages/devices/models/results/list.vue:92
-#: src/pages/release/applications/results/list.vue:108
-#: src/pages/release/applications/results/list.vue:121
-#: src/pages/release/applications/results/list.vue:134
-#: src/pages/release/deployments/results/list.vue:180
-#: src/pages/release/deployments/results/list.vue:193
-#: src/pages/release/deployments/results/list.vue:202
-#: src/pages/release/deployments/results/list.vue:215
-#: src/pages/release/deployments/results/list.vue:236
-#: src/pages/release/package-sets/results/list.vue:121
-#: src/pages/release/package-sets/results/list.vue:135
+#: src/pages/release/applications/results/list.vue:113
+#: src/pages/release/applications/results/list.vue:126
+#: src/pages/release/applications/results/list.vue:139
+#: src/pages/release/deployments/results/list.vue:186
+#: src/pages/release/deployments/results/list.vue:199
+#: src/pages/release/deployments/results/list.vue:208
+#: src/pages/release/deployments/results/list.vue:221
+#: src/pages/release/deployments/results/list.vue:242
+#: src/pages/release/package-sets/results/list.vue:126
+#: src/pages/release/package-sets/results/list.vue:140
 #: src/pages/release/packages/results/list.vue:109
 #: src/pages/release/packages/results/list.vue:123
 #: src/pages/release/stores/results/list.vue:84
@@ -2157,7 +2153,7 @@ msgid "This browser does not implement clipboard reading"
 msgstr ""
 
 #: src/composables/dataGrid/dataOperations.js:58
-#: src/pages/golden-images/builds/results/list.vue:154
+#: src/pages/golden-images/builds/results/list.vue:155
 #: src/pages/golden-images/releases/results/detail.vue:296
 msgid "Item deleted!"
 msgstr ""
@@ -2443,31 +2439,31 @@ msgid "Unsubscribed"
 msgstr ""
 
 #: src/composables/element.js:262
-#: src/pages/golden-images/builds/results/detail.vue:649
-#: src/pages/golden-images/builds/results/list.vue:249
+#: src/pages/golden-images/builds/results/detail.vue:650
+#: src/pages/golden-images/builds/results/list.vue:250
 #: src/pages/golden-images/releases/results/detail.vue:509
 msgid "Queued"
 msgstr ""
 
 #: src/composables/element.js:263
-#: src/pages/golden-images/builds/results/detail.vue:650
-#: src/pages/golden-images/builds/results/list.vue:250
+#: src/pages/golden-images/builds/results/detail.vue:651
+#: src/pages/golden-images/builds/results/list.vue:251
 #: src/pages/golden-images/releases/results/detail.vue:510
 msgid "Running"
 msgstr ""
 
 #: src/composables/element.js:264
 #: src/pages/golden-images/builds/index.vue:66
-#: src/pages/golden-images/builds/results/detail.vue:652
-#: src/pages/golden-images/builds/results/list.vue:251
+#: src/pages/golden-images/builds/results/detail.vue:653
+#: src/pages/golden-images/builds/results/list.vue:252
 #: src/pages/golden-images/releases/results/detail.vue:511
 msgid "Completed"
 msgstr ""
 
 #: src/composables/element.js:265
-#: src/pages/golden-images/builds/results/detail.vue:653
-#: src/pages/golden-images/builds/results/list.vue:252
+#: src/pages/golden-images/builds/results/detail.vue:654
 #: src/pages/golden-images/builds/results/list.vue:253
+#: src/pages/golden-images/builds/results/list.vue:254
 #: src/pages/golden-images/releases/results/detail.vue:512
 #: src/pages/golden-images/releases/results/detail.vue:513
 msgid "Failed"
@@ -2528,10 +2524,10 @@ msgstr ""
 #: src/pages/golden-images/flavours/index.vue:53
 #: src/pages/golden-images/flavours/results/detail.vue:259
 #: src/pages/golden-images/releases/results/detail.vue:368
-#: src/pages/release/applications/index.vue:95
+#: src/pages/release/applications/index.vue:104
 #: src/pages/release/applications/results/detail.vue:251
 #: src/pages/release/categories/results/detail.vue:75
-#: src/pages/release/deployments/index.vue:126
+#: src/pages/release/deployments/index.vue:137
 #: src/pages/release/deployments/results/detail.vue:134
 #: src/pages/release/package-sets/results/detail.vue:177
 #: src/pages/release/packages/index.vue:52
@@ -2568,7 +2564,7 @@ msgstr ""
 #: src/pages/configuration/scopes/results/detail.vue:43
 #: src/pages/configuration/scopes/results/list.vue:70
 #: src/pages/configuration/user-profiles/results/detail.vue:273
-#: src/pages/release/deployments/results/list.vue:189
+#: src/pages/release/deployments/results/list.vue:195
 msgid "Domain"
 msgstr ""
 
@@ -2601,7 +2597,7 @@ msgstr ""
 #: src/pages/golden-images/releases/results/list.vue:94
 #: src/pages/release/applications/results/detail.vue:122
 #: src/pages/release/package-sets/results/detail.vue:122
-#: src/pages/release/package-sets/results/list.vue:140
+#: src/pages/release/package-sets/results/list.vue:145
 #: src/pages/release/tags/results/detail.vue:56
 #: src/pages/release/tags/results/list.vue:79
 msgid "Description"
@@ -2702,16 +2698,16 @@ msgstr ""
 #: src/pages/devices/connections/results/list.vue:72
 #: src/pages/devices/device-types/results/list.vue:80
 #: src/pages/devices/devices/results/list.vue:81
-#: src/pages/devices/drivers/results/list.vue:133
+#: src/pages/devices/drivers/results/list.vue:138
 #: src/pages/devices/logical-devices/results/list.vue:82
 #: src/pages/devices/manufacturers/results/list.vue:65
 #: src/pages/devices/models/results/list.vue:65
 #: src/pages/golden-images/flavours/results/list.vue:101
 #: src/pages/golden-images/releases/results/list.vue:79
-#: src/pages/release/applications/results/list.vue:99
+#: src/pages/release/applications/results/list.vue:104
 #: src/pages/release/categories/results/list.vue:66
-#: src/pages/release/deployments/results/list.vue:167
-#: src/pages/release/package-sets/results/list.vue:108
+#: src/pages/release/deployments/results/list.vue:173
+#: src/pages/release/package-sets/results/list.vue:113
 #: src/pages/release/packages/results/list.vue:96
 #: src/pages/release/stores/results/list.vue:75
 #: src/pages/release/tags/results/list.vue:74
@@ -2729,7 +2725,7 @@ msgstr ""
 #: src/pages/configuration/user-profiles/results/list.vue:132
 #: src/pages/data/computers/results/hardware.vue:95
 #: src/pages/golden-images/flavours/results/list.vue:116
-#: src/pages/release/deployments/results/list.vue:211
+#: src/pages/release/deployments/results/list.vue:217
 msgid "Enabled"
 msgstr ""
 
@@ -2747,7 +2743,7 @@ msgstr ""
 #: src/pages/data/faults/results/list.vue:108
 #: src/pages/data/notifications/results/list.vue:51
 #: src/pages/data/syncs/results/list.vue:144
-#: src/pages/release/deployments/results/list.vue:218
+#: src/pages/release/deployments/results/list.vue:224
 msgid "Yes"
 msgstr ""
 
@@ -2765,7 +2761,7 @@ msgstr ""
 #: src/pages/data/faults/results/list.vue:109
 #: src/pages/data/notifications/results/list.vue:52
 #: src/pages/data/syncs/results/list.vue:145
-#: src/pages/release/deployments/results/list.vue:219
+#: src/pages/release/deployments/results/list.vue:225
 msgid "No"
 msgstr ""
 
@@ -3702,7 +3698,7 @@ msgstr ""
 #: src/pages/devices/capabilities/results/detail.vue:50
 #: src/pages/devices/devices/results/detail.vue:143
 #: src/pages/devices/drivers/results/detail.vue:82
-#: src/pages/devices/drivers/results/list.vue:170
+#: src/pages/devices/drivers/results/list.vue:175
 #: src/pages/devices/logical-devices/results/detail.vue:58
 #: src/pages/devices/logical-devices/results/list.vue:91
 #: src/pages/devices/models/results/detail.vue:116
@@ -3791,7 +3787,7 @@ msgstr ""
 #: src/pages/devices/devices/results/detail.vue:46
 #: src/pages/devices/devices/results/list.vue:94
 #: src/pages/devices/drivers/results/detail.vue:33
-#: src/pages/devices/drivers/results/list.vue:142
+#: src/pages/devices/drivers/results/list.vue:147
 #: src/pages/devices/models/results/detail.vue:173
 msgid "Model"
 msgstr ""
@@ -3827,27 +3823,27 @@ msgid "Add Capability"
 msgstr ""
 
 #: src/pages/devices/drivers/results/detail.vue:130
-#: src/pages/devices/drivers/results/list.vue:128
+#: src/pages/devices/drivers/results/list.vue:133
 msgid "Driver"
 msgstr ""
 
-#: src/pages/devices/drivers/results/list.vue:19
+#: src/pages/devices/drivers/results/list.vue:20
 msgid "Copy Drivers"
 msgstr ""
 
-#: src/pages/devices/drivers/results/list.vue:40
+#: src/pages/devices/drivers/results/list.vue:41
 msgid "Copy Drivers to Project"
 msgstr ""
 
-#: src/pages/devices/drivers/results/list.vue:41
+#: src/pages/devices/drivers/results/list.vue:42
 msgid "Drivers to Copy"
 msgstr ""
 
-#: src/pages/devices/drivers/results/list.vue:69
+#: src/pages/devices/drivers/results/list.vue:74
 msgid "Unnamed"
 msgstr ""
 
-#: src/pages/devices/drivers/results/list.vue:119
+#: src/pages/devices/drivers/results/list.vue:124
 msgid "Drivers List"
 msgstr ""
 
@@ -3944,14 +3940,15 @@ msgid "Builds / Status"
 msgstr ""
 
 #: src/pages/golden-images/builds/results/detail.vue:6
-#: src/pages/golden-images/builds/results/detail.vue:429
+#: src/pages/golden-images/builds/results/detail.vue:430
+#: src/pages/golden-images/builds/results/detail.vue:432
 msgid "Build"
 msgstr ""
 
 #: src/pages/golden-images/builds/results/detail.vue:27
 #: src/pages/golden-images/builds/results/detail.vue:369
-#: src/pages/golden-images/builds/results/list.vue:81
-#: src/pages/golden-images/builds/results/list.vue:172
+#: src/pages/golden-images/builds/results/list.vue:82
+#: src/pages/golden-images/builds/results/list.vue:173
 #: src/pages/golden-images/releases/results/detail.vue:154
 #: src/pages/golden-images/releases/results/detail.vue:318
 msgid "Publish"
@@ -3959,20 +3956,20 @@ msgstr ""
 
 #: src/pages/golden-images/builds/results/detail.vue:36
 #: src/pages/golden-images/builds/results/detail.vue:369
-#: src/pages/golden-images/builds/results/list.vue:93
-#: src/pages/golden-images/builds/results/list.vue:172
+#: src/pages/golden-images/builds/results/list.vue:94
+#: src/pages/golden-images/builds/results/list.vue:173
 #: src/pages/golden-images/releases/results/detail.vue:168
 #: src/pages/golden-images/releases/results/detail.vue:318
 msgid "Unpublish"
 msgstr ""
 
 #: src/pages/golden-images/builds/results/detail.vue:47
-#: src/pages/golden-images/builds/results/list.vue:58
+#: src/pages/golden-images/builds/results/list.vue:59
 msgid "Download Image"
 msgstr ""
 
 #: src/pages/golden-images/builds/results/detail.vue:50
-#: src/pages/golden-images/builds/results/list.vue:69
+#: src/pages/golden-images/builds/results/list.vue:70
 msgid "Download Logs"
 msgstr ""
 
@@ -3994,13 +3991,13 @@ msgid "Task ID"
 msgstr ""
 
 #: src/pages/golden-images/builds/results/detail.vue:157
-#: src/pages/golden-images/builds/results/list.vue:280
+#: src/pages/golden-images/builds/results/list.vue:281
 #: src/pages/golden-images/releases/results/detail.vue:392
 msgid "Started At"
 msgstr ""
 
 #: src/pages/golden-images/builds/results/detail.vue:164
-#: src/pages/golden-images/builds/results/list.vue:285
+#: src/pages/golden-images/builds/results/list.vue:286
 msgid "Finished At"
 msgstr ""
 
@@ -4037,46 +4034,42 @@ msgid "Build deleted successfully."
 msgstr ""
 
 #: src/pages/golden-images/builds/results/detail.vue:362
-#: src/pages/golden-images/builds/results/list.vue:165
+#: src/pages/golden-images/builds/results/list.vue:166
 #: src/pages/golden-images/releases/results/detail.vue:311
 msgid "Are you sure you want to publish this build image?"
 msgstr ""
 
 #: src/pages/golden-images/builds/results/detail.vue:363
-#: src/pages/golden-images/builds/results/list.vue:166
+#: src/pages/golden-images/builds/results/list.vue:167
 #: src/pages/golden-images/releases/results/detail.vue:312
 msgid "Are you sure you want to unpublish this build image?"
 msgstr ""
 
 #: src/pages/golden-images/builds/results/detail.vue:382
-#: src/pages/golden-images/builds/results/list.vue:185
+#: src/pages/golden-images/builds/results/list.vue:186
 #: src/pages/golden-images/releases/results/detail.vue:331
 msgid "Build published successfully!"
 msgstr ""
 
 #: src/pages/golden-images/builds/results/detail.vue:383
-#: src/pages/golden-images/builds/results/list.vue:186
+#: src/pages/golden-images/builds/results/list.vue:187
 #: src/pages/golden-images/releases/results/detail.vue:332
 msgid "Build unpublished successfully!"
 msgstr ""
 
-#: src/pages/golden-images/builds/results/detail.vue:431
-msgid "Compilation"
-msgstr ""
-
-#: src/pages/golden-images/builds/results/detail.vue:651
+#: src/pages/golden-images/builds/results/detail.vue:652
 msgid "Building"
 msgstr ""
 
-#: src/pages/golden-images/builds/results/detail.vue:654
+#: src/pages/golden-images/builds/results/detail.vue:655
 msgid "Cancelled"
 msgstr ""
 
-#: src/pages/golden-images/builds/results/detail.vue:655
+#: src/pages/golden-images/builds/results/detail.vue:656
 msgid "Fetching"
 msgstr ""
 
-#: src/pages/golden-images/builds/results/list.vue:199
+#: src/pages/golden-images/builds/results/list.vue:200
 msgid "No logs available for this build."
 msgstr ""
 
@@ -4286,35 +4279,35 @@ msgstr ""
 msgid "Please enter your credentials"
 msgstr ""
 
-#: src/pages/release/applications/index.vue:13
-#: src/pages/release/applications/results/list.vue:20
+#: src/pages/release/applications/index.vue:18
+#: src/pages/release/applications/results/list.vue:21
 msgid "Copy Applications"
 msgstr ""
 
-#: src/pages/release/applications/index.vue:23
+#: src/pages/release/applications/index.vue:28
 msgid "Applications / Category"
 msgstr ""
 
-#: src/pages/release/applications/index.vue:32
+#: src/pages/release/applications/index.vue:37
 msgid "Applications / Level"
 msgstr ""
 
-#: src/pages/release/applications/index.vue:43
+#: src/pages/release/applications/index.vue:48
 msgid "Applications / Project"
 msgstr ""
 
-#: src/pages/release/applications/index.vue:54
-#: src/pages/release/applications/results/list.vue:46
+#: src/pages/release/applications/index.vue:59
+#: src/pages/release/applications/results/list.vue:47
 msgid "Copy Applications to Project"
 msgstr ""
 
-#: src/pages/release/applications/index.vue:55
-#: src/pages/release/applications/results/list.vue:47
+#: src/pages/release/applications/index.vue:60
+#: src/pages/release/applications/results/list.vue:48
 msgid "Applications to Copy"
 msgstr ""
 
 #: src/pages/release/applications/results/detail.vue:39
-#: src/pages/release/applications/results/list.vue:130
+#: src/pages/release/applications/results/list.vue:135
 msgid "Category"
 msgstr ""
 
@@ -4323,12 +4316,12 @@ msgid "Add Application Category"
 msgstr ""
 
 #: src/pages/release/applications/results/detail.vue:52
-#: src/pages/release/applications/results/list.vue:117
+#: src/pages/release/applications/results/list.vue:122
 msgid "Level"
 msgstr ""
 
 #: src/pages/release/applications/results/detail.vue:66
-#: src/pages/release/applications/results/list.vue:104
+#: src/pages/release/applications/results/list.vue:109
 msgid "Score"
 msgstr ""
 
@@ -4360,7 +4353,7 @@ msgstr ""
 msgid "%{n} file(s) did not pass validation constraints"
 msgstr ""
 
-#: src/pages/release/applications/results/list.vue:85
+#: src/pages/release/applications/results/list.vue:90
 msgid "Applications List"
 msgstr ""
 
@@ -4377,36 +4370,41 @@ msgstr ""
 msgid "Application Categories List"
 msgstr ""
 
-#: src/pages/release/deployments/index.vue:13
-#: src/pages/release/deployments/results/list.vue:20
+#: src/pages/release/deployments/index.vue:18
+#: src/pages/release/deployments/results/list.vue:21
 msgid "Copy Deployments"
 msgstr ""
 
-#: src/pages/release/deployments/index.vue:23
+#: src/pages/release/deployments/index.vue:28
 msgid "Enabled Deployments"
 msgstr ""
 
-#: src/pages/release/deployments/index.vue:32
+#: src/pages/release/deployments/index.vue:37
 msgid "Deployments / Enabled"
 msgstr ""
 
-#: src/pages/release/deployments/index.vue:41
+#: src/pages/release/deployments/index.vue:46
 msgid "Deployments / Schedule"
 msgstr ""
 
-#: src/pages/release/deployments/index.vue:53
-#: src/pages/release/deployments/results/list.vue:74
+#: src/pages/release/deployments/index.vue:58
+#: src/pages/release/deployments/results/list.vue:75
 msgid "Copy Deployments to Project"
 msgstr ""
 
-#: src/pages/release/deployments/index.vue:54
-#: src/pages/release/deployments/results/list.vue:75
+#: src/pages/release/deployments/index.vue:59
+#: src/pages/release/deployments/results/list.vue:76
 msgid "Deployments to Copy"
+msgstr ""
+
+#: src/pages/release/deployments/index.vue:63
+#: src/pages/release/deployments/results/list.vue:80
+msgid "Only internal deployments without a schedule are shown. External deployments are tied to the source OS repositories, and scheduled deployments have temporal logic that cannot be transferred."
 msgstr ""
 
 #: src/pages/release/deployments/results/detail.vue:22
 #: src/pages/release/deployments/results/detail.vue:26
-#: src/pages/release/deployments/results/list.vue:32
+#: src/pages/release/deployments/results/list.vue:33
 msgid "Regenerate Metadata"
 msgstr ""
 
@@ -4418,15 +4416,15 @@ msgstr ""
 msgid "Made"
 msgstr ""
 
-#: src/pages/release/deployments/results/list.vue:39
+#: src/pages/release/deployments/results/list.vue:40
 msgid "Auto Restart"
 msgstr ""
 
-#: src/pages/release/deployments/results/list.vue:49
+#: src/pages/release/deployments/results/list.vue:50
 msgid "Frozen"
 msgstr ""
 
-#: src/pages/release/deployments/results/list.vue:153
+#: src/pages/release/deployments/results/list.vue:159
 msgid "Deployments List"
 msgstr ""
 
@@ -4437,7 +4435,7 @@ msgid "Project / Store"
 msgstr ""
 
 #: src/pages/release/package-sets/results/detail.vue:52
-#: src/pages/release/package-sets/results/list.vue:130
+#: src/pages/release/package-sets/results/list.vue:135
 #: src/pages/release/packages/results/detail.vue:88
 #: src/pages/release/packages/results/list.vue:118
 #: src/pages/release/stores/results/detail.vue:89
@@ -4452,19 +4450,19 @@ msgstr ""
 msgid "Package Set"
 msgstr ""
 
-#: src/pages/release/package-sets/results/list.vue:20
+#: src/pages/release/package-sets/results/list.vue:21
 msgid "Copy Package Sets"
 msgstr ""
 
-#: src/pages/release/package-sets/results/list.vue:29
+#: src/pages/release/package-sets/results/list.vue:30
 msgid "Copy Package Sets to Project"
 msgstr ""
 
-#: src/pages/release/package-sets/results/list.vue:30
+#: src/pages/release/package-sets/results/list.vue:31
 msgid "Package Sets to Copy"
 msgstr ""
 
-#: src/pages/release/package-sets/results/list.vue:94
+#: src/pages/release/package-sets/results/list.vue:99
 msgid "Package Sets List"
 msgstr ""
 
