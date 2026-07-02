@@ -189,7 +189,7 @@ msgstr "Vista de datos"
 #: src/pages/release/applications/results/list.vue:99
 #: src/pages/release/categories/results/detail.vue:37
 #: src/pages/release/categories/results/list.vue:61
-#: src/pages/release/deployments/results/list.vue:168
+#: src/pages/release/deployments/results/list.vue:172
 #: src/pages/release/package-sets/results/detail.vue:25
 #: src/pages/release/package-sets/results/list.vue:108
 #: src/pages/release/packages/results/detail.vue:235
@@ -339,7 +339,7 @@ msgstr "Sen data"
 
 #: src/components/computer/HardwareResume.vue:107
 #: src/components/computer/Identity.vue:54
-#: src/components/ui/CopyProjectDialog.vue:179
+#: src/components/ui/CopyProjectDialog.vue:178
 #: src/components/ui/ItemDetail.vue:128 src/components/ui/ItemDetail.vue:133
 #: src/pages/configuration/projects/results/list.vue:187
 msgid "Save"
@@ -720,8 +720,8 @@ msgstr "Copia"
 
 #: src/components/computer/Software.vue:84
 #: src/components/computer/Software.vue:210
-#: src/components/computer/Software.vue:295
-#: src/components/ui/ItemDetail.vue:81 src/components/ui/RemoveDialog.vue:21
+#: src/components/computer/Software.vue:295 src/components/ui/ItemDetail.vue:81
+#: src/components/ui/RemoveDialog.vue:21
 #: src/components/ui/TableRowActions.vue:77
 #: src/components/ui/TableRowActions.vue:79
 #: src/composables/dataGrid/dataOperations.js:82
@@ -798,7 +798,7 @@ msgstr "Plataforma"
 #: src/pages/golden-images/flavours/results/list.vue:18
 #: src/pages/golden-images/releases/results/list.vue:18
 #: src/pages/release/applications/results/detail.vue:169
-#: src/pages/release/deployments/results/list.vue:182
+#: src/pages/release/deployments/results/list.vue:186
 #: src/pages/release/package-sets/results/detail.vue:44
 #: src/pages/release/package-sets/results/list.vue:122
 #: src/pages/release/packages/results/detail.vue:65
@@ -985,7 +985,7 @@ msgstr "¿Activado?"
 
 #: src/components/deployment/Info.vue:25 src/components/deployment/Info.vue:43
 #: src/components/ui/CopyProjectDialog.vue:48
-#: src/components/ui/CopyProjectDialog.vue:141
+#: src/components/ui/CopyProjectDialog.vue:140
 #: src/components/ui/DetailViewTemplate.vue:28
 #: src/pages/configuration/attribute-sets/results/detail.vue:27
 #: src/pages/configuration/domains/results/detail.vue:74
@@ -1093,7 +1093,7 @@ msgstr "Que (paquetes)"
 #: src/pages/data/computers/replacement.vue:36
 #: src/pages/data/computers/softwareCompare.vue:11
 #: src/pages/devices/devices/replacement.vue:36
-#: src/pages/release/deployments/results/list.vue:204
+#: src/pages/release/deployments/results/list.vue:208
 msgid "Source"
 msgstr "Fonte"
 
@@ -1136,14 +1136,14 @@ msgid "Frozen?"
 msgstr "¿Conxelado?"
 
 #: src/components/deployment/Packages.vue:196
-#: src/pages/release/deployments/results/list.vue:211
-#: src/pages/release/deployments/results/list.vue:290
+#: src/pages/release/deployments/results/list.vue:215
+#: src/pages/release/deployments/results/list.vue:294
 msgid "Internal"
 msgstr "Interno"
 
 #: src/components/deployment/Packages.vue:200
-#: src/pages/release/deployments/results/list.vue:212
-#: src/pages/release/deployments/results/list.vue:291
+#: src/pages/release/deployments/results/list.vue:216
+#: src/pages/release/deployments/results/list.vue:295
 msgid "External"
 msgstr "Externo"
 
@@ -1154,7 +1154,7 @@ msgstr "Cando (programa)"
 #: src/components/deployment/Schedule.vue:19
 #: src/pages/data/computers/results/events.vue:393
 #: src/pages/data/syncs/results/list.vue:82
-#: src/pages/release/deployments/results/list.vue:230
+#: src/pages/release/deployments/results/list.vue:234
 msgid "Start Date"
 msgstr "Data de inicio"
 
@@ -1162,7 +1162,7 @@ msgstr "Data de inicio"
 #: src/components/deployment/Timeline.vue:28
 #: src/components/deployment/Timeline.vue:46
 #: src/pages/configuration/schedules/results/detail.vue:140
-#: src/pages/release/deployments/results/list.vue:238
+#: src/pages/release/deployments/results/list.vue:242
 msgid "Schedule"
 msgstr "Horario"
 
@@ -1213,8 +1213,8 @@ msgstr "Ordenadores con algún erro"
 msgid "Pending"
 msgstr "Pendente"
 
-#: src/components/deployment/Timeline.vue:135
-#: src/components/ui/AppMenu.vue:502 src/components/ui/SearchBox.vue:93
+#: src/components/deployment/Timeline.vue:135 src/components/ui/AppMenu.vue:502
+#: src/components/ui/SearchBox.vue:93
 #: src/pages/data/attributes/results/list.vue:89
 #: src/pages/data/computers/index.vue:79
 #: src/pages/data/computers/results/detail.vue:324
@@ -1471,9 +1471,9 @@ msgstr "Substitución de dispositivos"
 #: src/pages/release/applications/results/list.vue:93
 #: src/pages/release/categories/results/detail.vue:80
 #: src/pages/release/categories/results/list.vue:55
-#: src/pages/release/deployments/index.vue:142
+#: src/pages/release/deployments/index.vue:146
 #: src/pages/release/deployments/results/detail.vue:139
-#: src/pages/release/deployments/results/list.vue:162
+#: src/pages/release/deployments/results/list.vue:166
 #: src/pages/release/package-sets/results/detail.vue:182
 #: src/pages/release/package-sets/results/list.vue:102
 #: src/pages/release/packages/index.vue:57
@@ -1488,9 +1488,9 @@ msgstr "Liberación"
 
 #: src/components/ui/AppMenu.vue:423 src/components/ui/SearchBox.vue:111
 #: src/pages/data/computers/results/simulate.vue:172
-#: src/pages/release/deployments/index.vue:111
+#: src/pages/release/deployments/index.vue:115
 #: src/pages/release/deployments/results/detail.vue:143
-#: src/pages/release/deployments/results/list.vue:158
+#: src/pages/release/deployments/results/list.vue:162
 msgid "Deployments"
 msgstr "Despregamentos"
 
@@ -1603,8 +1603,7 @@ msgstr "Compilacións (Builds)"
 #: src/pages/data/computers/softwareCompare.vue:166
 #: src/pages/data/errors/index.vue:84
 #: src/pages/data/errors/results/detail.vue:140
-#: src/pages/data/errors/results/list.vue:44
-#: src/pages/data/faults/index.vue:84
+#: src/pages/data/errors/results/list.vue:44 src/pages/data/faults/index.vue:84
 #: src/pages/data/faults/results/detail.vue:155
 #: src/pages/data/faults/results/list.vue:53
 #: src/pages/data/messages/results/list.vue:81
@@ -1618,8 +1617,7 @@ msgstr "Compilacións (Builds)"
 #: src/pages/data/status-logs/results/list.vue:52
 #: src/pages/data/syncs/index.vue:74 src/pages/data/syncs/results/list.vue:76
 #: src/pages/data/users/results/detail.vue:72
-#: src/pages/data/users/results/list.vue:36
-#: src/pages/release/tags/index.vue:57
+#: src/pages/data/users/results/list.vue:36 src/pages/release/tags/index.vue:57
 #: src/pages/release/tags/results/detail.vue:219
 #: src/pages/release/tags/results/list.vue:63
 msgid "Data"
@@ -1636,8 +1634,7 @@ msgstr "Substitución de ordenadores"
 msgid "Packages History"
 msgstr "Historial de paquetes"
 
-#: src/components/ui/AppMenu.vue:522
-#: src/pages/data/users/results/detail.vue:76
+#: src/components/ui/AppMenu.vue:522 src/pages/data/users/results/detail.vue:76
 #: src/pages/data/users/results/list.vue:32
 msgid "Users"
 msgstr "Usuarios"
@@ -1683,37 +1680,36 @@ msgstr "Proxecto fonte"
 msgid "No items found in source project."
 msgstr "Non se atoparon elementos no proxecto de orixe."
 
-#: src/components/ui/CopyProjectDialog.vue:97
+#: src/components/ui/CopyProjectDialog.vue:96
 #: src/composables/dataGrid/useTableAccessibility.js:25
 msgid "Select All"
 msgstr "Seleccionar todo"
 
-#: src/components/ui/CopyProjectDialog.vue:126
+#: src/components/ui/CopyProjectDialog.vue:125
 msgid "Destination Project"
 msgstr "Proxecto de destino"
 
-#: src/components/ui/CopyProjectDialog.vue:144
+#: src/components/ui/CopyProjectDialog.vue:143
 msgid "Destination project must be different from source project"
 msgstr "O proxecto de destino debe ser diferente do proxecto de orixe"
 
-#: src/components/ui/CopyProjectDialog.vue:397
+#: src/components/ui/CopyProjectDialog.vue:396
 msgid "%{count} items copied successfully."
 msgstr "%{count} elementos copiáronse correctamente."
 
-#: src/components/ui/CopyProjectDialog.vue:406
+#: src/components/ui/CopyProjectDialog.vue:405
 msgid "Skipped (already existed in target): %{names}"
 msgstr "Omitido (xa existía no destino): %{names}"
 
-#: src/components/ui/CopyProjectDialog.vue:415
+#: src/components/ui/CopyProjectDialog.vue:414
 msgid "All selected items already existed in the destination project."
 msgstr "Todos os elementos seleccionados xa existían no proxecto de destino."
 
-#: src/components/ui/CopyProjectDialog.vue:424
+#: src/components/ui/CopyProjectDialog.vue:423
 msgid "Failed to copy %{count} items. Errors: %{errors}"
 msgstr "Produciuse un erro ao copiar %{count} elementos. Erros: %{errors}"
 
-#: src/components/ui/DateRangeInput.vue:28
-#: src/composables/dataGrid/index.js:66
+#: src/components/ui/DateRangeInput.vue:28 src/composables/dataGrid/index.js:66
 msgid "Clear"
 msgstr "Limpiar"
 
@@ -2078,11 +2074,11 @@ msgstr "Pechar sesión"
 #: src/pages/release/applications/results/list.vue:113
 #: src/pages/release/applications/results/list.vue:126
 #: src/pages/release/applications/results/list.vue:139
-#: src/pages/release/deployments/results/list.vue:186
-#: src/pages/release/deployments/results/list.vue:199
-#: src/pages/release/deployments/results/list.vue:208
-#: src/pages/release/deployments/results/list.vue:221
-#: src/pages/release/deployments/results/list.vue:242
+#: src/pages/release/deployments/results/list.vue:190
+#: src/pages/release/deployments/results/list.vue:203
+#: src/pages/release/deployments/results/list.vue:212
+#: src/pages/release/deployments/results/list.vue:225
+#: src/pages/release/deployments/results/list.vue:246
 #: src/pages/release/package-sets/results/list.vue:126
 #: src/pages/release/package-sets/results/list.vue:140
 #: src/pages/release/packages/results/list.vue:109
@@ -2479,7 +2475,7 @@ msgstr "Fallido"
 #: src/pages/release/applications/index.vue:104
 #: src/pages/release/applications/results/detail.vue:251
 #: src/pages/release/categories/results/detail.vue:75
-#: src/pages/release/deployments/index.vue:137
+#: src/pages/release/deployments/index.vue:141
 #: src/pages/release/deployments/results/detail.vue:134
 #: src/pages/release/package-sets/results/detail.vue:177
 #: src/pages/release/packages/index.vue:52
@@ -2500,8 +2496,8 @@ msgstr "Menú"
 msgid "Toggle Menu"
 msgstr "Alternar menú"
 
-#: src/layouts/MainLayout.vue:76 src/pages/Login.vue:99
-#: src/pages/Login.vue:104 src/pages/Login.vue:221
+#: src/layouts/MainLayout.vue:76 src/pages/Login.vue:99 src/pages/Login.vue:104
+#: src/pages/Login.vue:221
 msgid "Log In"
 msgstr "Iniciar sesión"
 
@@ -2514,7 +2510,7 @@ msgstr "Estableceu un dominio ou un ámbito nas preferencias"
 #: src/pages/configuration/scopes/results/detail.vue:43
 #: src/pages/configuration/scopes/results/list.vue:70
 #: src/pages/configuration/user-profiles/results/detail.vue:273
-#: src/pages/release/deployments/results/list.vue:195
+#: src/pages/release/deployments/results/list.vue:199
 msgid "Domain"
 msgstr "Dominio"
 
@@ -2656,7 +2652,7 @@ msgstr "Lista de conxuntos de atributos"
 #: src/pages/golden-images/releases/results/list.vue:79
 #: src/pages/release/applications/results/list.vue:104
 #: src/pages/release/categories/results/list.vue:66
-#: src/pages/release/deployments/results/list.vue:173
+#: src/pages/release/deployments/results/list.vue:177
 #: src/pages/release/package-sets/results/list.vue:113
 #: src/pages/release/packages/results/list.vue:96
 #: src/pages/release/stores/results/list.vue:75
@@ -2675,7 +2671,7 @@ msgstr "Filtro"
 #: src/pages/configuration/user-profiles/results/list.vue:132
 #: src/pages/data/computers/results/hardware.vue:95
 #: src/pages/golden-images/flavours/results/list.vue:116
-#: src/pages/release/deployments/results/list.vue:217
+#: src/pages/release/deployments/results/list.vue:221
 msgid "Enabled"
 msgstr "Activado"
 
@@ -2693,7 +2689,7 @@ msgstr "Activado"
 #: src/pages/data/faults/results/list.vue:108
 #: src/pages/data/notifications/results/list.vue:51
 #: src/pages/data/syncs/results/list.vue:144
-#: src/pages/release/deployments/results/list.vue:224
+#: src/pages/release/deployments/results/list.vue:228
 msgid "Yes"
 msgstr "Si"
 
@@ -2711,7 +2707,7 @@ msgstr "Si"
 #: src/pages/data/faults/results/list.vue:109
 #: src/pages/data/notifications/results/list.vue:52
 #: src/pages/data/syncs/results/list.vue:145
-#: src/pages/release/deployments/results/list.vue:225
+#: src/pages/release/deployments/results/list.vue:229
 msgid "No"
 msgstr "Non"
 
@@ -2880,8 +2876,8 @@ msgstr "¿Exclusivo?"
 
 #: src/pages/configuration/policies/results/detail.vue:58
 msgid ""
-"If you check this field, it orders to uninstall the Applications assigned in"
-" the priorities that have not been met."
+"If you check this field, it orders to uninstall the Applications assigned in "
+"the priorities that have not been met."
 msgstr ""
 "Se marcas esta caixa, ordenarase desinstalar as Aplicacións asignadas nas "
 "prioridades que non se cumpriron.Se marca este campo, ordena desinstalar as "
@@ -3270,10 +3266,10 @@ msgstr "Ordenadores físicos que entran no sistema ao ano"
 #: src/pages/data/computers/replacement.vue:15
 msgid "This procedure changes status, tags and devices between two computers."
 msgstr ""
-"Este procedemento cambia o estado, as etiquetas e os dispositivos entre dous"
-" ordenadores.Este procedemento intercambia estados, etiquetas e dispositivos"
-" entre dous ordenadores.Este procedemento cambia o estado, as etiquetas e os"
-" dispositivos entre dous ordenadores."
+"Este procedemento cambia o estado, as etiquetas e os dispositivos entre dous "
+"ordenadores.Este procedemento intercambia estados, etiquetas e dispositivos "
+"entre dous ordenadores.Este procedemento cambia o estado, as etiquetas e os "
+"dispositivos entre dous ordenadores."
 
 #: src/pages/data/computers/replacement.vue:91
 #: src/pages/data/computers/replacement.vue:193
@@ -4220,8 +4216,8 @@ msgid "Release Notes & Changelog"
 msgstr "Notas da versión e rexistro de cambios"
 
 #: src/pages/golden-images/releases/results/detail.vue:80
-msgid "Image Compilations (Builds)"
-msgstr "Compilacións de imaxes (Builds)"
+msgid "Image Builds"
+msgstr "Construcións de imaxes"
 
 #: src/pages/golden-images/releases/results/detail.vue:84
 msgid "Manage, monitor, and launch new build tasks for this release version."
@@ -4384,11 +4380,11 @@ msgstr "Copiar despregamentos no proxecto"
 msgid "Deployments to Copy"
 msgstr "Despregamentos para copiar"
 
-#: src/pages/release/deployments/index.vue:63
-#: src/pages/release/deployments/results/list.vue:80
+#: src/pages/release/deployments/index.vue:64
+#: src/pages/release/deployments/results/list.vue:81
 msgid ""
-"Only internal deployments without a schedule are shown. External deployments"
-" are tied to the source OS repositories, and scheduled deployments have "
+"Only internal deployments without a schedule are shown. External deployments "
+"are tied to the source OS repositories, and scheduled deployments have "
 "temporal logic that cannot be transferred."
 msgstr ""
 "Só se mostran os despregamentos internos sen calendario. Os despregamentos "
@@ -4418,7 +4414,7 @@ msgstr "Reinicio automático"
 msgid "Frozen"
 msgstr "Conxelado"
 
-#: src/pages/release/deployments/results/list.vue:159
+#: src/pages/release/deployments/results/list.vue:163
 msgid "Deployments List"
 msgstr "Lista de despregamentos"
 
@@ -4525,234 +4521,3 @@ msgstr "Lista de etiquetas"
 #: src/stores/auth.js:71
 msgid "Invalid credentials"
 msgstr "Credenciais non válidas"
-
-#~ msgid "Copying..."
-#~ msgstr "Copiando..."
-
-#~ msgid "Compilation"
-#~ msgstr "Compilación"
-
-#~ msgid "Current Situation"
-#~ msgstr "Situación actual"
-
-#~ msgid "Current Situation has been changed!"
-#~ msgstr "¡A situación actual cambiouse!"
-
-#~ msgid "Environment"
-#~ msgstr "Contorno"
-
-#~ msgid "Network"
-#~ msgstr "Rede"
-
-#~ msgid "Intended"
-#~ msgstr "Destinado"
-
-#~ msgid "Compilation Metrics"
-#~ msgstr "Compoñentes"
-
-#~ msgid "Base Operating System"
-#~ msgstr "Sistema Operativo base"
-
-#~ msgid "Base OS:"
-#~ msgstr "SO Base:"
-
-#~ msgid "General Information"
-#~ msgstr "Información de hardware"
-
-#~ msgid "MGI Configuration"
-#~ msgstr "Configuración"
-
-#~ msgid "Flavour Details"
-#~ msgstr "Detalles"
-
-#~ msgid "Release Details"
-#~ msgstr "Liberación"
-
-#~ msgid "Launch Compilation"
-#~ msgstr "Sincronización"
-
-#~ msgid "Start Compilation"
-#~ msgstr "Iniciar importación"
-
-#~ msgid "MGI Release"
-#~ msgstr "Liberación"
-
-#~ msgid "MGI Releases"
-#~ msgstr "Liberación"
-
-#~ msgid "Error ${error.response.status}"
-#~ msgstr "Erro ${error.response.status}"
-
-#~ msgid "Edit applications"
-#~ msgstr "Editar aplicacións"
-
-#~ msgid "Remove"
-#~ msgstr "Eliminar"
-
-#~ msgid "Edit deployments"
-#~ msgstr "Editar despregamentos"
-
-#~ msgid "Disabled"
-#~ msgstr "Deshabilitado"
-
-#~ msgid "Select a template.json file"
-#~ msgstr "Selecciona un ficheiro template.json"
-
-#~ msgid "Loading template..."
-#~ msgstr "Cargando plantilla..."
-
-#~ msgid "Continue"
-#~ msgstr "Continuar"
-
-#~ msgid "Waiting..."
-#~ msgstr "Agardando..."
-
-#~ msgid ""
-#~ "Internal deployments require packages to be uploaded. Download them from the"
-#~ " URLs below and upload the .deb/.rpm files."
-#~ msgstr ""
-#~ "Os despregamentos internos requiren que se suban paquetes. Descárgaos das "
-#~ "URLs debaixo e sube os ficheiros .deb/.rpm."
-
-#~ msgid "Upload packages (.deb, .rpm)"
-#~ msgstr "Subir paquetes (.deb, .rpm)"
-
-#~ msgid "Existing Project"
-#~ msgstr "Proxecto existente"
-
-#~ msgid "Or enter a new project name"
-#~ msgstr "Ou introduce un novo nome de proxecto"
-
-#~ msgid "Project Configuration"
-#~ msgstr "Configuración do proxecto"
-
-#~ msgid "Edit configuration"
-#~ msgstr "Editar configuración"
-
-#~ msgid "Package Manager"
-#~ msgstr "Xestor de paquetes"
-
-#~ msgid "Import completed with errors"
-#~ msgstr "Importación completada con erros"
-
-#~ msgid "Import Summary"
-#~ msgstr "Resumo de importación"
-
-#~ msgid "Distribution"
-#~ msgstr "Distribución"
-
-#~ msgid "Select the base distribution"
-#~ msgstr "Selecciona a distribución base"
-
-#~ msgid "Select or create a project"
-#~ msgstr "Selecciona ou crea un proxecto"
-
-#~ msgid "Back"
-#~ msgstr "Atrás"
-
-#~ msgid "Review & Edit"
-#~ msgstr "Revisar e editar"
-
-#~ msgid "Review, edit and select items to import"
-#~ msgstr "Revisa, edita e selecciona os elementos a importar"
-
-#~ msgid "Upload packages for internal deployments"
-#~ msgstr "Subir paquetes para despregues internos"
-
-#~ msgid "Execution"
-#~ msgstr "Execución"
-
-#~ msgid "Import in progress"
-#~ msgstr "Importación en progreso"
-
-#~ msgid "View Results"
-#~ msgstr "Ver resultados"
-
-#~ msgid "Import completed"
-#~ msgstr "Importación completada"
-
-#~ msgid "New Import"
-#~ msgstr "Nova importación"
-
-#~ msgid "Go to Deployments"
-#~ msgstr "Ir a Despregamentos"
-
-#~ msgid "Invalid template"
-#~ msgstr "Plantilla non válida"
-
-#~ msgid "Invalid template file"
-#~ msgstr "Ficheiro de plantilla non válido"
-
-#~ msgid "Could not load the import template. Please check that the file exists."
-#~ msgstr ""
-#~ "Non se puido cargar a plantilla de importación. Por favor, comprobe que o "
-#~ "ficheiro existe.Non se puido cargar a plantilla de importación. Por favor, "
-#~ "comproba que o arquivo existe."
-
-#~ msgid "Save as Image"
-#~ msgstr "Gardar como imaxe"
-
-#~ msgid "bits"
-#~ msgstr "bits"
-
-#~ msgid "full qualified domain name"
-#~ msgstr "nome de dominio completo"
-
-#~ msgid "ip address"
-#~ msgstr "enderezo IP"
-
-#~ msgid "forwarded ip address"
-#~ msgstr "enderezo IP reenviado"
-
-#~ msgid "packages"
-#~ msgstr "paquetes"
-
-#~ msgid "Installed Packages"
-#~ msgstr "Paquetes instalados"
-
-#~ msgid "Uninstalled Packages"
-#~ msgstr "Paquetes desinstalados"
-
-#~ msgid "Search..."
-#~ msgstr "Buscar..."
-
-#~ msgid "sync start date"
-#~ msgstr "data de inicio da sincronización"
-
-#~ msgid "last sync time"
-#~ msgstr "hora da última sincronización"
-
-#~ msgid "Packages to Install (by policies)"
-#~ msgstr "Paquetes para instalar (por políticas)"
-
-#~ msgid "Packages to Uninstall (by policies)"
-#~ msgstr "Paquetes para desinstalar (por políticas)"
-
-#~ msgid "Events History"
-#~ msgstr "Historia de acontecementos"
-
-#~ msgid "Type to search (minimum %{num} character)"
-#~ msgid_plural "Type to search (minimum %{num} characters)"
-#~ msgstr[0] "Escriba para buscar (mínimo %{num} caracteres)"
-#~ msgstr[1] "Escriba para buscar (mínimo %{num} caracteres)"
-
-#~ msgid "Next"
-#~ msgstr "Seguinte"
-
-#~ msgid "Previous"
-#~ msgstr "Anterior"
-
-#~ msgid "of"
-#~ msgstr "de"
-
-#~ msgid "page"
-#~ msgstr "páxina"
-
-#~ msgid "Software History copied to clipboard"
-#~ msgstr "Copiouse o historial de software no portapapeis"
-
-#~ msgid "Software Inventory copied to clipboard"
-#~ msgstr "Copiouse o inventario de software no portapapeis"
-
-#~ msgid "Text copied to clipboard"
-#~ msgstr "Copiouse o texto no portapapeis"
