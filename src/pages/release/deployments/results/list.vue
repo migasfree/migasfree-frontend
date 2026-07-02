@@ -77,6 +77,11 @@
       :get-items="getDeploymentsToCopy"
       :copy-item="copyDeployment"
       :parse-item-result="parseDeploymentResult"
+      :hint="
+        $gettext(
+          'Only internal deployments without a schedule are shown. External deployments are tied to the source OS repositories, and scheduled deployments have temporal logic that cannot be transferred.',
+        )
+      "
       @copied="onDeploymentsCopied"
     >
       <template #item-extra="{ item }">

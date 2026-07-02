@@ -20,6 +20,7 @@ export function useCopyDeployments() {
       {
         params: {
           project__id: projectId,
+          schedule__isnull: true,
           page_size: 10000,
         },
       },

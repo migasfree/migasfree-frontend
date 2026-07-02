@@ -75,6 +75,17 @@
                 {{ $gettext('No items found in source project.') }}
               </div>
 
+              <q-banner v-if="hint" dense rounded class="hint-banner q-mb-sm">
+                <template #avatar>
+                  <q-icon
+                    :name="appIcon('information')"
+                    color="primary"
+                    size="xs"
+                  />
+                </template>
+                <span class="text-caption text-grey-7">{{ hint }}</span>
+              </q-banner>
+
               <div
                 v-if="items.length > 0"
                 class="q-mb-md border-rounded q-pa-sm bg-grey-1 copy-items-list-container premium-scrollbar"
@@ -228,6 +239,11 @@ const props = defineProps({
   successMessage: { type: String, default: '' },
   errorMessage: { type: String, default: '' },
   alreadyExistedMessage: { type: String, default: '' },
+  /**
+   * Optional informational note shown above the items list.
+   * Use this to explain any filtering applied to the listed items.
+   */
+  hint: { type: String, default: '' },
 })
 
 const emit = defineEmits(['update:modelValue', 'copied'])
@@ -585,5 +601,16 @@ watch(
 }
 .premium-scrollbar::-webkit-scrollbar-thumb:hover {
   background: rgba(0, 0, 0, 0.25);
+}
+
+.hint-banner {
+  background: rgba(var(--brand-primary-rgb), 0.06);
+  border: 1px solid rgba(var(--brand-primary-rgb), 0.15);
+  border-radius: 10px;
+}
+
+[data-theme='dark'] .hint-banner {
+  background: rgba(var(--brand-primary-rgb), 0.1);
+  border-color: rgba(var(--brand-primary-rgb), 0.2);
 }
 </style>
