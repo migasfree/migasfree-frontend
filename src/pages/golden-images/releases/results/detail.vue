@@ -77,7 +77,7 @@
                   size="sm"
                   class="q-mr-sm text-primary"
                 />
-                {{ $gettext('Image Compilations (Builds)') }}
+                {{ $gettext('Image Builds') }}
               </div>
               <div class="text-caption text-grey-8 q-mt-xs">
                 {{
