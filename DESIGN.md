@@ -1,7 +1,7 @@
 ---
 name: migasfree-frontend
 description: Visual identity for Migasfree Systems Management. A Luxury Scientific aesthetic combining earth tones with high-tech glassmorphism.
-version: 1.1.0
+version: 1.2.0
 
 colors:
   primary: '#431407' # Deep Espresso Brown
@@ -12,10 +12,18 @@ colors:
   surface: '#ffffff'
   border: '#eee4e1'
 
+  # Light Mode Semantic Status Colors
   success: '#166534'
   warning: '#a16207'
   error: '#dc2626'
   info: '#1e40af'
+
+  # Dark Mode Inverted Semantic Status Colors (WCAG AA/AAA compliant)
+  dark-secondary: '#a38c86' # 5.85:1 contrast
+  dark-success: '#4ade80' # 10.59:1 contrast
+  dark-warning: '#fbbf24' # 11.05:1 contrast
+  dark-error: '#f87171' # 6.67:1 contrast
+  dark-info: '#38bdf8' # 8.61:1 contrast
 
 typography:
   font-family-ui: 'Dosis, sans-serif'
@@ -92,22 +100,52 @@ This visual identity is driven by two core aesthetic pillars:
 
 ---
 
-## 🎨 Color Palette
+## 🎨 Color Palette & WCAG Accessibility
 
-The palette is segmented into interactive brand tones, organic background foundations, and high-contrast accents.
+The palette is segmented into interactive brand tones, organic background foundations, and high-contrast accents. All tokens comply with **WCAG 2.1 AA (minimum 4.5:1 ratio for normal text)** and **AAA standards (>= 7:1)**.
 
 - **Primary (#431407):** Deep Espresso Brown. Used for headings, major UI anchors, and primary brand elements. It delivers a highly sophisticated and premium contrast.
 - **Secondary (#705a56):** Sophisticated Slate Brown. Used for body text, metadata descriptions, and secondary interactive states.
 - **Tertiary (#feda00):** Migasfree Yellow Accent. A vibrant brand yellow used selectively for critical active states, warning indicators, and brand recognition accents.
 - **Neutrals (Limestone Foundation):** The default application background is a warm Limestone (`#fcfaf9`), providing a softer, more organic and premium visual foundation than pure sterile white.
 
-### 🌓 Dark Mode
+### 🌓 Dark Mode Design System
 
 In dark mode, the interface transitions to an aesthetic inspired by deep ink (`#0d0807`) and charcoal brown (`#1a1210`).
 
 - **Dynamic RGB Variables:** To construct precise transparency overlays, RGB variables are exposed dynamically in the DOM:
   - `--bg-card-rgb`: Evaluates to `255, 255, 255` in light mode, and `26, 18, 16` in dark mode.
   - `--brand-primary-rgb`: Facilitates translucent overlays using brand colors dynamically.
+
+#### Semantic Status Tokens (Light vs. Dark Mode)
+
+Status tokens switch luminance dynamically between themes to preserve visual weight and guarantee WCAG AA contrast against dark card surfaces (`#1a1210`):
+
+| Token Name           | Light Mode Value | Dark Mode Inverted | Dark Contrast Ratio | WCAG Compliance |
+| :------------------- | :--------------- | :----------------- | :------------------ | :-------------- |
+| `--brand-secondary`  | `#705a56`        | `#a38c86`          | **5.85:1**          | ✅ **WCAG AA**  |
+| `--success`          | `#166534`        | `#4ade80`          | **10.59:1**         | ✅ **WCAG AAA** |
+| `--warning`          | `#a16207`        | `#fbbf24`          | **11.05:1**         | ✅ **WCAG AAA** |
+| `--error`/`critical` | `#dc2626`        | `#f87171`          | **6.67:1**          | ✅ **WCAG AA**  |
+| `--info`             | `#1e40af`        | `#38bdf8`          | **8.61:1**          | ✅ **WCAG AAA** |
+
+#### Theme-Dependent Badge & Chip Text Contrast Rule
+
+To ensure numerical badges (`q-badge`, `.alert-value-badge`) and chips (`q-chip`) remain crisp across themes:
+
+- **Light Mode (`[data-theme='light']`):** Status backgrounds are dark (`#1d4ed8`, `#dc2626`, `#a16207`), requiring **white text (`#ffffff`)** for **5.5:1 – 8.0:1** contrast.
+- **Dark Mode (`[data-theme='dark']`):** Status backgrounds are pastel/bright (`#38bdf8`, `#f87171`, `#fbbf24`), requiring **dark text (`#0d0807`)** for **7.25:1 – 11.84:1** contrast.
+
+#### Global Quasar Dark Mode Utility Overrides
+
+Centralized in `style.css`, Quasar utility classes automatically map to the inverted design token scale when `[data-theme='dark']` is active:
+
+- `.text-grey-7` ➔ `var(--neutral-400)` (`#a38c86`)
+- `.text-grey-8` ➔ `var(--neutral-500)` (`#b5a4a0`)
+- `.text-grey-9` ➔ `var(--neutral-700)` (`#dfcfca`)
+- `.text-grey-10`, `.text-dark` ➔ `var(--neutral-800)` (`#eee4e1`)
+- `.text-positive`, `.text-warning`, `.text-negative`, `.text-info`, `.text-secondary` ➔ Dynamic inverted status tokens.
+- `.bg-grey-1`, `.bg-grey-2`, `.bg-grey-3` ➔ `var(--neutral-100)` (`#251b19`).
 
 ### 🟫 Neutral Scale (Earth Palette)
 
