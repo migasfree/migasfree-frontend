@@ -50,7 +50,7 @@
           <div class="text-h5 q-mt-sm q-mb-xs">{{ $gettext('General') }}</div>
 
           <div class="row q-pa-md q-gutter-md">
-            <div class="col-md col-sm">
+            <div class="col-6 col-md col-sm">
               <q-input
                 ref="primaryInput"
                 v-model.trim="element.username"
@@ -64,6 +64,18 @@
                 <template #prepend>
                   <q-icon :name="modelIcon('user-profiles')" />
                 </template>
+              </q-input>
+            </div>
+
+            <div class="col-6 col-md col-sm">
+              <q-input
+                v-model.trim="element.email"
+                type="email"
+                :label="$gettext('Email')"
+                lazy-rules
+                :rules="[(val) => !!val, isValidEmail]"
+              >
+                <template #prepend> <q-icon name="mail" /> </template>
               </q-input>
             </div>
           </div>
@@ -81,20 +93,6 @@
                 v-model="element.last_name"
                 :label="$gettext('Last Name')"
               />
-            </div>
-          </div>
-
-          <div class="row q-pa-md q-gutter-md">
-            <div class="col-6 col-md col-sm">
-              <q-input
-                v-model.trim="element.email"
-                type="email"
-                :label="$gettext('Email')"
-                lazy-rules
-                :rules="[(val) => !!val, isValidEmail]"
-              >
-                <template #prepend> <q-icon name="mail" /> </template
-              ></q-input>
             </div>
           </div>
 
