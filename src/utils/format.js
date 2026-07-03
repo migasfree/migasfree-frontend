@@ -21,6 +21,29 @@ export function abbreviateNumber(number, decPlaces = 0, options = {}) {
 }
 
 /**
+ * Humanizes large numbers into readable format (e.g., 9360527 -> "9.36M", 15400 -> "15.4k")
+ * @param {number} number - The number to humanize
+ * @returns {string}
+ */
+export function humanizeCount(number) {
+  if (number === null || number === undefined) return ''
+  const num = Number(number)
+  if (isNaN(num)) return String(number)
+
+  const absNum = Math.abs(num)
+  if (absNum >= 1_000_000_000) {
+    return (num / 1_000_000_000).toFixed(2).replace(/\.?0+$/, '') + 'B'
+  }
+  if (absNum >= 1_000_000) {
+    return (num / 1_000_000).toFixed(2).replace(/\.?0+$/, '') + 'M'
+  }
+  if (absNum >= 10_000) {
+    return (num / 1_000).toFixed(1).replace(/\.?0+$/, '') + 'k'
+  }
+  return num.toLocaleString()
+}
+
+/**
  * Converts a flat array to a tree structure based on parent-child relationships.
  * @param {Array} items - The flat array of objects
  * @param {object} config - Configuration for id and parentId fields

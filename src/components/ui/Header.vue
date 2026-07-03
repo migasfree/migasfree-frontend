@@ -12,7 +12,8 @@
         text-color="brand-primary"
         class="text-bold q-ma-none"
       >
-        {{ results }}
+        {{ formattedResults }}
+        <q-tooltip v-if="hasTooltip">{{ fullResults }}</q-tooltip>
       </q-chip>
 
       <div v-if="$slots.append" class="flex items-center gap-sm">
@@ -50,9 +51,11 @@
 </template>
 
 <script setup>
+import { computed } from 'vue'
 import { useQuasar } from 'quasar'
 import { useGettext } from 'vue3-gettext'
 import { appIcon } from 'composables/element'
+import { humanizeCount } from 'utils/format'
 
 defineOptions({ name: 'Header' })
 
@@ -72,6 +75,25 @@ const emit = defineEmits(['exportAll'])
 
 const $q = useQuasar()
 const { $gettext } = useGettext()
+
+const formattedResults = computed(() =>
+  props.results !== null && props.results !== undefined
+    ? humanizeCount(props.results)
+    : '',
+)
+
+const fullResults = computed(() =>
+  props.results !== null && props.results !== undefined
+    ? props.results.toLocaleString()
+    : '',
+)
+
+const hasTooltip = computed(
+  () =>
+    Boolean(formattedResults.value) &&
+    formattedResults.value !== fullResults.value &&
+    formattedResults.value !== String(props.results),
+)
 
 const exportAction = () => {
   if (props.results > LARGE_EXPORT_THRESHOLD) {
