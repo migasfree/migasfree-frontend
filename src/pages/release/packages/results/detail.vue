@@ -187,15 +187,27 @@ const breadcrumbs = ref([
 const server = computed(() => uiStore.server)
 
 const isValid = computed(() => {
-  return projectStore.selected !== null && element.files !== null
+  return (
+    Boolean(element.project?.id) &&
+    Boolean(element.store?.id) &&
+    Boolean(element.files)
+  )
 })
 
 const nodeSelected = (node) => {
-  if (!node || !node.id) return
+  if (!node || !node.id) {
+    element.project = undefined
+    element.store = undefined
+    return
+  }
 
   const value = String(node.id)
   const keys = value.split('|')
-  if (keys.length !== 2) return
+  if (keys.length !== 2) {
+    element.project = undefined
+    element.store = undefined
+    return
+  }
 
   Object.assign(element, {
     project: { id: parseInt(keys[0]) },
@@ -319,6 +331,8 @@ const elementData = () => {
 
 const resetRelated = () => {
   projectStore.selected = null
+  element.project = undefined
+  element.store = undefined
 }
 
 const resetElement = () => {
@@ -327,6 +341,8 @@ const resetElement = () => {
     value: undefined,
     description: undefined,
     files: undefined,
+    project: undefined,
+    store: undefined,
   })
 }
 

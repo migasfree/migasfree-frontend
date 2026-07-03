@@ -207,6 +207,10 @@ const selectedLabel = computed(() => {
 // --- Actions ---
 
 const handleNodeClick = (prop) => {
+  if (isExpandable(prop)) {
+    tree.value?.setExpanded(prop.node[props.nodeKey], !prop.expanded)
+    return
+  }
   selectedKey.value = prop.node[props.nodeKey]
 }
 
