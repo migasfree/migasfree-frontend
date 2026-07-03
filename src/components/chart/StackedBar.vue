@@ -303,6 +303,7 @@ const props = defineProps({
   monthSelector: { type: Boolean, default: false },
   daySelector: { type: Boolean, default: false },
   borderless: { type: Boolean, default: false },
+  axisInterval: { type: [Number, String], default: null },
 })
 
 const emit = defineEmits(['get-link'])
@@ -335,6 +336,11 @@ const textColor = computed(() =>
 const splitLineColor = computed(() =>
   isDark.value ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)',
 )
+
+const effectiveAxisInterval = computed(() => {
+  if (props.axisInterval !== null) return props.axisInterval
+  return props.monthSelector || props.daySelector ? 'auto' : 0
+})
 
 const tooltipStyle = computed(() => ({
   backgroundColor: isDark.value
@@ -391,6 +397,7 @@ const options = reactive({
       color: textColor.value,
       fontFamily: 'Dosis',
       margin: 15,
+      interval: effectiveAxisInterval.value,
     },
   },
   yAxis: {
@@ -423,6 +430,7 @@ const noData = computed(() => !isChartVisible.value)
 const syncDataToOptions = () => {
   if ('series' in data) options.series = data.series
   if ('xData' in data) options.xAxis.data = data.xData
+  options.xAxis.axisLabel.interval = effectiveAxisInterval.value
 }
 
 // --- Actions ---
@@ -500,6 +508,10 @@ const exportTable = (format) => {
 onMounted(loadData)
 
 // --- Watchers ---
+
+watch(effectiveAxisInterval, (val) => {
+  options.xAxis.axisLabel.interval = val
+})
 
 watch(
   () => props.initialData,
