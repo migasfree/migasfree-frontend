@@ -2809,11 +2809,7 @@ msgstr "Clase"
 msgid ""
 "This code will execute in the client computer, and it must put in the "
 "standard output the value of the attribute correspondent to this property."
-msgstr ""
-"Este código executarase no ordenador cliente, e debe devolver na saída "
-"estándar o valor do atributo correspondente a esta propiedade.Este código "
-"executarase no ordenador cliente e debe poñer na saída estándar o valor do "
-"atributo correspondente a esta propiedade."
+msgstr "Este código executarase no ordenador cliente, e debe devolver na saída estándar o valor do atributo correspondente a esta propiedade."
 
 #: src/pages/configuration/formulas/results/detail.vue:131
 #: src/pages/configuration/singularities/results/detail.vue:120
@@ -2864,11 +2860,7 @@ msgstr "Lista de plataformas"
 
 #: src/pages/configuration/policies/results/detail.vue:43
 msgid "If you uncheck this field, the policy is disabled for all computers."
-msgstr ""
-"Se desmarcas este campo, a directiva desactivarase para todos os "
-"ordenadores.Se desmarca esta caixa, a política desactivarase para todos os "
-"ordenadores.Se desmarca este campo, a política está desactivada para todos "
-"os ordenadores."
+msgstr "Se desmarca esta caixa, a política desactivarase para todos os ordenadores."
 
 #: src/pages/configuration/policies/results/detail.vue:54
 msgid "Exclusive?"
@@ -2878,10 +2870,7 @@ msgstr "¿Exclusivo?"
 msgid ""
 "If you check this field, it orders to uninstall the Applications assigned in "
 "the priorities that have not been met."
-msgstr ""
-"Se marcas esta caixa, ordenarase desinstalar as Aplicacións asignadas nas "
-"prioridades que non se cumpriron.Se marca este campo, ordena desinstalar as "
-"Aplicacións asignadas nas prioridades que non se cumpriron."
+msgstr "Se marcas esta caixa, ordenarase desinstalar as Aplicacións asignadas nas prioridades que non se cumpriron."
 
 #: src/pages/configuration/policies/results/detail.vue:79
 msgid "Application Area"
@@ -3152,10 +3141,7 @@ msgstr "Autorizacións"
 msgid ""
 "Indicates whether the user should be treated as active. Uncheck this option "
 "instead of deleting the account."
-msgstr ""
-"Indica se o usuario debe ser tratado como activo. Desmarca esta opción en "
-"vez de borrar a conta.Indica se o usuario debe ser tratado como activo. "
-"Desmarque esta opción en lugar de eliminar a conta."
+msgstr "Indica se o usuario debe ser tratado como activo. Desmarca esta opción en vez de borrar a conta."
 
 #: src/pages/configuration/user-profiles/results/detail.vue:172
 msgid "Is Super User?"
@@ -3165,10 +3151,7 @@ msgstr "¿É superusuario?"
 msgid ""
 "Indicates that this user has all permissions without explicitly assigning "
 "them."
-msgstr ""
-"Indica que este usuario ten todos os permisos sen necesidade de asignalos "
-"explicitamente.Indica que este usuario ten todos os permisos sen asignalos "
-"explícitamente."
+msgstr "Indica que este usuario ten todos os permisos sen necesidade de asignalos explicitamente."
 
 #: src/pages/configuration/user-profiles/results/detail.vue:189
 msgid "Is Staff?"
@@ -3265,11 +3248,7 @@ msgstr "Ordenadores físicos que entran no sistema ao ano"
 
 #: src/pages/data/computers/replacement.vue:15
 msgid "This procedure changes status, tags and devices between two computers."
-msgstr ""
-"Este procedemento cambia o estado, as etiquetas e os dispositivos entre dous "
-"ordenadores.Este procedemento intercambia estados, etiquetas e dispositivos "
-"entre dous ordenadores.Este procedemento cambia o estado, as etiquetas e os "
-"dispositivos entre dous ordenadores."
+msgstr "Este procedemento cambia o estado, as etiquetas e os dispositivos entre dous ordenadores."
 
 #: src/pages/data/computers/replacement.vue:91
 #: src/pages/data/computers/replacement.vue:193
@@ -3750,11 +3729,7 @@ msgstr "Dispositivos / Fabricante"
 
 #: src/pages/devices/devices/replacement.vue:15
 msgid "This procedure switches assigned computers between two devices."
-msgstr ""
-"Este procedemento intercambia os ordenadores asignados entre dous "
-"dispositivos.Este procedemento intercambia os ordenadores asignados entre "
-"dous dispositivos.Este procedemento cambia os ordenadores asignados entre "
-"dous dispositivos."
+msgstr "Este procedemento intercambia os ordenadores asignados entre dous dispositivos."
 
 #: src/pages/devices/devices/replacement.vue:86
 #: src/pages/devices/devices/replacement.vue:183

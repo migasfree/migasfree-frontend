@@ -2809,11 +2809,7 @@ msgstr "Mota"
 msgid ""
 "This code will execute in the client computer, and it must put in the "
 "standard output the value of the attribute correspondent to this property."
-msgstr ""
-"Kode hau bezeroaren ordenagailuan exekutatuko da, eta irteera estandarrean "
-"jabetza honi dagokion atributuaren balioa itzuli behar du.Kode hau bezeroen "
-"ordenagailuan exekutatu egingo da, eta irteera estandarrean jarri behar du "
-"propietate honi dagokion atributuaren balioa."
+msgstr "Kode hau bezeroaren ordenagailuan exekutatuko da, eta irteera estandarrean jabetza honi dagokion atributuaren balioa itzuli behar du."
 
 #: src/pages/configuration/formulas/results/detail.vue:131
 #: src/pages/configuration/singularities/results/detail.vue:120
@@ -2865,11 +2861,7 @@ msgstr "Plataformen zerrenda"
 
 #: src/pages/configuration/policies/results/detail.vue:43
 msgid "If you uncheck this field, the policy is disabled for all computers."
-msgstr ""
-"Eremu hau desmarkatzen baduzu, politika desgaitu egingo da ordenagailu "
-"guztientzat.Lauki hau desmarkatzen baduzu, politika ordenagailu guztientzat "
-"desgaituko da.Eremu hau desmarkatzen baduzu, politika desgaituta dago "
-"ordenagailu guztietan."
+msgstr "Lauki hau desmarkatzen baduzu, politika ordenagailu guztientzat desgaituko da."
 
 #: src/pages/configuration/policies/results/detail.vue:54
 msgid "Exclusive?"
@@ -3178,11 +3170,7 @@ msgstr "Langileak al dira?"
 
 #: src/pages/configuration/user-profiles/results/detail.vue:193
 msgid "Indicates whether the user can enter this administration site."
-msgstr ""
-"Erabiltzailea administrazio-gune honetan sartu daitekeen adierazten "
-"du.Erabiltzailea administrazio-gune honetan sar daitekeen adierazten "
-"du.Erabiltzailea administrazio gune honetan sar daitekeen ala ez adierazten "
-"du."
+msgstr "Erabiltzailea administrazio gune honetan sar daitekeen ala ez adierazten du."
 
 #: src/pages/configuration/user-profiles/results/detail.vue:211
 msgid "Add Group"
@@ -3271,11 +3259,7 @@ msgstr "Urtean sisteman ordenagailu fisikoak sartzen dira"
 
 #: src/pages/data/computers/replacement.vue:15
 msgid "This procedure changes status, tags and devices between two computers."
-msgstr ""
-"Prozedura honek bi ordenagailuren arteko egoera, etiketak eta gailuak "
-"aldatzen ditu.Prozedura honek egoera, etiketak eta gailuak bi ordenagailuren "
-"artean trukatzen ditu.Prozedura honek egoera, etiketak eta gailuak aldatzen "
-"ditu bi ordenagailuren artean."
+msgstr "Prozedura honek bi ordenagailuren arteko egoera, etiketak eta gailuak aldatzen ditu."
 
 #: src/pages/data/computers/replacement.vue:91
 #: src/pages/data/computers/replacement.vue:193
@@ -3756,11 +3740,7 @@ msgstr "Gailuak / Fabrikatzailea"
 
 #: src/pages/devices/devices/replacement.vue:15
 msgid "This procedure switches assigned computers between two devices."
-msgstr ""
-"Prozedura honek bi gailuren artean esleitutako ordenagailuak aldatzen "
-"ditu.Prozedura honek esleitutako ordenagailuak bi gailuren artean trukatzen "
-"ditu.Prozedura honek esleitutako ordenagailuak bi gailuren artean aldatzen "
-"ditu."
+msgstr "Prozedura honek esleitutako ordenagailuak bi gailuren artean aldatzen ditu."
 
 #: src/pages/devices/devices/replacement.vue:86
 #: src/pages/devices/devices/replacement.vue:183

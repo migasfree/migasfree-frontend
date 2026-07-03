@@ -59,11 +59,7 @@ msgstr "Erreur réseau"
 
 #: src/boot/axios.js:171
 msgid "Unable to connect to the server. Please check your connection."
-msgstr ""
-"Impossible de se connecter au serveur. Veuillez vérifier votre "
-"connexion.Impossible de se connecter au serveur. Veuillez vérifier votre "
-"connexion.Impossible de se connecter au serveur. Veuillez vérifier votre "
-"connexion."
+msgstr "Impossible de se connecter au serveur. Veuillez vérifier votre connexion."
 
 #: src/components/chart/ExportMenu.vue:9
 msgid "Export menu"
@@ -1749,11 +1745,7 @@ msgstr "Confirmer l'exportation"
 
 #: src/components/ui/Header.vue:80
 msgid "Do you want to export so many results? This might take a while."
-msgstr ""
-"Voulez-vous exporter autant de résultats ? Cela peut prendre un certain "
-"temps.Voulez-vous exporter autant de résultats ? Cela peut prendre un "
-"certain temps.Voulez-vous exporter autant de résultats ? Cela peut prendre "
-"un certain temps."
+msgstr "Voulez-vous exporter autant de résultats ? Cela peut prendre un certain temps."
 
 #: src/components/ui/ItemDetail.vue:97 src/components/ui/ItemDetail.vue:102
 msgid "Save and add other"
@@ -2827,10 +2819,7 @@ msgstr ""
 msgid ""
 "The format of this value is 'name~description', where 'description' is "
 "optional."
-msgstr ""
-"Le format de cette valeur est 'nom~description', où 'description' est "
-"facultative.Le format de cette valeur est 'nom~description', où "
-"'description' est facultatif."
+msgstr "Le format de cette valeur est 'nom~description', où 'description' est facultative."
 
 #: src/pages/configuration/formulas/results/detail.vue:138
 #: src/pages/configuration/singularities/results/detail.vue:127
@@ -2872,11 +2861,7 @@ msgstr "Liste des plateformes"
 
 #: src/pages/configuration/policies/results/detail.vue:43
 msgid "If you uncheck this field, the policy is disabled for all computers."
-msgstr ""
-"Si vous décochez ce champ, la stratégie est désactivée pour tous les "
-"ordinateurs.Si vous décochez cette case, la politique sera désactivée pour "
-"tous les ordinateurs.Si vous décochez ce champ, la politique est désactivée "
-"pour tous les ordinateurs."
+msgstr "Si vous décochez cette case, la politique sera désactivée pour tous les ordinateurs."
 
 #: src/pages/configuration/policies/results/detail.vue:54
 msgid "Exclusive?"
@@ -2886,11 +2871,7 @@ msgstr "Exclusif ?"
 msgid ""
 "If you check this field, it orders to uninstall the Applications assigned in "
 "the priorities that have not been met."
-msgstr ""
-"Si vous cochez cette case, cela ordonne de désinstaller les applications "
-"assignées dans les priorités qui n'ont pas été atteintes.Si vous cochez ce "
-"champ, cela ordonne de désinstaller les applications assignées aux priorités "
-"qui n'ont pas été satisfaites."
+msgstr "Si vous cochez cette case, cela ordonne de désinstaller les applications assignées dans les priorités qui n'ont pas été atteintes."
 
 #: src/pages/configuration/policies/results/detail.vue:79
 msgid "Application Area"
@@ -3274,11 +3255,7 @@ msgstr "Ordinateurs physiques entrant dans le système par année"
 
 #: src/pages/data/computers/replacement.vue:15
 msgid "This procedure changes status, tags and devices between two computers."
-msgstr ""
-"Cette procédure modifie le statut, les étiquettes et les périphériques entre "
-"deux ordinateurs.Cette procédure échange les statuts, les étiquettes et les "
-"périphériques entre deux ordinateurs.Cette procédure échange le statut, les "
-"étiquettes et les périphériques entre deux ordinateurs."
+msgstr "Cette procédure modifie le statut, les étiquettes et les périphériques entre deux ordinateurs."
 
 #: src/pages/data/computers/replacement.vue:91
 #: src/pages/data/computers/replacement.vue:193
@@ -3759,11 +3736,7 @@ msgstr "Périphériques / Fabricant"
 
 #: src/pages/devices/devices/replacement.vue:15
 msgid "This procedure switches assigned computers between two devices."
-msgstr ""
-"Cette procédure échange les ordinateurs attribués entre deux "
-"périphériques.Cette procédure échange les ordinateurs assignés entre deux "
-"périphériques.Cette procédure échange les ordinateurs assignés entre deux "
-"périphériques."
+msgstr "Cette procédure échange les ordinateurs attribués entre deux périphériques."
 
 #: src/pages/devices/devices/replacement.vue:86
 #: src/pages/devices/devices/replacement.vue:183
