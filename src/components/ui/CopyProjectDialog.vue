@@ -537,11 +537,20 @@ watch(
   color: #555;
 }
 
+[data-theme='dark'] .form-label {
+  color: var(--neutral-700);
+}
+
 .copy-items-list-container {
   max-height: 200px;
   overflow-y: auto;
   border: 1px solid rgba(0, 0, 0, 0.06);
   border-radius: 12px;
+}
+
+[data-theme='dark'] .copy-items-list-container {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 .border-rounded {

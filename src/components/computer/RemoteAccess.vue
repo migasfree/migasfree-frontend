@@ -893,6 +893,24 @@ onUnmounted(() => {
   border: 1px solid rgba(161, 98, 7, 0.2);
 }
 
+[data-theme='dark'] .status-badge--online {
+  background: rgba(74, 222, 128, 0.12);
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.25);
+}
+
+[data-theme='dark'] .status-badge--offline {
+  background: rgba(163, 140, 134, 0.12);
+  color: #a38c86;
+  border-color: rgba(163, 140, 134, 0.25);
+}
+
+[data-theme='dark'] .status-badge--unknown {
+  background: rgba(251, 191, 36, 0.12);
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.25);
+}
+
 .status-dot {
   width: 8px;
   height: 8px;

@@ -109,6 +109,13 @@
   --text-critical: #f87171;
   --text-info: #38bdf8;
 
+  --brand-secondary: #a38c86;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --error: #f87171;
+  --critical: #f87171;
+  --info: #38bdf8;
+
   --text-contrast: #ffffff;
   --brand-on-primary: #0d0807;
 }
@@ -258,6 +265,51 @@ h1,
   background: rgba(13, 8, 7, 0.95) !important;
   border-color: rgba(254, 252, 232, 0.1) !important;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Dark mode WCAG Color Contrast Utility Overrides */
+[data-theme='dark'] .text-grey-7 {
+  color: var(--neutral-400) !important;
+}
+
+[data-theme='dark'] .text-grey-8 {
+  color: var(--neutral-500) !important;
+}
+
+[data-theme='dark'] .text-grey-9 {
+  color: var(--neutral-700) !important;
+}
+
+[data-theme='dark'] .text-grey-10,
+[data-theme='dark'] .text-dark {
+  color: var(--neutral-800) !important;
+}
+
+[data-theme='dark'] .text-secondary {
+  color: var(--brand-secondary) !important;
+}
+
+[data-theme='dark'] .text-positive {
+  color: var(--success) !important;
+}
+
+[data-theme='dark'] .text-warning {
+  color: var(--warning) !important;
+}
+
+[data-theme='dark'] .text-negative {
+  color: var(--error) !important;
+}
+
+[data-theme='dark'] .text-info {
+  color: var(--info) !important;
+}
+
+[data-theme='dark'] .bg-grey-1,
+[data-theme='dark'] .bg-grey-2,
+[data-theme='dark'] .bg-grey-3 {
+  background-color: var(--neutral-100) !important;
+  color: var(--text-main) !important;
 }
 
 .glass-badge {
@@ -800,6 +852,24 @@ h1,
 
 .bg-primary.q-badge {
   color: var(--brand-on-primary) !important;
+}
+
+[data-theme='dark'] .q-badge.bg-warning,
+[data-theme='dark'] .q-badge.bg-info,
+[data-theme='dark'] .q-badge.bg-positive,
+[data-theme='dark'] .q-badge.bg-negative,
+[data-theme='dark'] .q-chip.bg-warning,
+[data-theme='dark'] .q-chip.bg-info,
+[data-theme='dark'] .q-chip.bg-positive,
+[data-theme='dark'] .q-chip.bg-negative {
+  color: #0d0807 !important;
+}
+
+[data-theme='dark'] .q-chip.bg-warning .q-chip__icon,
+[data-theme='dark'] .q-chip.bg-info .q-chip__icon,
+[data-theme='dark'] .q-chip.bg-positive .q-chip__icon,
+[data-theme='dark'] .q-chip.bg-negative .q-chip__icon {
+  color: #0d0807 !important;
 }
 
 /* --- Selection Controls --- */

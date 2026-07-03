@@ -51,7 +51,6 @@
         <q-item-section side>
           <q-badge
             :color="LEVEL_COLORS[item.level] || 'grey'"
-            :text-color="LEVEL_TEXT_COLORS[item.level] || 'white'"
             class="alert-value-badge"
           >
             {{ item.result }}
@@ -93,14 +92,6 @@ const LEVEL_COLORS = {
   warning: 'warning',
   info: 'info',
   success: 'positive',
-}
-
-const LEVEL_TEXT_COLORS = {
-  critical: 'white',
-  error: 'white',
-  warning: 'white',
-  info: 'white',
-  success: 'white',
 }
 
 const TARGET_ICONS = {
@@ -312,6 +303,7 @@ defineExpose({
   font-weight: 700;
   border-radius: 6px;
   padding: 4px 8px;
+  color: #ffffff;
 }
 
 :deep(.q-btn-dropdown__arrow) {
@@ -322,6 +314,9 @@ defineExpose({
 }
 
 /* Dark mode */
+[data-theme='dark'] .alert-value-badge {
+  color: #0d0807 !important;
+}
 [data-theme='dark'] .alert-icon-flat {
   background: rgba(255, 255, 255, 0.05);
 }
