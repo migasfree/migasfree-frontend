@@ -202,7 +202,7 @@
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useRouter } from 'vue-router'
-import { useMeta, debounce } from 'quasar'
+import { useMeta, useQuasar, debounce } from 'quasar'
 import { useAuthStore } from 'stores/auth'
 import { appIcon, modelIcon } from 'composables/element'
 
@@ -217,6 +217,7 @@ import ToggleFullScreen from 'components/ui/ToggleFullScreen.vue'
 defineOptions({ name: 'MainLayout' })
 
 const router = useRouter()
+const $q = useQuasar()
 const authStore = useAuthStore()
 
 const { loggedIn, user, server, domains, scopes } = storeToRefs(authStore)
@@ -225,7 +226,16 @@ const leftDrawerOpen = ref(false)
 const miniState = ref(true)
 const userAccountRef = ref(null)
 const scrollPosition = ref(0)
-const theme = ref(localStorage.getItem('theme') || 'light')
+
+const getInitialTheme = () => {
+  const stored = localStorage.getItem('theme')
+  if (stored) return stored
+  return window.matchMedia('(prefers-color-scheme: dark)').matches
+    ? 'dark'
+    : 'light'
+}
+
+const theme = ref(getInitialTheme())
 
 const onScroll = (info) => {
   scrollPosition.value = info.position?.top ?? info.position ?? 0
@@ -288,6 +298,7 @@ watch(loggedIn, (newValue) => {
 // --- Lifecycle ---
 
 onMounted(() => {
+  $q.dark.set(theme.value === 'dark')
   document.documentElement.setAttribute('data-theme', theme.value)
   document.body.setAttribute('data-theme', theme.value)
 

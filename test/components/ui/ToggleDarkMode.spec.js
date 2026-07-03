@@ -17,14 +17,9 @@ const mockDark = {
   toggle: vi.fn(),
 }
 
-const mockCookies = {
-  set: vi.fn(),
-}
-
 vi.mock('quasar', () => ({
   useQuasar: () => ({
     dark: mockDark,
-    cookies: mockCookies,
   }),
 }))
 
@@ -55,7 +50,7 @@ describe('ToggleDarkMode.vue', () => {
   beforeEach(() => {
     mockDark.isActive = false
     mockDark.toggle.mockClear()
-    mockCookies.set.mockClear()
+    localStorage.clear()
   })
 
   it('renders correctly', () => {
@@ -70,14 +65,18 @@ describe('ToggleDarkMode.vue', () => {
     expect(mockDark.toggle).toHaveBeenCalled()
   })
 
-  it('saves preference to cookie on toggle', async () => {
+  it('saves preference to localStorage on toggle (light → dark)', async () => {
+    mockDark.isActive = true // dark.toggle() was called, now active
     const wrapper = createWrapper()
     await wrapper.find('.q-btn').trigger('click')
-    expect(mockCookies.set).toHaveBeenCalledWith(
-      'darkMode',
-      mockDark.isActive,
-      { expires: '30d' },
-    )
+    expect(localStorage.getItem('theme')).toBe('dark')
+  })
+
+  it('saves preference to localStorage on toggle (dark → light)', async () => {
+    mockDark.isActive = false // dark.toggle() was called, now inactive
+    const wrapper = createWrapper()
+    await wrapper.find('.q-btn').trigger('click')
+    expect(localStorage.getItem('theme')).toBe('light')
   })
 
   it('shows correct tooltip text for light mode', () => {

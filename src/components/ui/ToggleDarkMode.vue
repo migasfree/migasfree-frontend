@@ -26,11 +26,9 @@ const $q = useQuasar()
 const toggleDarkMode = () => {
   $q.dark.toggle()
 
-  const isDark = $q.dark.isActive
+  const theme = $q.dark.isActive ? 'dark' : 'light'
 
-  $q.cookies.set('darkMode', isDark, { expires: '30d' })
-
-  const theme = isDark ? 'dark' : 'light'
+  localStorage.setItem('theme', theme)
   document.documentElement.setAttribute('data-theme', theme)
   document.body.setAttribute('data-theme', theme)
 
