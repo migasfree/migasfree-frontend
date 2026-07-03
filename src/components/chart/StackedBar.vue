@@ -337,9 +337,23 @@ const splitLineColor = computed(() =>
   isDark.value ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)',
 )
 
+const isTimeSeries = computed(() => {
+  if (props.monthSelector || props.daySelector) return true
+  if (data.xData && data.xData.length > 0) {
+    const firstLabel = String(data.xData[0])
+    if (
+      /^\d{4}[-/]\d{2}[-/]\d{2}/.test(firstLabel) ||
+      /^\d{2}[-/]\d{2}[-/]\d{4}/.test(firstLabel)
+    ) {
+      return true
+    }
+  }
+  return false
+})
+
 const effectiveAxisInterval = computed(() => {
   if (props.axisInterval !== null) return props.axisInterval
-  return props.monthSelector || props.daySelector ? 'auto' : 0
+  return isTimeSeries.value ? 'auto' : 0
 })
 
 const tooltipStyle = computed(() => ({

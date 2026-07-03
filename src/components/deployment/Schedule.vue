@@ -74,6 +74,7 @@
             :title="$gettext('Provided Computers / Delay')"
             :initial-data="element.stats"
             borderless
+            axis-interval="auto"
           />
         </div>
       </div>
