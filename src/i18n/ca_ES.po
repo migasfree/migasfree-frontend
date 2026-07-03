@@ -855,8 +855,8 @@ msgid "Last Synchronization"
 msgstr "Sincronització"
 
 #: src/components/computer/Telemetry.vue:305
-msgid "Sync User"
-msgstr "Sincronitza l'usuari"
+msgid "Synchronization User"
+msgstr "Usuari de la sincronització"
 
 #: src/components/computer/Telemetry.vue:374
 #: src/components/computer/Telemetry.vue:383 src/components/ui/AppMenu.vue:528

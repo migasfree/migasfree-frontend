@@ -302,7 +302,7 @@
                   model="users"
                   :pk="syncUser.id"
                   :value="syncUser.__str__ || ''"
-                  :tooltip="$gettext('Sync User')"
+                  :tooltip="$gettext('Synchronization User')"
                   class="text-weight-bold text-decoration-none"
                 />
               </div>

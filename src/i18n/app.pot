@@ -863,7 +863,7 @@ msgid "Last Synchronization"
 msgstr ""
 
 #: src/components/computer/Telemetry.vue:305
-msgid "Sync User"
+msgid "Synchronization User"
 msgstr ""
 
 #: src/components/computer/Telemetry.vue:374
