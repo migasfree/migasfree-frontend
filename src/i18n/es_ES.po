@@ -4132,7 +4132,7 @@ msgstr "Configuración"
 
 #: src/pages/golden-images/flavours/index.vue:17
 msgid "Flavours / Enabled"
-msgstr "Despliegues / Habilitado"
+msgstr "Sabores / Habilitado"
 
 #: src/pages/golden-images/flavours/results/detail.vue:46
 msgid "Flavour Name"

@@ -4135,7 +4135,7 @@ msgstr "Configuration"
 
 #: src/pages/golden-images/flavours/index.vue:17
 msgid "Flavours / Enabled"
-msgstr "Déploiements / Activés"
+msgstr "Saveurs / Activé"
 
 #: src/pages/golden-images/flavours/results/detail.vue:46
 msgid "Flavour Name"
