@@ -3,7 +3,7 @@ import { useRoute } from 'vue-router'
 import { useGettext } from 'vue3-gettext'
 
 import { useAuthStore } from 'stores/auth'
-import { RESULTS_PER_PAGE } from 'config/app.conf'
+import { RESULTS_PER_PAGE, PER_PAGE_DROPDOWN } from 'config/app.conf'
 
 import { useFilters } from 'composables/dataGrid/filters'
 import { useQueryParams } from 'composables/dataGrid/queryParams'
@@ -46,7 +46,7 @@ export default function useDataGrid(
   const paginationOptions = reactive({
     enabled: true,
     perPage,
-    perPageDropdown: [10, 50, 100, 150],
+    perPageDropdown: PER_PAGE_DROPDOWN,
   })
 
   const serverParams = reactive({

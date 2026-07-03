@@ -5,6 +5,7 @@ export const MAX_PREFIX_LEN = 3
 
 export const RESULTS_PER_PAGE = 10
 export const MAX_RESULTS_PER_PAGE = 200
+export const PER_PAGE_DROPDOWN = [10, 50, 100, 150]
 
 export const EVENTS_HISTORY_HOURS = 72
 

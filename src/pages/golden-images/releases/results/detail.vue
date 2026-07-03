@@ -107,6 +107,7 @@
           <!-- Builds Table -->
           <q-card-section class="q-pa-none">
             <q-table
+              v-model:pagination="buildsPagination"
               flat
               bordered
               :rows="builds"
@@ -116,6 +117,7 @@
               :no-data-label="
                 $gettext('No compilations launched for this release.')
               "
+              hide-bottom
             >
               <!-- Actions Cell -->
               <template #body-cell-actions="props">
@@ -242,6 +244,12 @@
                 </q-td>
               </template>
             </q-table>
+            <TablePagination
+              :total="builds.length"
+              :page-changed="onBuildsPageChanged"
+              :per-page-changed="onBuildsPerPageChanged"
+              :pagination-options="buildsPaginationOptions"
+            />
           </q-card-section>
         </q-card>
       </template>
@@ -257,10 +265,12 @@ import { useMeta, useQuasar } from 'quasar'
 
 import { api } from 'boot/axios'
 import { useUiStore } from 'stores/ui'
+import { RESULTS_PER_PAGE, PER_PAGE_DROPDOWN } from 'config/app.conf'
 
 import ItemDetail from 'components/ui/ItemDetail'
 import MigasLink from 'components/MigasLink'
 import DateView from 'components/ui/DateView'
+import TablePagination from 'components/ui/TablePagination'
 
 import { appIcon, modelIcon } from 'composables/element'
 
@@ -395,6 +405,25 @@ const buildColumns = [
   },
   { name: 'size', label: $gettext('Size'), align: 'left' },
 ]
+
+const buildsPagination = ref({
+  page: 1,
+  rowsPerPage: RESULTS_PER_PAGE,
+})
+
+const buildsPaginationOptions = reactive({
+  enabled: true,
+  perPage: RESULTS_PER_PAGE,
+  perPageDropdown: PER_PAGE_DROPDOWN,
+})
+
+const onBuildsPageChanged = ({ currentPage }) => {
+  buildsPagination.value.page = currentPage
+}
+
+const onBuildsPerPageChanged = ({ currentPerPage }) => {
+  buildsPagination.value.rowsPerPage = currentPerPage
+}
 
 const isValid = computed(() => {
   return (
