@@ -2,20 +2,24 @@
   <transition name="info">
     <div v-if="element && !isLoading" class="replacement-info-container">
       <div class="info-section">
-        <div class="info-item">
-          <q-icon :name="appIcon('computers')" size="xs" color="primary" />
-          <span class="label">{{ $gettext('Computer') }}:</span>
-          <span class="value">{{ element.__str__ }}</span>
-        </div>
+        <div class="info-grid">
+          <div class="info-row">
+            <span class="label">{{ $gettext('Computer') }}:</span>
+            <span class="value">{{ element.__str__ }}</span>
+          </div>
 
-        <div class="info-item">
-          <q-icon
-            :name="elementIcon(element.status)"
-            size="xs"
-            color="primary"
-          />
-          <span class="label">{{ $gettext('Status') }}:</span>
-          <span class="value">{{ computerStatus(element.status) }}</span>
+          <div class="info-row">
+            <span class="label">{{ $gettext('Status') }}:</span>
+            <span class="value">
+              <q-icon
+                :name="elementIcon(element.status)"
+                size="xs"
+                color="primary"
+                class="q-mr-xs"
+              />
+              {{ computerStatus(element.status) }}
+            </span>
+          </div>
         </div>
       </div>
 
@@ -48,22 +52,13 @@
         </div>
 
         <div
-          v-if="element.devices.default_logical_device"
-          class="info-item mini q-mb-sm"
-        >
-          <q-icon name="mdi-star" size="14px" color="warning" />
-          <span class="label">{{ $gettext('Default Device') }}:</span>
-          <span class="value">{{ defaultDevice(element.devices) }}</span>
-        </div>
-
-        <div
           v-if="element.devices.assigned_logical_devices_to_cid.length > 0"
           class="device-group"
         >
           <div
             v-for="device in element.devices.assigned_logical_devices_to_cid"
             :key="device.id"
-            class="device-item"
+            class="device-item row items-center justify-between"
           >
             <MigasLink
               model="devices/logical"
@@ -71,6 +66,15 @@
               :value="device.__str__"
               icon="mdi-arrow-right"
             />
+            <q-icon
+              v-if="device.id === element.devices.default_logical_device"
+              name="mdi-star"
+              size="16px"
+              color="warning"
+              class="q-ml-xs"
+            >
+              <q-tooltip>{{ $gettext('Default Device') }}</q-tooltip>
+            </q-icon>
           </div>
         </div>
 
@@ -85,7 +89,7 @@
             <div
               v-for="device in element.devices.inflicted_logical_devices"
               :key="device.id"
-              class="device-item"
+              class="device-item row items-center justify-between"
             >
               <MigasLink
                 model="devices/logical"
@@ -94,6 +98,15 @@
                 icon="mdi-flash-outline"
                 color="orange"
               />
+              <q-icon
+                v-if="device.id === element.devices.default_logical_device"
+                name="mdi-star"
+                size="16px"
+                color="warning"
+                class="q-ml-xs"
+              >
+                <q-tooltip>{{ $gettext('Default Device') }}</q-tooltip>
+              </q-icon>
             </div>
           </div>
         </div>
@@ -111,7 +124,7 @@ import { api } from 'boot/axios'
 import { useUiStore } from 'stores/ui'
 import MigasLink from 'components/MigasLink'
 import { useElement } from 'composables/element'
-import { appIcon, modelIcon } from 'composables/element'
+import { modelIcon } from 'composables/element'
 
 const props = defineProps({
   element: {
@@ -148,21 +161,6 @@ const loadDevices = async () => {
   }
 }
 
-const defaultDevice = (devices) => {
-  const defaultLogicalDeviceId = devices.default_logical_device
-  const assignedDevice = devices.assigned_logical_devices_to_cid.find(
-    (device) => device.id === defaultLogicalDeviceId,
-  )
-  if (assignedDevice) return assignedDevice.__str__
-
-  const inflictedDevice = devices.inflicted_logical_devices.find(
-    (device) => device.id === defaultLogicalDeviceId,
-  )
-  if (inflictedDevice) return inflictedDevice.__str__
-
-  return null
-}
-
 watch(
   () => props.element,
   (val) => {
@@ -194,6 +192,30 @@ watch(
   border-bottom: none;
 }
 
+.info-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 12px;
+  align-items: center;
+}
+
+.info-row {
+  display: contents;
+}
+
+.info-row .label {
+  color: var(--text-muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.info-row .value {
+  font-weight: 600;
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+}
+
 .section-title {
   font-size: 0.95rem;
   font-weight: 600;
@@ -210,27 +232,6 @@ watch(
   margin-bottom: 6px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-}
-
-.info-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.info-item.mini {
-  font-size: 0.9rem;
-}
-
-.info-item .label {
-  color: var(--text-muted);
-  font-weight: 500;
-}
-
-.info-item .value {
-  font-weight: 600;
-  color: var(--text-main);
 }
 
 .tag-list {
