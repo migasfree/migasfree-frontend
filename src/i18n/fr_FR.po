@@ -4230,10 +4230,7 @@ msgstr "Créations d'images"
 
 #: src/pages/golden-images/releases/results/detail.vue:84
 msgid "Manage, monitor, and launch new build tasks for this release version."
-msgstr ""
-"Gérer, surveiller et lancer de nouvelles tâches de build pour cette version "
-"de publication.Gérez, surveillez et lancez de nouvelles tâches de "
-"compilation pour cette version."
+msgstr "Gérez, surveillez et lancez de nouvelles tâches de compilation pour cette version."
 
 #: src/pages/golden-images/releases/results/detail.vue:100
 msgid "Launch Build"

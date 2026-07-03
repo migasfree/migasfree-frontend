@@ -4227,10 +4227,7 @@ msgstr "Irudien Eraikuntzak"
 
 #: src/pages/golden-images/releases/results/detail.vue:84
 msgid "Manage, monitor, and launch new build tasks for this release version."
-msgstr ""
-"Kudeatu, monitorizatu eta abiarazi eraikitze-zeregin berriak argitalpen-"
-"bertsio honetarako.Kudeatu, monitorizatu eta abiarazi konpilazio ataza "
-"berriak bertsio honetarako."
+msgstr "Kudeatu, monitorizatu eta abiarazi konpilazio ataza berriak bertsio honetarako."
 
 #: src/pages/golden-images/releases/results/detail.vue:100
 msgid "Launch Build"
