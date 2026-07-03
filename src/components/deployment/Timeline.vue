@@ -1,5 +1,5 @@
 <template>
-  <div class="q-pa-md row q-col-gutter-lg items-center justify-center">
+  <div class="q-pa-xs row q-gutter-sm items-center justify-center full-width">
     <!-- Schedule Circle -->
     <div v-if="showing.schedule" class="col-auto">
       <div class="timeline-card">
@@ -7,16 +7,16 @@
           show-value
           class="schedule-indicator"
           :value="showing.schedule.percent"
-          size="94px"
+          size="76px"
           :thickness="0.14"
         >
           <div class="column items-center">
             <q-icon
               :name="modelIcon('schedules')"
-              size="22px"
+              size="18px"
               class="indicator-icon"
             />
-            <div class="text-h6 text-weight-bolder indicator-text">
+            <div class="text-subtitle2 text-weight-bolder indicator-text">
               {{ showing.schedule.percent }}%
             </div>
           </div>
@@ -62,7 +62,7 @@
           show-value
           class="computers-indicator"
           :class="showing.computers.error > 0 ? 'color-error' : 'color-success'"
-          size="94px"
+          size="76px"
           :thickness="0.14"
           :min="0"
           :max="showing.computers.assigned"
@@ -71,12 +71,10 @@
           <div class="column items-center">
             <q-icon
               :name="modelIcon('computers')"
-              size="22px"
+              size="18px"
               class="indicator-icon"
             />
-            <div
-              class="text-subtitle2 text-weight-bolder no-wrap indicator-text"
-            >
+            <div class="text-caption text-weight-bolder no-wrap indicator-text">
               {{ showing.computers.ok + showing.computers.error
               }}<span class="opacity-40 q-mx-xs">/</span>
               <q-btn
@@ -88,7 +86,7 @@
                 :label="String(showing.computers.assigned)"
                 :disabled="loading"
                 :loading="loading"
-                class="text-subtitle2 text-weight-bolder"
+                class="text-caption text-weight-bolder"
                 @click.stop="goToComputers"
               >
                 <q-tooltip anchor="top middle" self="bottom middle">{{
@@ -242,12 +240,12 @@ watch(
   background: rgba(var(--brand-primary-rgb), 0.04);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(var(--brand-primary-rgb), 0.1);
-  border-radius: 24px;
-  padding: 20px;
+  border-radius: 16px;
+  padding: 8px 12px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 6px;
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
