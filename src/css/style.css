@@ -524,11 +524,12 @@ h1,
 }
 
 /* Auto-Height / Chips Field Equalization */
-.q-field--auto-height.q-field--labeled .q-field__control-container {
+.q-field--auto-height:not(.q-field--textarea).q-field--labeled
+  .q-field__control-container {
   padding-top: 0 !important;
 }
 
-.q-field--auto-height .q-field__control {
+.q-field--auto-height:not(.q-field--textarea) .q-field__control {
   min-height: 56px !important;
   height: auto !important;
 }
@@ -540,6 +541,34 @@ h1,
   height: auto !important;
   font-size: 0.85rem !important;
   padding: 0 8px !important;
+}
+
+/* Textarea Form Controls (ensures clean label clearance at top and 16px clearance below final line) */
+.q-field--textarea .q-field__control-container {
+  padding: 0 !important;
+}
+
+.q-field--textarea.q-field--labeled .q-field__control {
+  padding-top: 24px !important;
+  padding-bottom: 16px !important;
+}
+
+.q-field--textarea:not(.q-field--labeled) .q-field__control {
+  padding-top: 12px !important;
+  padding-bottom: 16px !important;
+}
+
+.q-field--textarea .q-field__native,
+.q-field--textarea .q-field__input {
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 1.5 !important;
+  height: 100% !important;
+}
+
+.q-field--textarea .q-field__control {
+  min-height: 110px !important;
+  height: auto !important;
 }
 
 /* Field Actions */
