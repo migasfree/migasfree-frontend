@@ -311,25 +311,25 @@ The technical implementation closely follows the architectural intent. Composabl
 
 ### 9.3 Skill Ecosystem Status
 
-| Skill            |    Presence    |   Version    |                Compliance Level                |
-| :--------------- | :------------: | :----------: | :--------------------------------------------: |
-| Vue 3            |    ✅ Core     |    3.5.33    |                       🟢                       |
-| Quasar Framework |    ✅ Core     |    2.19.3    |                       🟢                       |
-| Pinia            |    ✅ Core     |    3.0.4     |                       🟢                       |
-| Vue Router       |    ✅ Core     |    5.0.6     |                       🟢                       |
-| Axios            |    ✅ HTTP     |    1.16.0    |                       🟢                       |
-| Webpack          |   ✅ Bundler   |   5.106.2    |                       🟢                       |
-| Vite (dev tool)  |   ✅ DevDep    |    8.0.16    |                       🟢                       |
-| Vitest           |   ✅ Testing   |    4.1.5     | 🟢 (coverage gate enforced, 338 tests passing) |
-| Cypress          |     ✅ E2E     |   15.14.2    |  🟢 (stability retries & timeouts configured)  |
-| Storybook        |    ✅ Docs     |    8.6.18    |                       🟢                       |
-| ESLint           |   ✅ Quality   |    10.3.0    |   🟢 (security plugin re-enabled and active)   |
-| DOMPurify        |  ✅ Security   |    3.4.9     |                       🟢                       |
-| `@xterm/xterm`   |  ✅ Terminal   |    6.0.0     |                       🟢                       |
-| `vue3-gettext`   |    ✅ i18n     | 4.0.0-beta.1 |     🟡 (beta; monitor for stable release)      |
-| `@novnc/novnc`   |   ✅ Remote    |    1.7.0     |                       🟢                       |
-| ECharts          |   ✅ Charts    |    6.0.0     |                       🟢                       |
-| Yarn             | ✅ Package Mgr |    4.1.0     |                       🟢                       |
+| Skill            |    Presence    | Version |                Compliance Level                |
+| :--------------- | :------------: | :-----: | :--------------------------------------------: |
+| Vue 3            |    ✅ Core     | 3.5.33  |                       🟢                       |
+| Quasar Framework |    ✅ Core     | 2.19.3  |                       🟢                       |
+| Pinia            |    ✅ Core     |  3.0.4  |                       🟢                       |
+| Vue Router       |    ✅ Core     |  5.0.6  |                       🟢                       |
+| Axios            |    ✅ HTTP     | 1.16.0  |                       🟢                       |
+| Webpack          |   ✅ Bundler   | 5.106.2 |                       🟢                       |
+| Vite (dev tool)  |   ✅ DevDep    | 8.0.16  |                       🟢                       |
+| Vitest           |   ✅ Testing   |  4.1.5  | 🟢 (coverage gate enforced, 338 tests passing) |
+| Cypress          |     ✅ E2E     | 15.14.2 |  🟢 (stability retries & timeouts configured)  |
+| Storybook        |    ✅ Docs     | 8.6.18  |                       🟢                       |
+| ESLint           |   ✅ Quality   | 10.3.0  |   🟢 (security plugin re-enabled and active)   |
+| DOMPurify        |  ✅ Security   |  3.4.9  |                       🟢                       |
+| `@xterm/xterm`   |  ✅ Terminal   |  6.0.0  |                       🟢                       |
+| `vue3-gettext`   |    ✅ i18n     |  4.0.1  |                       🟢                       |
+| `@novnc/novnc`   |   ✅ Remote    |  1.7.0  |                       🟢                       |
+| ECharts          |   ✅ Charts    |  6.0.0  |                       🟢                       |
+| Yarn             | ✅ Package Mgr |  4.1.0  |                       🟢                       |
 
 ---
 
