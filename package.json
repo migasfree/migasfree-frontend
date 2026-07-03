@@ -64,8 +64,8 @@
     "vue3-gettext": "4.0.1"
   },
   "devDependencies": {
+    "@cypress/vite-dev-server": "^7.3.3",
     "@cypress/vue": "6.0.3",
-    "@cypress/webpack-dev-server": "5.6.2",
     "@eslint/js": "10.0.1",
     "@pinia/testing": "1.0.3",
     "@quasar/app-webpack": "4.4.5",
@@ -73,7 +73,7 @@
     "@storybook/addon-a11y": "8.6.18",
     "@storybook/addon-links": "8.6.18",
     "@storybook/vue3": "8.6.18",
-    "@storybook/vue3-webpack5": "8.6.18",
+    "@storybook/vue3-vite": "8.6.18",
     "@vitejs/plugin-vue": "6.0.7",
     "@vitest/coverage-v8": "4.1.9",
     "@vue/eslint-config-prettier": "10.2.0",
