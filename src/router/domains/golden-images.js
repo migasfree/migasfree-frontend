@@ -4,7 +4,7 @@ export default [
     name: 'configs-dashboard',
     component: () =>
       import(
-        /* webpackChunkName: "golden-images" */ 'pages/golden-images/configs/index'
+        /* webpackChunkName: "golden-images" */ 'pages/golden-images/configs/index.vue'
       ),
   },
   {
@@ -12,7 +12,7 @@ export default [
     name: 'configs-list',
     component: () =>
       import(
-        /* webpackChunkName: "golden-images" */ 'pages/golden-images/configs/results/list'
+        /* webpackChunkName: "golden-images" */ 'pages/golden-images/configs/results/list.vue'
       ),
   },
   {
@@ -20,7 +20,7 @@ export default [
     name: 'config-add',
     component: () =>
       import(
-        /* webpackChunkName: "golden-images" */ 'pages/golden-images/configs/results/detail'
+        /* webpackChunkName: "golden-images" */ 'pages/golden-images/configs/results/detail.vue'
       ),
   },
   {
@@ -28,7 +28,7 @@ export default [
     name: 'config-detail',
     component: () =>
       import(
-        /* webpackChunkName: "golden-images" */ 'pages/golden-images/configs/results/detail'
+        /* webpackChunkName: "golden-images" */ 'pages/golden-images/configs/results/detail.vue'
       ),
   },
 
@@ -37,7 +37,7 @@ export default [
     name: 'flavours-dashboard',
     component: () =>
       import(
-        /* webpackChunkName: "golden-images" */ 'pages/golden-images/flavours/index'
+        /* webpackChunkName: "golden-images" */ 'pages/golden-images/flavours/index.vue'
       ),
   },
   {
@@ -45,7 +45,7 @@ export default [
     name: 'flavours-list',
     component: () =>
       import(
-        /* webpackChunkName: "golden-images" */ 'pages/golden-images/flavours/results/list'
+        /* webpackChunkName: "golden-images" */ 'pages/golden-images/flavours/results/list.vue'
       ),
   },
   {
@@ -53,7 +53,7 @@ export default [
     name: 'flavour-add',
     component: () =>
       import(
-        /* webpackChunkName: "golden-images" */ 'pages/golden-images/flavours/results/detail'
+        /* webpackChunkName: "golden-images" */ 'pages/golden-images/flavours/results/detail.vue'
       ),
   },
   {
@@ -61,7 +61,7 @@ export default [
     name: 'flavour-detail',
     component: () =>
       import(
-        /* webpackChunkName: "golden-images" */ 'pages/golden-images/flavours/results/detail'
+        /* webpackChunkName: "golden-images" */ 'pages/golden-images/flavours/results/detail.vue'
       ),
   },
 
@@ -74,7 +74,7 @@ export default [
     name: 'releases-list',
     component: () =>
       import(
-        /* webpackChunkName: "golden-images" */ 'pages/golden-images/releases/results/list'
+        /* webpackChunkName: "golden-images" */ 'pages/golden-images/releases/results/list.vue'
       ),
   },
   {
@@ -82,7 +82,7 @@ export default [
     name: 'release-add',
     component: () =>
       import(
-        /* webpackChunkName: "golden-images" */ 'pages/golden-images/releases/results/detail'
+        /* webpackChunkName: "golden-images" */ 'pages/golden-images/releases/results/detail.vue'
       ),
   },
   {
@@ -90,7 +90,7 @@ export default [
     name: 'release-detail',
     component: () =>
       import(
-        /* webpackChunkName: "golden-images" */ 'pages/golden-images/releases/results/detail'
+        /* webpackChunkName: "golden-images" */ 'pages/golden-images/releases/results/detail.vue'
       ),
   },
 
@@ -99,7 +99,7 @@ export default [
     name: 'builds-dashboard',
     component: () =>
       import(
-        /* webpackChunkName: "golden-images" */ 'pages/golden-images/builds/index'
+        /* webpackChunkName: "golden-images" */ 'pages/golden-images/builds/index.vue'
       ),
   },
   {
@@ -107,7 +107,7 @@ export default [
     name: 'builds-list',
     component: () =>
       import(
-        /* webpackChunkName: "golden-images" */ 'pages/golden-images/builds/results/list'
+        /* webpackChunkName: "golden-images" */ 'pages/golden-images/builds/results/list.vue'
       ),
   },
   {
@@ -115,7 +115,7 @@ export default [
     name: 'build-detail',
     component: () =>
       import(
-        /* webpackChunkName: "golden-images" */ 'pages/golden-images/builds/results/detail'
+        /* webpackChunkName: "golden-images" */ 'pages/golden-images/builds/results/detail.vue'
       ),
   },
 ]

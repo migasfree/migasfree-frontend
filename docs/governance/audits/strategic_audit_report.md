@@ -146,11 +146,11 @@ graph LR
 
 #### ⚠️ 5.1.2 Vue 3 + Quasar Concerns
 
-| ID      | Severidad | Hallazgo (Crítica)                                                                                                                                 |                                Contraargumentación (Defensa)                                 | Recomendación Final                                                                                                                                                                                                   |
-| :------ | :-------: | :------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| VUE-001 | 🟡 Medium | Mixed Composition API (`<script setup>`) and Options API across legacy components; inconsistent patterns increase onboarding friction (Remediated) |      [Virtual Adversary]: Both APIs are valid in Vue 3; interoperability is guaranteed       | **[Remediated ✅]** Established Composition API migration guideline in `docs/how-to/contributing.md`. Audited codebase: 100% of components (176/176) are fully migrated to `<script setup>`                           |
-| VUE-002 | 🟡 Medium | `eslint-plugin-security` disabled in `eslint.config.js` due to ESLint v10 compatibility issue (Remediated)                                         |         [Virtual Adversary]: Tracked with a `// TODO` comment; upstream fix pending          | **[Remediated ✅]** Retained ESLint v10.3.0 and enabled `eslint-plugin-security@4.0.0` in `eslint.config.js`, confirming full compatibility and successful static analysis execution.                                 |
-| VUE-003 |  🟢 Low   | Quasar `app-webpack` v4.4.5 uses Webpack 5.108 rather than Vite; larger dev server startup time vs Quasar CLI Vite mode (Phase 1 Remediated)       | [Virtual Adversary]: Webpack provides mature code-splitting; tooling migration can be phased | **[Phase 1 Remediated ✅]** Successfully migrated Storybook (`@storybook/vue3-vite`) and Cypress (`@cypress/vite-dev-server`) to Vite. Main app `@quasar/app-vite` migration scheduled for next major Quasar release. |
+| ID      | Severidad | Hallazgo (Crítica)                                                                                                                                 |                                Contraargumentación (Defensa)                                 | Recomendación Final                                                                                                                                                                                   |
+| :------ | :-------: | :------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| VUE-001 | 🟡 Medium | Mixed Composition API (`<script setup>`) and Options API across legacy components; inconsistent patterns increase onboarding friction (Remediated) |      [Virtual Adversary]: Both APIs are valid in Vue 3; interoperability is guaranteed       | **[Remediated ✅]** Established Composition API migration guideline in `docs/how-to/contributing.md`. Audited codebase: 100% of components (176/176) are fully migrated to `<script setup>`           |
+| VUE-002 | 🟡 Medium | `eslint-plugin-security` disabled in `eslint.config.js` due to ESLint v10 compatibility issue (Remediated)                                         |         [Virtual Adversary]: Tracked with a `// TODO` comment; upstream fix pending          | **[Remediated ✅]** Retained ESLint v10.3.0 and enabled `eslint-plugin-security@4.0.0` in `eslint.config.js`, confirming full compatibility and successful static analysis execution.                 |
+| VUE-003 |  🟢 Low   | Quasar `app-webpack` legacy Webpack build infrastructure (Remediated)                                                                              | [Virtual Adversary]: Webpack provides mature code-splitting; tooling migration can be phased | **[Remediated ✅]** Fully migrated main application from `@quasar/app-webpack` to `@quasar/app-vite` (v2.0.5) and Vite 8. All tooling (Storybook, Cypress, Vitest, Main App) is now 100% Vite-native. |
 
 ### 5.2 Vue + Quasar Recommendations Summary
 
@@ -279,9 +279,9 @@ graph TD
 
 **P3 — Low**
 
-| ID      |   Tech/Area   | Recommendation                                                                                            |
-| :------ | :-----------: | :-------------------------------------------------------------------------------------------------------- |
-| VUE-003 | Quasar / Vite | ~~Migrate Storybook & Cypress to Vite~~ (Phase 1 Remediated ✅); evaluate `@quasar/app-vite` for main app |
+| ID      |   Tech/Area   | Recommendation                                                                        |
+| :------ | :-----------: | :------------------------------------------------------------------------------------ |
+| VUE-003 | Quasar / Vite | ~~Migrate main application and tooling to @quasar/app-vite & Vite 8~~ (Remediated ✅) |
 
 ---
 

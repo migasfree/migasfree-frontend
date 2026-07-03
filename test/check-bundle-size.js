@@ -3,7 +3,10 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const JS_DIR = path.resolve(__dirname, '../dist/spa/js')
+const distSpaDir = path.resolve(__dirname, '../dist/spa')
+const JS_DIR = fs.existsSync(path.join(distSpaDir, 'assets'))
+  ? path.join(distSpaDir, 'assets')
+  : path.join(distSpaDir, 'js')
 
 const APP_LIMIT = 1000 * 1024 // 1000 KB
 const SINGLE_LIMIT = 1500 * 1024 // 1500 KB
@@ -27,7 +30,11 @@ for (const file of files) {
   const size = stats.size
   const sizeKb = (size / 1024).toFixed(2)
 
-  if (file.startsWith('app.')) {
+  if (
+    file.startsWith('app.') ||
+    file.startsWith('index-') ||
+    file.startsWith('index.')
+  ) {
     console.log(`- ${file}: ${sizeKb} KB (Limit: ${APP_LIMIT / 1024} KB)`)
     if (size > APP_LIMIT) {
       console.error(

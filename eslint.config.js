@@ -1,6 +1,6 @@
 import js from '@eslint/js'
 import globals from 'globals'
-import pluginQuasar from '@quasar/app-webpack/eslint'
+import pluginQuasar from '@quasar/app-vite/eslint'
 import pluginVue from 'eslint-plugin-vue'
 import pluginVueA11y from 'eslint-plugin-vuejs-accessibility'
 import pluginSecurity from 'eslint-plugin-security'

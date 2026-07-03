@@ -8,7 +8,7 @@ export default [
     name: 'manufacturers-list',
     component: () =>
       import(
-        /* webpackChunkName: "devices" */ 'pages/devices/manufacturers/results/list'
+        /* webpackChunkName: "devices" */ 'pages/devices/manufacturers/results/list.vue'
       ),
   },
   {
@@ -16,7 +16,7 @@ export default [
     name: 'manufacturer-add',
     component: () =>
       import(
-        /* webpackChunkName: "devices" */ 'pages/devices/manufacturers/results/detail'
+        /* webpackChunkName: "devices" */ 'pages/devices/manufacturers/results/detail.vue'
       ),
   },
   {
@@ -24,7 +24,7 @@ export default [
     name: 'manufacturer-detail',
     component: () =>
       import(
-        /* webpackChunkName: "devices" */ 'pages/devices/manufacturers/results/detail'
+        /* webpackChunkName: "devices" */ 'pages/devices/manufacturers/results/detail.vue'
       ),
   },
 
@@ -32,14 +32,16 @@ export default [
     path: '/models',
     name: 'models-dashboard',
     component: () =>
-      import(/* webpackChunkName: "devices" */ 'pages/devices/models/index'),
+      import(
+        /* webpackChunkName: "devices" */ 'pages/devices/models/index.vue'
+      ),
   },
   {
     path: '/models/results',
     name: 'models-list',
     component: () =>
       import(
-        /* webpackChunkName: "devices" */ 'pages/devices/models/results/list'
+        /* webpackChunkName: "devices" */ 'pages/devices/models/results/list.vue'
       ),
   },
   {
@@ -47,7 +49,7 @@ export default [
     name: 'model-add',
     component: () =>
       import(
-        /* webpackChunkName: "devices" */ 'pages/devices/models/results/detail'
+        /* webpackChunkName: "devices" */ 'pages/devices/models/results/detail.vue'
       ),
   },
   {
@@ -55,7 +57,7 @@ export default [
     name: 'model-detail',
     component: () =>
       import(
-        /* webpackChunkName: "devices" */ 'pages/devices/models/results/detail'
+        /* webpackChunkName: "devices" */ 'pages/devices/models/results/detail.vue'
       ),
   },
 
@@ -68,7 +70,7 @@ export default [
     name: 'capabilities-list',
     component: () =>
       import(
-        /* webpackChunkName: "devices" */ 'pages/devices/capabilities/results/list'
+        /* webpackChunkName: "devices" */ 'pages/devices/capabilities/results/list.vue'
       ),
   },
   {
@@ -76,7 +78,7 @@ export default [
     name: 'capability-add',
     component: () =>
       import(
-        /* webpackChunkName: "devices" */ 'pages/devices/capabilities/results/detail'
+        /* webpackChunkName: "devices" */ 'pages/devices/capabilities/results/detail.vue'
       ),
   },
   {
@@ -84,7 +86,7 @@ export default [
     name: 'capability-detail',
     component: () =>
       import(
-        /* webpackChunkName: "devices" */ 'pages/devices/capabilities/results/detail'
+        /* webpackChunkName: "devices" */ 'pages/devices/capabilities/results/detail.vue'
       ),
   },
 
@@ -92,14 +94,16 @@ export default [
     path: '/devices',
     name: 'devices-dashboard',
     component: () =>
-      import(/* webpackChunkName: "devices" */ 'pages/devices/devices/index'),
+      import(
+        /* webpackChunkName: "devices" */ 'pages/devices/devices/index.vue'
+      ),
   },
   {
     path: '/devices/results',
     name: 'devices-list',
     component: () =>
       import(
-        /* webpackChunkName: "devices" */ 'pages/devices/devices/results/list'
+        /* webpackChunkName: "devices" */ 'pages/devices/devices/results/list.vue'
       ),
   },
   {
@@ -107,7 +111,7 @@ export default [
     name: 'device-add',
     component: () =>
       import(
-        /* webpackChunkName: "devices" */ 'pages/devices/devices/results/detail'
+        /* webpackChunkName: "devices" */ 'pages/devices/devices/results/detail.vue'
       ),
   },
   {
@@ -115,7 +119,7 @@ export default [
     name: 'device-detail',
     component: () =>
       import(
-        /* webpackChunkName: "devices" */ 'pages/devices/devices/results/detail'
+        /* webpackChunkName: "devices" */ 'pages/devices/devices/results/detail.vue'
       ),
   },
   {
@@ -123,7 +127,7 @@ export default [
     name: 'devices-replacement',
     component: () =>
       import(
-        /* webpackChunkName: "devices" */ 'pages/devices/devices/replacement'
+        /* webpackChunkName: "devices" */ 'pages/devices/devices/replacement.vue'
       ),
   },
 
@@ -136,7 +140,7 @@ export default [
     name: 'connections-list',
     component: () =>
       import(
-        /* webpackChunkName: "devices" */ 'pages/devices/connections/results/list'
+        /* webpackChunkName: "devices" */ 'pages/devices/connections/results/list.vue'
       ),
   },
   {
@@ -144,7 +148,7 @@ export default [
     name: 'connection-add',
     component: () =>
       import(
-        /* webpackChunkName: "devices" */ 'pages/devices/connections/results/detail'
+        /* webpackChunkName: "devices" */ 'pages/devices/connections/results/detail.vue'
       ),
   },
   {
@@ -152,7 +156,7 @@ export default [
     name: 'connection-detail',
     component: () =>
       import(
-        /* webpackChunkName: "devices" */ 'pages/devices/connections/results/detail'
+        /* webpackChunkName: "devices" */ 'pages/devices/connections/results/detail.vue'
       ),
   },
 
@@ -165,7 +169,7 @@ export default [
     name: 'device-types-list',
     component: () =>
       import(
-        /* webpackChunkName: "devices" */ 'pages/devices/device-types/results/list'
+        /* webpackChunkName: "devices" */ 'pages/devices/device-types/results/list.vue'
       ),
   },
   {
@@ -173,7 +177,7 @@ export default [
     name: 'device-type-add',
     component: () =>
       import(
-        /* webpackChunkName: "devices" */ 'pages/devices/device-types/results/detail'
+        /* webpackChunkName: "devices" */ 'pages/devices/device-types/results/detail.vue'
       ),
   },
   {
@@ -181,7 +185,7 @@ export default [
     name: 'device-type-detail',
     component: () =>
       import(
-        /* webpackChunkName: "devices" */ 'pages/devices/device-types/results/detail'
+        /* webpackChunkName: "devices" */ 'pages/devices/device-types/results/detail.vue'
       ),
   },
 
@@ -194,7 +198,7 @@ export default [
     name: 'logical-devices-list',
     component: () =>
       import(
-        /* webpackChunkName: "devices" */ 'pages/devices/logical-devices/results/list'
+        /* webpackChunkName: "devices" */ 'pages/devices/logical-devices/results/list.vue'
       ),
   },
   {
@@ -202,7 +206,7 @@ export default [
     name: 'logical-device-add',
     component: () =>
       import(
-        /* webpackChunkName: "devices" */ 'pages/devices/logical-devices/results/detail'
+        /* webpackChunkName: "devices" */ 'pages/devices/logical-devices/results/detail.vue'
       ),
   },
   {
@@ -210,7 +214,7 @@ export default [
     name: 'logical-device-detail',
     component: () =>
       import(
-        /* webpackChunkName: "devices" */ 'pages/devices/logical-devices/results/detail'
+        /* webpackChunkName: "devices" */ 'pages/devices/logical-devices/results/detail.vue'
       ),
   },
 
@@ -223,7 +227,7 @@ export default [
     name: 'drivers-list',
     component: () =>
       import(
-        /* webpackChunkName: "devices" */ 'pages/devices/drivers/results/list'
+        /* webpackChunkName: "devices" */ 'pages/devices/drivers/results/list.vue'
       ),
   },
   {
@@ -231,7 +235,7 @@ export default [
     name: 'driver-add',
     component: () =>
       import(
-        /* webpackChunkName: "devices" */ 'pages/devices/drivers/results/detail'
+        /* webpackChunkName: "devices" */ 'pages/devices/drivers/results/detail.vue'
       ),
   },
   {
@@ -239,7 +243,7 @@ export default [
     name: 'driver-detail',
     component: () =>
       import(
-        /* webpackChunkName: "devices" */ 'pages/devices/drivers/results/detail'
+        /* webpackChunkName: "devices" */ 'pages/devices/drivers/results/detail.vue'
       ),
   },
 ]

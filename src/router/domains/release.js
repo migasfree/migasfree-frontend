@@ -4,7 +4,7 @@ export default [
     name: 'deployments-dashboard',
     component: () =>
       import(
-        /* webpackChunkName: "release" */ 'pages/release/deployments/index'
+        /* webpackChunkName: "release" */ 'pages/release/deployments/index.vue'
       ),
   },
   {
@@ -12,7 +12,7 @@ export default [
     name: 'deployments-list',
     component: () =>
       import(
-        /* webpackChunkName: "release" */ 'pages/release/deployments/results/list'
+        /* webpackChunkName: "release" */ 'pages/release/deployments/results/list.vue'
       ),
   },
   {
@@ -20,7 +20,7 @@ export default [
     name: 'deployment-add',
     component: () =>
       import(
-        /* webpackChunkName: "release" */ 'pages/release/deployments/results/detail'
+        /* webpackChunkName: "release" */ 'pages/release/deployments/results/detail.vue'
       ),
   },
   {
@@ -28,7 +28,7 @@ export default [
     name: 'deployment-detail',
     component: () =>
       import(
-        /* webpackChunkName: "release" */ 'pages/release/deployments/results/detail'
+        /* webpackChunkName: "release" */ 'pages/release/deployments/results/detail.vue'
       ),
   },
 
@@ -36,14 +36,16 @@ export default [
     path: '/stores',
     name: 'stores-dashboard',
     component: () =>
-      import(/* webpackChunkName: "release" */ 'pages/release/stores/index'),
+      import(
+        /* webpackChunkName: "release" */ 'pages/release/stores/index.vue'
+      ),
   },
   {
     path: '/stores/results',
     name: 'stores-list',
     component: () =>
       import(
-        /* webpackChunkName: "release" */ 'pages/release/stores/results/list'
+        /* webpackChunkName: "release" */ 'pages/release/stores/results/list.vue'
       ),
   },
   {
@@ -51,7 +53,7 @@ export default [
     name: 'store-add',
     component: () =>
       import(
-        /* webpackChunkName: "release" */ 'pages/release/stores/results/detail'
+        /* webpackChunkName: "release" */ 'pages/release/stores/results/detail.vue'
       ),
   },
   {
@@ -59,7 +61,7 @@ export default [
     name: 'store-detail',
     component: () =>
       import(
-        /* webpackChunkName: "release" */ 'pages/release/stores/results/detail'
+        /* webpackChunkName: "release" */ 'pages/release/stores/results/detail.vue'
       ),
   },
 
@@ -67,14 +69,16 @@ export default [
     path: '/packages',
     name: 'packages-dashboard',
     component: () =>
-      import(/* webpackChunkName: "release" */ 'pages/release/packages/index'),
+      import(
+        /* webpackChunkName: "release" */ 'pages/release/packages/index.vue'
+      ),
   },
   {
     path: '/packages/results',
     name: 'packages-list',
     component: () =>
       import(
-        /* webpackChunkName: "release" */ 'pages/release/packages/results/list'
+        /* webpackChunkName: "release" */ 'pages/release/packages/results/list.vue'
       ),
   },
   {
@@ -82,7 +86,7 @@ export default [
     name: 'package-add',
     component: () =>
       import(
-        /* webpackChunkName: "release" */ 'pages/release/packages/results/detail'
+        /* webpackChunkName: "release" */ 'pages/release/packages/results/detail.vue'
       ),
   },
   {
@@ -90,7 +94,7 @@ export default [
     name: 'package-detail',
     component: () =>
       import(
-        /* webpackChunkName: "release" */ 'pages/release/packages/results/detail'
+        /* webpackChunkName: "release" */ 'pages/release/packages/results/detail.vue'
       ),
   },
   {
@@ -98,7 +102,7 @@ export default [
     name: 'package-information',
     component: () =>
       import(
-        /* webpackChunkName: "release" */ 'pages/release/packages/results/information'
+        /* webpackChunkName: "release" */ 'pages/release/packages/results/information.vue'
       ),
   },
 
@@ -111,7 +115,7 @@ export default [
     name: 'package-sets-list',
     component: () =>
       import(
-        /* webpackChunkName: "release" */ 'pages/release/package-sets/results/list'
+        /* webpackChunkName: "release" */ 'pages/release/package-sets/results/list.vue'
       ),
   },
   {
@@ -119,7 +123,7 @@ export default [
     name: 'package-set-add',
     component: () =>
       import(
-        /* webpackChunkName: "release" */ 'pages/release/package-sets/results/detail'
+        /* webpackChunkName: "release" */ 'pages/release/package-sets/results/detail.vue'
       ),
   },
   {
@@ -127,7 +131,7 @@ export default [
     name: 'package-set-detail',
     component: () =>
       import(
-        /* webpackChunkName: "release" */ 'pages/release/package-sets/results/detail'
+        /* webpackChunkName: "release" */ 'pages/release/package-sets/results/detail.vue'
       ),
   },
 
@@ -136,7 +140,7 @@ export default [
     name: 'apps-dashboard',
     component: () =>
       import(
-        /* webpackChunkName: "release" */ 'pages/release/applications/index'
+        /* webpackChunkName: "release" */ 'pages/release/applications/index.vue'
       ),
   },
   {
@@ -144,7 +148,7 @@ export default [
     name: 'apps-list',
     component: () =>
       import(
-        /* webpackChunkName: "release" */ 'pages/release/applications/results/list'
+        /* webpackChunkName: "release" */ 'pages/release/applications/results/list.vue'
       ),
   },
   {
@@ -152,7 +156,7 @@ export default [
     name: 'app-add',
     component: () =>
       import(
-        /* webpackChunkName: "release" */ 'pages/release/applications/results/detail'
+        /* webpackChunkName: "release" */ 'pages/release/applications/results/detail.vue'
       ),
   },
   {
@@ -160,7 +164,7 @@ export default [
     name: 'app-detail',
     component: () =>
       import(
-        /* webpackChunkName: "release" */ 'pages/release/applications/results/detail'
+        /* webpackChunkName: "release" */ 'pages/release/applications/results/detail.vue'
       ),
   },
 
@@ -173,7 +177,7 @@ export default [
     name: 'categories-list',
     component: () =>
       import(
-        /* webpackChunkName: "release" */ 'pages/release/categories/results/list'
+        /* webpackChunkName: "release" */ 'pages/release/categories/results/list.vue'
       ),
   },
   {
@@ -181,7 +185,7 @@ export default [
     name: 'category-add',
     component: () =>
       import(
-        /* webpackChunkName: "release" */ 'pages/release/categories/results/detail'
+        /* webpackChunkName: "release" */ 'pages/release/categories/results/detail.vue'
       ),
   },
   {
@@ -189,7 +193,7 @@ export default [
     name: 'category-detail',
     component: () =>
       import(
-        /* webpackChunkName: "release" */ 'pages/release/categories/results/detail'
+        /* webpackChunkName: "release" */ 'pages/release/categories/results/detail.vue'
       ),
   },
 
@@ -197,14 +201,14 @@ export default [
     path: '/tags',
     name: 'tags-dashboard',
     component: () =>
-      import(/* webpackChunkName: "release" */ 'pages/release/tags/index'),
+      import(/* webpackChunkName: "release" */ 'pages/release/tags/index.vue'),
   },
   {
     path: '/tags/results',
     name: 'tags-list',
     component: () =>
       import(
-        /* webpackChunkName: "release" */ 'pages/release/tags/results/list'
+        /* webpackChunkName: "release" */ 'pages/release/tags/results/list.vue'
       ),
   },
   {
@@ -212,7 +216,7 @@ export default [
     name: 'tag-add',
     component: () =>
       import(
-        /* webpackChunkName: "release" */ 'pages/release/tags/results/detail'
+        /* webpackChunkName: "release" */ 'pages/release/tags/results/detail.vue'
       ),
   },
   {
@@ -220,7 +224,7 @@ export default [
     name: 'tag-detail',
     component: () =>
       import(
-        /* webpackChunkName: "release" */ 'pages/release/tags/results/detail'
+        /* webpackChunkName: "release" */ 'pages/release/tags/results/detail.vue'
       ),
   },
 ]

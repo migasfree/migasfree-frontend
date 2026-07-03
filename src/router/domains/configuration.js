@@ -8,7 +8,7 @@ export default [
     name: 'platforms-list',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/platforms/results/list'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/platforms/results/list.vue'
       ),
   },
   {
@@ -16,7 +16,7 @@ export default [
     name: 'platform-add',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/platforms/results/detail'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/platforms/results/detail.vue'
       ),
   },
   {
@@ -24,7 +24,7 @@ export default [
     name: 'platform-detail',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/platforms/results/detail'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/platforms/results/detail.vue'
       ),
   },
 
@@ -37,7 +37,7 @@ export default [
     name: 'projects-list',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/projects/results/list'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/projects/results/list.vue'
       ),
   },
   {
@@ -45,7 +45,7 @@ export default [
     name: 'project-add',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/projects/results/detail'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/projects/results/detail.vue'
       ),
   },
   {
@@ -53,7 +53,7 @@ export default [
     name: 'project-detail',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/projects/results/detail'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/projects/results/detail.vue'
       ),
   },
 
@@ -66,7 +66,7 @@ export default [
     name: 'formulas-list',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/formulas/results/list'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/formulas/results/list.vue'
       ),
   },
   {
@@ -74,7 +74,7 @@ export default [
     name: 'formula-add',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/formulas/results/detail'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/formulas/results/detail.vue'
       ),
   },
   {
@@ -82,7 +82,7 @@ export default [
     name: 'formula-detail',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/formulas/results/detail'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/formulas/results/detail.vue'
       ),
   },
 
@@ -95,7 +95,7 @@ export default [
     name: 'singularities-list',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/singularities/results/list'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/singularities/results/list.vue'
       ),
   },
   {
@@ -103,7 +103,7 @@ export default [
     name: 'singularity-add',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/singularities/results/detail'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/singularities/results/detail.vue'
       ),
   },
   {
@@ -111,7 +111,7 @@ export default [
     name: 'singularity-detail',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/singularities/results/detail'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/singularities/results/detail.vue'
       ),
   },
 
@@ -124,7 +124,7 @@ export default [
     name: 'stamps-list',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/stamps/results/list'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/stamps/results/list.vue'
       ),
   },
   {
@@ -132,7 +132,7 @@ export default [
     name: 'stamp-add',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/stamps/results/detail'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/stamps/results/detail.vue'
       ),
   },
   {
@@ -140,7 +140,7 @@ export default [
     name: 'stamp-detail',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/stamps/results/detail'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/stamps/results/detail.vue'
       ),
   },
 
@@ -153,7 +153,7 @@ export default [
     name: 'attribute-sets-list',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/attribute-sets/results/list'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/attribute-sets/results/list.vue'
       ),
   },
   {
@@ -161,7 +161,7 @@ export default [
     name: 'attribute-set-add',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/attribute-sets/results/detail'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/attribute-sets/results/detail.vue'
       ),
   },
   {
@@ -169,7 +169,7 @@ export default [
     name: 'attribute-set-detail',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/attribute-sets/results/detail'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/attribute-sets/results/detail.vue'
       ),
   },
 
@@ -182,7 +182,7 @@ export default [
     name: 'fault-definitions-list',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/fault-definitions/results/list'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/fault-definitions/results/list.vue'
       ),
   },
   {
@@ -190,7 +190,7 @@ export default [
     name: 'fault-definition-add',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/fault-definitions/results/detail'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/fault-definitions/results/detail.vue'
       ),
   },
   {
@@ -198,7 +198,7 @@ export default [
     name: 'fault-definition-detail',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/fault-definitions/results/detail'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/fault-definitions/results/detail.vue'
       ),
   },
 
@@ -211,7 +211,7 @@ export default [
     name: 'user-profiles-list',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/user-profiles/results/list'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/user-profiles/results/list.vue'
       ),
   },
   {
@@ -219,7 +219,7 @@ export default [
     name: 'user-profile-add',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/user-profiles/results/detail'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/user-profiles/results/detail.vue'
       ),
   },
   {
@@ -227,7 +227,7 @@ export default [
     name: 'user-profile-detail',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/user-profiles/results/detail'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/user-profiles/results/detail.vue'
       ),
   },
   {
@@ -235,7 +235,7 @@ export default [
     name: 'user-profile-change-password',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/user-profiles/results/changePassword'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/user-profiles/results/changePassword.vue'
       ),
   },
 
@@ -248,7 +248,7 @@ export default [
     name: 'groups-list',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/groups/results/list'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/groups/results/list.vue'
       ),
   },
   {
@@ -256,7 +256,7 @@ export default [
     name: 'group-add',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/groups/results/detail'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/groups/results/detail.vue'
       ),
   },
   {
@@ -264,7 +264,7 @@ export default [
     name: 'group-detail',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/groups/results/detail'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/groups/results/detail.vue'
       ),
   },
 
@@ -277,7 +277,7 @@ export default [
     name: 'domains-list',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/domains/results/list'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/domains/results/list.vue'
       ),
   },
   {
@@ -285,7 +285,7 @@ export default [
     name: 'domain-add',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/domains/results/detail'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/domains/results/detail.vue'
       ),
   },
   {
@@ -293,7 +293,7 @@ export default [
     name: 'domain-detail',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/domains/results/detail'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/domains/results/detail.vue'
       ),
   },
 
@@ -306,7 +306,7 @@ export default [
     name: 'scopes-list',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/scopes/results/list'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/scopes/results/list.vue'
       ),
   },
   {
@@ -314,7 +314,7 @@ export default [
     name: 'scope-add',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/scopes/results/detail'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/scopes/results/detail.vue'
       ),
   },
   {
@@ -322,7 +322,7 @@ export default [
     name: 'scope-detail',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/scopes/results/detail'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/scopes/results/detail.vue'
       ),
   },
 
@@ -335,7 +335,7 @@ export default [
     name: 'schedules-list',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/schedules/results/list'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/schedules/results/list.vue'
       ),
   },
   {
@@ -343,7 +343,7 @@ export default [
     name: 'schedule-add',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/schedules/results/detail'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/schedules/results/detail.vue'
       ),
   },
   {
@@ -351,7 +351,7 @@ export default [
     name: 'schedule-detail',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/schedules/results/detail'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/schedules/results/detail.vue'
       ),
   },
 
@@ -364,7 +364,7 @@ export default [
     name: 'policies-list',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/policies/results/list'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/policies/results/list.vue'
       ),
   },
   {
@@ -372,7 +372,7 @@ export default [
     name: 'policy-add',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/policies/results/detail'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/policies/results/detail.vue'
       ),
   },
   {
@@ -380,7 +380,7 @@ export default [
     name: 'policy-detail',
     component: () =>
       import(
-        /* webpackChunkName: "configuration" */ 'pages/configuration/policies/results/detail'
+        /* webpackChunkName: "configuration" */ 'pages/configuration/policies/results/detail.vue'
       ),
   },
 ]

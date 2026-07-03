@@ -3,6 +3,12 @@ import dayjs from 'dayjs'
 import relativeTime from 'dayjs/plugin/relativeTime.js'
 import localeData from 'dayjs/plugin/localeData.js'
 
+import 'dayjs/locale/es.js'
+import 'dayjs/locale/ca.js'
+import 'dayjs/locale/eu.js'
+import 'dayjs/locale/fr.js'
+import 'dayjs/locale/gl.js'
+
 dayjs.extend(relativeTime)
 dayjs.extend(localeData)
 
@@ -29,15 +35,7 @@ export default function useDate() {
   const { $gettext, current } = useGettext()
 
   const locale = current.split('_')[0]
-
-  ;(async () => {
-    try {
-      const module = await import(`dayjs/locale/${locale}.js`)
-      dayjs.locale(module.default.name)
-    } catch (error) {
-      console.warn(`Locale ${locale} not found for Day.js`, error)
-    }
-  })()
+  dayjs.locale(locale)
 
   const localeDate = {
     days: [

@@ -6,7 +6,6 @@
 // Configuration for your app
 // https://v2.quasar.dev/quasar-cli-webpack/quasar-config-file
 
-import ESLintPlugin from 'eslint-webpack-plugin'
 import { defineConfig } from '#q-app/wrappers'
 import { fileURLToPath } from 'node:url'
 import fs from 'fs'
@@ -31,104 +30,61 @@ export default defineConfig((ctx) => {
   const MIGASFREE_SERVER = getEnvVar('MIGASFREE_SERVER')
 
   return {
-    // https://v2.quasar.dev/quasar-cli-webpack/supporting-ts
     supportTS: false,
-
-    // https://v2.quasar.dev/quasar-cli-webpack/prefetch-feature
-    // preFetch: true,
 
     // app boot file (/src/boot)
     // --> boot files are part of "main.js"
-    // https://v2.quasar.dev/quasar-cli-webpack/boot-files
-    boot: ['axios', 'fonts', 'gettext', 'vue-good-table-next', 'ui-defaults'],
-
-    // https://v2.quasar.dev/quasar-cli-webpack/quasar-config-file#css
-    css: ['style.css'],
-
-    // https://github.com/quasarframework/quasar/tree/dev/extras
-    extras: [
-      // 'ionicons-v4',
-      'mdi-v7',
-      // 'fontawesome-v6',
-      // 'eva-icons',
-      // 'themify',
-      // 'line-awesome',
-      // 'roboto-font-latin-ext', // this or either 'roboto-font', NEVER both!
-
-      // 'roboto-font', // optional, you are not bound to it
-      'material-icons', // optional, you are not bound to it
+    boot: [
+      'axios',
+      'fonts',
+      'gettext',
+      'vue-good-table-next',
+      'ui-defaults',
+      'qmarkdown',
     ],
 
-    // Full list of options: https://v2.quasar.dev/quasar-cli-webpack/quasar-config-file#build
+    css: ['style.css'],
+
+    extras: ['mdi-v7', 'material-icons'],
+
     build: {
       env: {
         MIGASFREE_SERVER: MIGASFREE_SERVER || 'http://localhost',
       },
-      // publicPath: '/',
-      vueRouterMode: 'history', // available values: 'hash', 'history'
-
-      // webpackTranspile: false,
-
-      // Add dependencies for transpiling with Babel (Array of string/regex)
-      // (from node_modules, which are by default not transpiled).
-      // Applies only if "webpackTranspile" is set to true.
-      // webpackTranspileDependencies: [],
-
-      // rtl: true, // https://quasar.dev/options/rtl-support
-      // preloadChunks: true,
-      // webpackShowProgress: false,
-      // gzip: true,
+      vueRouterMode: 'history',
       analyze: true,
-      // webpackDevtool: ?,
 
-      // Options below are automatically set depending on the env, set them if you want to override
-      // extractCSS: false,
-
-      // https://v2.quasar.dev/quasar-cli-webpack/handling-webpack
-      // "chain" is a webpack-chain object https://github.com/sorrycc/webpack-chain
-      // chainWebpack (/* chain, { isClient, isServer } */) {}
-
-      chainWebpack(chain) {
-        chain.resolve.alias.set(
-          'composables',
-          fileURLToPath(new URL('./src/composables', import.meta.url)),
-        )
-
-        chain.resolve.alias.set(
-          'config',
-          fileURLToPath(new URL('./src/config', import.meta.url)),
-        )
-
-        chain.resolve.alias.set(
-          'utils',
-          fileURLToPath(new URL('./src/utils', import.meta.url)),
-        )
-
-        const splitChunks = chain.optimization.get('splitChunks') || {}
-        chain.optimization.splitChunks({
-          ...splitChunks,
-          cacheGroups: {
-            ...(splitChunks.cacheGroups || {}),
-            echarts: {
-              name: 'chunk-echarts',
-              test: /[\\/]node_modules[\\/](echarts|vue-echarts)[\\/]/,
-              chunks: 'all',
-              priority: 20,
-            },
-            leaflet: {
-              name: 'chunk-leaflet',
-              test: /[\\/]node_modules[\\/](leaflet|@vue-leaflet)[\\/]/,
-              chunks: 'all',
-              priority: 20,
-            },
-          },
-        })
+      alias: {
+        composables: fileURLToPath(
+          new URL('./src/composables', import.meta.url),
+        ),
+        config: fileURLToPath(new URL('./src/config', import.meta.url)),
+        utils: fileURLToPath(new URL('./src/utils', import.meta.url)),
       },
 
-      extendWebpack(cfg) {
-        cfg.externals = {
-          ...cfg.externals,
-          fs: 'commonjs fs',
+      extendViteConf(viteConf) {
+        viteConf.build = viteConf.build || {}
+        viteConf.build.target = 'esnext'
+        viteConf.optimizeDeps = viteConf.optimizeDeps || {}
+        viteConf.optimizeDeps.esbuildOptions =
+          viteConf.optimizeDeps.esbuildOptions || {}
+        viteConf.optimizeDeps.esbuildOptions.target = 'esnext'
+        viteConf.resolve = viteConf.resolve || {}
+        viteConf.resolve.extensions = [
+          '.mjs',
+          '.js',
+          '.ts',
+          '.jsx',
+          '.tsx',
+          '.json',
+          '.vue',
+        ]
+        viteConf.build.rollupOptions = viteConf.build.rollupOptions || {}
+        viteConf.build.rollupOptions.output =
+          viteConf.build.rollupOptions.output || {}
+        viteConf.build.rollupOptions.output.manualChunks = {
+          'chunk-echarts': ['echarts', 'vue-echarts'],
+          'chunk-leaflet': ['leaflet', '@vue-leaflet/vue-leaflet'],
         }
       },
     },
@@ -295,20 +251,6 @@ export default defineConfig((ctx) => {
         // https://www.electron.build/configuration/configuration
 
         appId: 'migasfree-frontend',
-      },
-
-      // "chain" is a webpack-chain object https://github.com/neutrinojs/webpack-chain
-
-      chainWebpackMain(chain) {
-        chain
-          .plugin('eslint-webpack-plugin')
-          .use(ESLintPlugin, [{ extensions: ['js'] }])
-      },
-
-      chainWebpackPreload(chain) {
-        chain
-          .plugin('eslint-webpack-plugin')
-          .use(ESLintPlugin, [{ extensions: ['js'] }])
       },
     },
 

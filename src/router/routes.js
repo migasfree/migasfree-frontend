@@ -7,12 +7,12 @@ import dataRoutes from './domains/data.js'
 const routes = [
   {
     path: '/',
-    component: () => import('layouts/MainLayout'),
+    component: () => import('layouts/MainLayout.vue'),
     children: [
       {
         path: '',
         name: 'home',
-        component: () => import('pages/Dashboard'),
+        component: () => import('pages/Dashboard.vue'),
       },
       ...configurationRoutes,
       ...devicesRoutes,

@@ -3,14 +3,14 @@ export default [
     path: '/computers',
     name: 'computers-dashboard',
     component: () =>
-      import(/* webpackChunkName: "data" */ 'pages/data/computers/index'),
+      import(/* webpackChunkName: "data" */ 'pages/data/computers/index.vue'),
   },
   {
     path: '/computers/results',
     name: 'computers-list',
     component: () =>
       import(
-        /* webpackChunkName: "data" */ 'pages/data/computers/results/list'
+        /* webpackChunkName: "data" */ 'pages/data/computers/results/list.vue'
       ),
   },
   {
@@ -18,7 +18,7 @@ export default [
     name: 'computer-detail',
     component: () =>
       import(
-        /* webpackChunkName: "data" */ 'pages/data/computers/results/detail'
+        /* webpackChunkName: "data" */ 'pages/data/computers/results/detail.vue'
       ),
   },
   {
@@ -26,7 +26,7 @@ export default [
     name: 'computer-events',
     component: () =>
       import(
-        /* webpackChunkName: "data" */ 'pages/data/computers/results/events'
+        /* webpackChunkName: "data" */ 'pages/data/computers/results/events.vue'
       ),
   },
   {
@@ -34,7 +34,7 @@ export default [
     name: 'computer-simulate',
     component: () =>
       import(
-        /* webpackChunkName: "data" */ 'pages/data/computers/results/simulate'
+        /* webpackChunkName: "data" */ 'pages/data/computers/results/simulate.vue'
       ),
   },
   {
@@ -42,21 +42,23 @@ export default [
     name: 'computer-hardware',
     component: () =>
       import(
-        /* webpackChunkName: "data" */ 'pages/data/computers/results/hardware'
+        /* webpackChunkName: "data" */ 'pages/data/computers/results/hardware.vue'
       ),
   },
   {
     path: '/computers/replacement',
     name: 'computers-replacement',
     component: () =>
-      import(/* webpackChunkName: "data" */ 'pages/data/computers/replacement'),
+      import(
+        /* webpackChunkName: "data" */ 'pages/data/computers/replacement.vue'
+      ),
   },
   {
     path: '/computers/software-compare',
     name: 'computers-software-compare',
     component: () =>
       import(
-        /* webpackChunkName: "data" */ 'pages/data/computers/softwareCompare'
+        /* webpackChunkName: "data" */ 'pages/data/computers/softwareCompare.vue'
       ),
   },
   {
@@ -73,7 +75,7 @@ export default [
     name: 'packages-history-dashboard',
     component: () =>
       import(
-        /* webpackChunkName: "data" */ 'pages/data/packages-history/index'
+        /* webpackChunkName: "data" */ 'pages/data/packages-history/index.vue'
       ),
   },
   {
@@ -81,7 +83,7 @@ export default [
     name: 'packages-history-list',
     component: () =>
       import(
-        /* webpackChunkName: "data" */ 'pages/data/packages-history/results/list'
+        /* webpackChunkName: "data" */ 'pages/data/packages-history/results/list.vue'
       ),
   },
 
@@ -93,33 +95,37 @@ export default [
     path: '/users/results',
     name: 'users-list',
     component: () =>
-      import(/* webpackChunkName: "data" */ 'pages/data/users/results/list'),
+      import(
+        /* webpackChunkName: "data" */ 'pages/data/users/results/list.vue'
+      ),
   },
   {
     path: '/users/results/:id',
     name: 'user-detail',
     component: () =>
-      import(/* webpackChunkName: "data" */ 'pages/data/users/results/detail'),
+      import(
+        /* webpackChunkName: "data" */ 'pages/data/users/results/detail.vue'
+      ),
   },
 
   {
     path: '/features',
     name: 'attributes-dashboard',
     component: () =>
-      import(/* webpackChunkName: "data" */ 'pages/data/attributes/index'),
+      import(/* webpackChunkName: "data" */ 'pages/data/attributes/index.vue'),
   },
   {
     path: '/features',
     name: 'features-dashboard',
     component: () =>
-      import(/* webpackChunkName: "data" */ 'pages/data/attributes/index'),
+      import(/* webpackChunkName: "data" */ 'pages/data/attributes/index.vue'),
   },
   {
     path: '/features/results',
     name: 'attributes-list',
     component: () =>
       import(
-        /* webpackChunkName: "data" */ 'pages/data/attributes/results/list'
+        /* webpackChunkName: "data" */ 'pages/data/attributes/results/list.vue'
       ),
   },
   {
@@ -127,7 +133,7 @@ export default [
     name: 'features-list',
     component: () =>
       import(
-        /* webpackChunkName: "data" */ 'pages/data/attributes/results/list'
+        /* webpackChunkName: "data" */ 'pages/data/attributes/results/list.vue'
       ),
   },
   {
@@ -135,7 +141,7 @@ export default [
     name: 'attribute-detail',
     component: () =>
       import(
-        /* webpackChunkName: "data" */ 'pages/data/attributes/results/detail'
+        /* webpackChunkName: "data" */ 'pages/data/attributes/results/detail.vue'
       ),
   },
   {
@@ -143,7 +149,7 @@ export default [
     name: 'feature-detail',
     component: () =>
       import(
-        /* webpackChunkName: "data" */ 'pages/data/attributes/results/detail'
+        /* webpackChunkName: "data" */ 'pages/data/attributes/results/detail.vue'
       ),
   },
 
@@ -151,7 +157,7 @@ export default [
     path: '/syncs',
     name: 'syncs-dashboard',
     component: () =>
-      import(/* webpackChunkName: "data" */ 'pages/data/syncs/index'),
+      import(/* webpackChunkName: "data" */ 'pages/data/syncs/index.vue'),
   },
   {
     path: '/syncs',
@@ -161,14 +167,16 @@ export default [
     path: '/syncs/results',
     name: 'syncs-list',
     component: () =>
-      import(/* webpackChunkName: "data" */ 'pages/data/syncs/results/list'),
+      import(
+        /* webpackChunkName: "data" */ 'pages/data/syncs/results/list.vue'
+      ),
   },
 
   {
     path: '/errors',
     name: 'errors-dashboard',
     component: () =>
-      import(/* webpackChunkName: "data" */ 'pages/data/errors/index'),
+      import(/* webpackChunkName: "data" */ 'pages/data/errors/index.vue'),
   },
   {
     path: '/errors',
@@ -178,20 +186,24 @@ export default [
     path: '/errors/results',
     name: 'errors-list',
     component: () =>
-      import(/* webpackChunkName: "data" */ 'pages/data/errors/results/list'),
+      import(
+        /* webpackChunkName: "data" */ 'pages/data/errors/results/list.vue'
+      ),
   },
   {
     path: '/errors/results/:id',
     name: 'error-detail',
     component: () =>
-      import(/* webpackChunkName: "data" */ 'pages/data/errors/results/detail'),
+      import(
+        /* webpackChunkName: "data" */ 'pages/data/errors/results/detail.vue'
+      ),
   },
 
   {
     path: '/faults',
     name: 'faults-dashboard',
     component: () =>
-      import(/* webpackChunkName: "data" */ 'pages/data/faults/index'),
+      import(/* webpackChunkName: "data" */ 'pages/data/faults/index.vue'),
   },
   {
     path: '/faults',
@@ -201,20 +213,24 @@ export default [
     path: '/faults/results',
     name: 'faults-list',
     component: () =>
-      import(/* webpackChunkName: "data" */ 'pages/data/faults/results/list'),
+      import(
+        /* webpackChunkName: "data" */ 'pages/data/faults/results/list.vue'
+      ),
   },
   {
     path: '/faults/results/:id',
     name: 'fault-detail',
     component: () =>
-      import(/* webpackChunkName: "data" */ 'pages/data/faults/results/detail'),
+      import(
+        /* webpackChunkName: "data" */ 'pages/data/faults/results/detail.vue'
+      ),
   },
 
   {
     path: '/status-logs',
     name: 'status-logs-dashboard',
     component: () =>
-      import(/* webpackChunkName: "data" */ 'pages/data/status-logs/index'),
+      import(/* webpackChunkName: "data" */ 'pages/data/status-logs/index.vue'),
   },
   {
     path: '/status-logs',
@@ -225,7 +241,7 @@ export default [
     name: 'status-logs-list',
     component: () =>
       import(
-        /* webpackChunkName: "data" */ 'pages/data/status-logs/results/list'
+        /* webpackChunkName: "data" */ 'pages/data/status-logs/results/list.vue'
       ),
   },
 
@@ -233,7 +249,7 @@ export default [
     path: '/migrations',
     name: 'migrations-dashboard',
     component: () =>
-      import(/* webpackChunkName: "data" */ 'pages/data/migrations/index'),
+      import(/* webpackChunkName: "data" */ 'pages/data/migrations/index.vue'),
   },
   {
     path: '/migrations',
@@ -244,7 +260,7 @@ export default [
     name: 'migrations-list',
     component: () =>
       import(
-        /* webpackChunkName: "data" */ 'pages/data/migrations/results/list'
+        /* webpackChunkName: "data" */ 'pages/data/migrations/results/list.vue'
       ),
   },
 
@@ -256,14 +272,18 @@ export default [
     path: '/messages/results',
     name: 'messages-list',
     component: () =>
-      import(/* webpackChunkName: "data" */ 'pages/data/messages/results/list'),
+      import(
+        /* webpackChunkName: "data" */ 'pages/data/messages/results/list.vue'
+      ),
   },
 
   {
     path: '/notifications',
     name: 'notifications-dashboard',
     component: () =>
-      import(/* webpackChunkName: "data" */ 'pages/data/notifications/index'),
+      import(
+        /* webpackChunkName: "data" */ 'pages/data/notifications/index.vue'
+      ),
   },
   {
     path: '/notifications',
@@ -274,7 +294,7 @@ export default [
     name: 'notifications-list',
     component: () =>
       import(
-        /* webpackChunkName: "data" */ 'pages/data/notifications/results/list'
+        /* webpackChunkName: "data" */ 'pages/data/notifications/results/list.vue'
       ),
   },
 ]
