@@ -18,9 +18,10 @@ The system consists of two primary files, each with a single, distinct responsib
 
 This is the foundation of the Design System. It stores all custom CSS variables globally within the `:root` and `[data-theme='dark']` / `.body--dark` scopes.
 
-- **Purpose**: By defining raw CSS variables (`--brand-primary`, `--bg-card`, etc.), the application leverages the power of native CSS theming.
-- **Benefit**: This enables seamless, instantaneous switching between Light and Dark modes at runtime via JavaScript (modifying the `data-theme` attribute on the `body` tag) without any need to recompile CSS processors.
-- **Contents**: Base typography rules, grid layout primitives, component resets, and color palettes.
+- **Purpose**: By defining raw CSS variables (`--brand-primary`, `--bg-card`, `--success`, etc.), the application leverages native CSS custom properties with WCAG 2.1 AA/AAA verified contrast ratios in both light and dark modes.
+- **Benefit**: Enables seamless, instantaneous switching between Light and Dark modes at runtime via JavaScript (modifying the `data-theme` attribute on `html` and `body`) without needing to recompile CSS processors.
+- **Theme Persistence**: Theme selection is stored in `localStorage` as the single source of truth. If no stored preference exists, the system automatically falls back to `window.matchMedia('(prefers-color-scheme: dark)')` to respect the OS theme on initial load.
+- **Contents**: Base typography rules, grid layout primitives, component resets, color palettes, and global WCAG utility overrides for Quasar text/badge components.
 
 ### 2. `quasar.variables.sass` (The Framework Integrator)
 

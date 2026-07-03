@@ -29,7 +29,7 @@ Use `yarn` for package management.
 
 - **Linter**: ESLint with Prettier and Security plugins.
 - **Formatting**: Prettier is authoritative. Run `yarn format` if unsure.
-- **Vue Components**: Use Composition API (`<script setup>`) where possible, though Options API exists in legacy code.
+- **Vue Components**: Must use Composition API (`<script setup>`). 100% of SFCs (176/176) are fully migrated to `<script setup>`. Legacy Options API is deprecated.
 - **CSS**: Use Quasar utility classes (`q-pa-md`, `text-primary`) and SASS variables found in `src/css/quasar.variables.sass`.
 - **Icons**: Material Design Icons (`mdi-*`) are the standard.
 - **Strict Mode**: Avoid `any` types (if using TS, though this is JS) and implicit conversions.

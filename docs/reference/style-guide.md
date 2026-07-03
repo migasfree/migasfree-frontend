@@ -34,12 +34,14 @@ In dark mode, the scheme adapts dynamically for graphical interfaces and website
 - `Primary` (Actionable texts): `#fefce8` (Cream)
 - `Text-Main`: `#fefce8`
 
-**Semantic Colors (Use only to denote states):**
+**Semantic Colors (WCAG 2.1 AA/AAA Verified Inverted Tokens):**
 
-- **Success**: `#166534` (Green) / Light Surface: `rgba(22, 101, 52, 0.08)`
-- **Warning**: `#a16207` (Dark Yellow/Ochre) / Light Surface: `rgba(161, 98, 7, 0.08)`
-- **Critical/Error**: `#dc2626` (Red) / Light Surface: `rgba(220, 38, 38, 0.08)`
-- **Info**: `#1e40af` (Blue) / Light Surface: `rgba(30, 64, 175, 0.08)`
+- **Success**: `#166534` (Green - Light) / Dark Mode Inverted: `#4ade80` (10.59:1 ratio against `#1a1210`) / Light Surface: `rgba(22, 101, 52, 0.08)`
+- **Warning**: `#a16207` (Dark Yellow - Light) / Dark Mode Inverted: `#fbbf24` (11.05:1 ratio) / Light Surface: `rgba(161, 98, 7, 0.08)`
+- **Critical/Error**: `#dc2626` (Red - Light) / Dark Mode Inverted: `#f87171` (6.67:1 ratio) / Light Surface: `rgba(220, 38, 38, 0.08)`
+- **Info**: `#1e40af` (Blue - Light) / Dark Mode Inverted: `#38bdf8` (8.61:1 ratio) / Light Surface: `rgba(30, 64, 175, 0.08)`
+
+_Note on Badge Text Contrast_: In Light Mode, status badges use dark background tones with white text (`#ffffff`). In Dark Mode, status badges use translucent pastel backgrounds (`rgba(..., 0.15)`) with dark text (`#0d0807`) to guarantee WCAG AA (>4.5:1) legibility across all UI elements.
 
 _Note on technical implementation: If the project uses styled frameworks (like Quasar, Vuetify, Tailwind, or vanilla SCSS), the base utilities or variables must be explicitly mapped to these global corporate CSS properties._
 
