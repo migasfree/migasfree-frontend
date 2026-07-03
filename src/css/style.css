@@ -520,7 +520,7 @@ h1,
   font-weight: 500;
   color: var(--text-main);
   padding-top: 24px !important;
-  padding-bottom: 4px !important;
+  padding-bottom: 6px !important;
 }
 
 /* Auto-Height / Chips Field Equalization */
@@ -532,6 +532,7 @@ h1,
 .q-field--auto-height:not(.q-field--textarea) .q-field__control {
   min-height: 56px !important;
   height: auto !important;
+  padding-bottom: 6px !important;
 }
 
 /* Chips inside Form Fields (ensures matching 56px min-height, clean multi-row wrapping, and label clearance) */
