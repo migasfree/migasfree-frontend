@@ -268,7 +268,7 @@ const { title, breadcrumbs, columns } = useListConfig(
   ],
   [
     {
-      label: 'ID',
+      label: $gettext('Build'),
       field: 'id',
       sortable: true,
     },

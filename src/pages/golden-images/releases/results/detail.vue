@@ -395,7 +395,7 @@ const builds = ref([])
 
 const buildColumns = [
   { name: 'actions', label: $gettext('Actions'), align: 'left' },
-  { name: 'id', label: 'ID', align: 'left', sortable: true },
+  { name: 'id', label: $gettext('Build'), align: 'left', sortable: true },
   { name: 'status', label: $gettext('Status'), align: 'center' },
   {
     name: 'started_at',
