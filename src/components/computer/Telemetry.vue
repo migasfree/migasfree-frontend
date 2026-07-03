@@ -371,7 +371,7 @@
           <q-card-section class="q-pa-lg">
             <div class="panel-header row items-center q-mb-md">
               <h2 class="panel-title text-h6 text-weight-bold">
-                {{ $gettext('Attributes') }}
+                {{ $gettext('Synchronization Attributes') }}
               </h2>
             </div>
 

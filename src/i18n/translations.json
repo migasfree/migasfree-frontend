@@ -817,7 +817,8 @@
     "Inflicted Computers": "Ordenadores heredados",
     "Tag": "Etiqueta",
     "Tags List": "Lista de Etiquetas",
-    "Invalid credentials": "Las credenciales no son válidas"
+    "Invalid credentials": "Las credenciales no son válidas",
+    "Synchronization Attributes": "Atributos de la sincronización"
   },
   "ca_ES": {
     "A new version of the application is available.": "Hi ha una nova versió de l'aplicació disponible.",
@@ -1637,7 +1638,8 @@
     "Inflicted Computers": "Ordinadors heretats",
     "Tag": "Etiqueta",
     "Tags List": "Llista d'etiquetes",
-    "Invalid credentials": "Credencials invàlides"
+    "Invalid credentials": "Credencials invàlides",
+    "Synchronization Attributes": "Atributs de la sincronització"
   },
   "eu_ES": {
     "A new version of the application is available.": "Aplikazioaren bertsio berri bat eskuragarri dago.",
@@ -2457,7 +2459,8 @@
     "Inflicted Computers": "Eragindako ordenagailuak",
     "Tag": "Etiketa",
     "Tags List": "Etiketen zerrenda",
-    "Invalid credentials": "Kredentzial baliogabeak"
+    "Invalid credentials": "Kredentzial baliogabeak",
+    "Synchronization Attributes": "Sinkronizazioaren atributuak"
   },
   "gl_ES": {
     "A new version of the application is available.": "Hai unha nova versión da aplicación dispoñible.",
@@ -3277,7 +3280,8 @@
     "Inflicted Computers": "Ordenadores inflixidos",
     "Tag": "Etiqueta",
     "Tags List": "Lista de etiquetas",
-    "Invalid credentials": "Credenciais non válidas"
+    "Invalid credentials": "Credenciais non válidas",
+    "Synchronization Attributes": "Atributos da sincronización"
   },
   "fr_FR": {
     "A new version of the application is available.": "Une nouvelle version de l'application est disponible.",
@@ -4097,6 +4101,7 @@
     "Inflicted Computers": "Ordinateurs affectés",
     "Tag": "Étiquette",
     "Tags List": "Liste des étiquettes",
-    "Invalid credentials": "Identifiants invalides"
+    "Invalid credentials": "Identifiants invalides",
+    "Synchronization Attributes": "Attributs de la synchronisation"
   }
 }

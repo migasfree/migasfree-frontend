@@ -4531,3 +4531,7 @@ msgstr ""
 #: src/stores/auth.js:71
 msgid "Invalid credentials"
 msgstr ""
+
+#: src/components/computer/Telemetry.vue:374
+msgid "Synchronization Attributes"
+msgstr ""

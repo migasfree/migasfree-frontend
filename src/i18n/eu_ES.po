@@ -4503,3 +4503,7 @@ msgstr "Etiketen zerrenda"
 #: src/stores/auth.js:71
 msgid "Invalid credentials"
 msgstr "Kredentzial baliogabeak"
+
+#: src/components/computer/Telemetry.vue:374
+msgid "Synchronization Attributes"
+msgstr "Sinkronizazioaren atributuak"
