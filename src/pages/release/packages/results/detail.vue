@@ -72,6 +72,7 @@
                 node-key="id"
                 label-key="label"
                 :default-expand-all="true"
+                :only-leaf="true"
                 :placeholder="$gettext('Project / Store')"
                 @select="nodeSelected"
                 @lazy-load="onLazyLoad"

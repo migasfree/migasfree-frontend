@@ -108,6 +108,7 @@ const props = defineProps({
   disable: { type: Boolean, default: false },
   defaultExpandAll: { type: Boolean, default: false },
   prependIcon: { type: String, default: '' },
+  onlyLeaf: { type: Boolean, default: false },
 })
 
 const emit = defineEmits(['select', 'update:model-value', 'lazy-load'])
@@ -207,7 +208,7 @@ const selectedLabel = computed(() => {
 // --- Actions ---
 
 const handleNodeClick = (prop) => {
-  if (isExpandable(prop)) {
+  if (props.onlyLeaf && isExpandable(prop)) {
     tree.value?.setExpanded(prop.node[props.nodeKey], !prop.expanded)
     return
   }
