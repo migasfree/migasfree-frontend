@@ -142,13 +142,31 @@
                 option-value="id"
                 :option-label="
                   (opt) =>
-                    typeof opt === 'string'
-                      ? opt
-                      : opt
-                        ? attributeValue(opt)
-                        : ''
+                    typeof opt === 'string' ? opt : (opt?.__str__ ?? '')
                 "
-              />
+              >
+                <template #selected-item="scope">
+                  <div class="tag-chip q-ma-xs">
+                    <div class="tag-chip-inner">
+                      <span class="tag-chip-prefix">{{
+                        parseTagPrefix(getTagLabel(scope.opt))
+                      }}</span>
+                      <span class="tag-chip-suffix">{{
+                        parseTagSuffix(getTagLabel(scope.opt))
+                      }}</span>
+                    </div>
+                    <q-btn
+                      flat
+                      round
+                      dense
+                      size="xs"
+                      icon="cancel"
+                      class="tag-chip-remove"
+                      @click.stop="scope.removeAtIndex(scope.index)"
+                    />
+                  </div>
+                </template>
+              </q-select>
             </div>
           </div>
         </q-card-section>
@@ -216,10 +234,32 @@ import { useUiStore } from 'stores/ui'
 import ItemDetail from 'components/ui/ItemDetail'
 
 import { appIcon, modelIcon, useElement } from 'composables/element'
+import { MAX_PREFIX_LEN } from 'config/app.conf'
 
 const uiStore = useUiStore()
 const { $gettext } = useGettext()
 const { attributeValue } = useElement()
+
+const parseTagPrefix = (tag) => {
+  const dashIndex = tag.indexOf('-')
+  if (dashIndex <= 0 || dashIndex > MAX_PREFIX_LEN) return tag
+  return tag.slice(0, dashIndex)
+}
+
+const parseTagSuffix = (tag) => {
+  const dashIndex = tag.indexOf('-')
+  if (dashIndex <= 0 || dashIndex > MAX_PREFIX_LEN) return ''
+  return tag.slice(dashIndex + 1)
+}
+
+// Tags from the API are attributes with property_att — use attributeValue for proper
+// "PREFIX-value" formatting. Guard against undefined to avoid crash during initial render.
+const getTagLabel = (opt) => {
+  if (!opt) return ''
+  if (typeof opt === 'string') return opt
+  if (opt.property_att) return attributeValue(opt)
+  return opt.__str__ ?? opt.name ?? ''
+}
 
 const title = ref($gettext('Flavour'))
 const windowTitle = ref(title.value)
@@ -372,5 +412,76 @@ const setTitle = (value) => {
 <style scoped>
 .color-primary {
   color: var(--brand-primary);
+}
+
+/* Custom tag chip in q-select */
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border-radius: 20px;
+  border: 1px solid rgba(var(--brand-primary-rgb), 0.25);
+  overflow: hidden;
+  background: transparent;
+  height: 24px;
+  padding: 0;
+}
+
+.tag-chip-inner {
+  display: inline-flex;
+  align-items: stretch;
+  height: 100%;
+}
+
+.tag-chip-prefix {
+  background: var(--brand-primary);
+  color: #fff;
+  padding: 0 6px;
+  font-size: 10px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: 20px 0 0 20px;
+}
+
+.tag-chip-suffix {
+  background: rgba(var(--brand-primary-rgb), 0.06);
+  color: var(--brand-primary);
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+}
+
+.tag-chip-remove {
+  color: var(--brand-primary);
+  opacity: 0.6;
+  flex-shrink: 0;
+  margin-right: 2px;
+}
+
+.tag-chip-remove:hover {
+  opacity: 1;
+}
+
+[data-theme='dark'] .tag-chip {
+  border-color: rgba(var(--brand-tertiary-rgb), 0.3);
+}
+
+[data-theme='dark'] .tag-chip-prefix {
+  background: var(--brand-tertiary);
+  color: #000;
+}
+
+[data-theme='dark'] .tag-chip-suffix {
+  background: rgba(var(--brand-tertiary-rgb), 0.1);
+  color: var(--brand-tertiary);
+}
+
+[data-theme='dark'] .tag-chip-remove {
+  color: var(--brand-tertiary);
 }
 </style>

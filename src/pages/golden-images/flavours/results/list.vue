@@ -46,6 +46,7 @@ import TableResults from 'components/ui/TableResults'
 import MigasLink from 'components/MigasLink'
 
 import { appIcon } from 'composables/element'
+import { MAX_PREFIX_LEN } from 'config/app.conf'
 
 const { $gettext } = useGettext()
 const { smartRequest } = useSmartRequest()
@@ -82,7 +83,8 @@ const getTagsArray = (tagsString) => {
 
 const parseTag = (tag) => {
   const dashIndex = tag.indexOf('-')
-  if (dashIndex <= 0 || dashIndex > 3) return { prefix: tag, suffix: '' }
+  if (dashIndex <= 0 || dashIndex > MAX_PREFIX_LEN)
+    return { prefix: tag, suffix: '' }
   return {
     prefix: tag.slice(0, dashIndex),
     suffix: tag.slice(dashIndex + 1),
