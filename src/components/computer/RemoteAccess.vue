@@ -8,8 +8,11 @@
     />
 
     <template v-else>
-      <!-- Status Badge -->
-      <div :class="['status-badge', statusClass]">
+      <!-- Status Badge (only shown when not offline) -->
+      <div
+        v-if="agentData.status !== 'offline'"
+        :class="['status-badge', statusClass]"
+      >
         <span class="status-dot"></span>
         <span class="status-text">{{ statusLabel }}</span>
         <q-tooltip v-if="agentData.status === 'unknown' && agentData.error">
