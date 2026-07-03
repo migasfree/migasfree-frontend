@@ -500,7 +500,7 @@ h1,
   font-weight: 500;
   letter-spacing: 0.02em;
   font-size: 1rem;
-  top: 18px;
+  top: 10px;
   color: var(--neutral-500);
   transition:
     transform 0.3s,
@@ -508,7 +508,7 @@ h1,
 }
 
 .q-field--float .q-field__label {
-  transform: translateY(-40%) scale(0.75) !important;
+  transform: translateY(0) scale(0.75) !important;
   font-weight: 700;
   color: var(--brand-primary) !important;
 }
@@ -519,8 +519,26 @@ h1,
 .q-field__input {
   font-weight: 500;
   color: var(--text-main);
-  padding-top: 20px !important;
+  padding-top: 28px !important;
   padding-bottom: 6px !important;
+}
+
+/* Auto-Height / Chips Field Equalization */
+.q-field--auto-height.q-field--labeled .q-field__control-container {
+  padding-top: 0 !important;
+}
+
+.q-field--auto-height .q-field__control {
+  min-height: 56px !important;
+}
+
+/* Chips inside Form Fields (ensures matching 56px height and pixel-perfect label alignment) */
+.q-field__native .q-chip {
+  margin: 0 4px 0 0 !important;
+  height: 22px !important;
+  min-height: 22px !important;
+  font-size: 0.85rem !important;
+  padding: 0 8px !important;
 }
 
 /* Field Actions */
