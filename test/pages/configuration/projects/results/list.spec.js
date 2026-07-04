@@ -1,9 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import ProjectList from 'src/pages/configuration/projects/results/list.vue'
-import { createTestingPinia } from '@pinia/testing'
+import { createPageMountOptions } from '../../../../utils/pageTestHelper'
 
-// Mock dependencies
 const mocks = vi.hoisted(() => ({
   router: { push: vi.fn() },
   route: { query: {}, fullPath: '/projects' },
@@ -11,9 +10,6 @@ const mocks = vi.hoisted(() => ({
   elementComposables: {
     appIcon: (key) => `icon-app-${key}`,
     modelIcon: (key) => `icon-model-${key}`,
-  },
-  quasar: {
-    useMeta: vi.fn(),
   },
 }))
 
@@ -28,18 +24,6 @@ vi.mock('boot/axios', () => ({
 
 vi.mock('composables/element', () => mocks.elementComposables)
 
-vi.mock('quasar', () => mocks.quasar)
-
-vi.mock('vue3-gettext', () => ({
-  useGettext: () => ({
-    $gettext: (msg) => msg,
-  }),
-  createGettext: () => ({
-    $gettext: (msg) => msg,
-  }),
-}))
-
-// Mock composables/listConfig
 vi.mock('composables/listConfig', () => ({
   useListConfig: () => ({
     modelIcon: (key) => `icon-model-${key}`,
@@ -49,7 +33,6 @@ vi.mock('composables/listConfig', () => ({
   }),
 }))
 
-// Mock composables/filterHelper
 vi.mock('composables/filterHelper', () => ({
   useFilterHelper: () => ({
     setFilterItems: vi.fn(),
@@ -84,17 +67,12 @@ describe('list.vue', () => {
   })
 
   const createWrapper = (options = {}) => {
-    return mount(ProjectList, {
-      global: {
-        plugins: [createTestingPinia({ createSpy: vi.fn })],
-        mocks: {
-          $gettext: (msg) => msg,
-          $route: mocks.route,
-        },
-        stubs: {
-          Breadcrumbs: {
-            template: '<div class="breadcrumbs-stub">Breadcrumbs</div>',
-          },
+    return mount(
+      ProjectList,
+      createPageMountOptions({
+        router: mocks.router,
+        route: mocks.route,
+        extraStubs: {
           TableResults: {
             template: `
               <div class="table-results-stub">
@@ -107,8 +85,6 @@ describe('list.vue', () => {
             },
           },
           BooleanView: true,
-          MigasLink: true,
-          'q-page': { template: '<div><slot /></div>' },
           'q-dialog': {
             template:
               '<div v-if="modelValue" class="q-dialog-stub"><slot /></div>',
@@ -146,8 +122,8 @@ describe('list.vue', () => {
           'q-item-label': { template: '<div><slot /></div>' },
         },
         ...options,
-      },
-    })
+      }),
+    )
   }
 
   it('renders TableResults and Breadcrumbs', async () => {
@@ -161,7 +137,6 @@ describe('list.vue', () => {
     wrapper = createWrapper()
     await flushPromises()
 
-    // Trigger header action (Add from Template)
     const headerBtn = wrapper.find('.table-results-stub button')
     expect(headerBtn.exists()).toBe(true)
     await headerBtn.trigger('click')
@@ -178,7 +153,6 @@ describe('list.vue', () => {
     wrapper = createWrapper()
     await flushPromises()
 
-    // Open in create mode
     wrapper.vm.openTemplateModalForCreate()
     await flushPromises()
 

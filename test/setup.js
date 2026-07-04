@@ -1,4 +1,5 @@
 import { config } from '@vue/test-utils'
+import { vi } from 'vitest'
 
 // Mock ResizeObserver
 global.ResizeObserver = class ResizeObserver {
@@ -9,6 +10,39 @@ global.ResizeObserver = class ResizeObserver {
 
 // Mock HTMLCanvasElement getContext to prevent JSDOM warnings when packages like echarts use canvas
 HTMLCanvasElement.prototype.getContext = () => null
+
+// Global module mocks for Vue 3 Gettext & Quasar
+vi.mock('vue3-gettext', () => ({
+  useGettext: () => ({
+    $gettext: (msg) => msg,
+    current: 'en_US',
+  }),
+  createGettext: () => ({
+    $gettext: (msg) => msg,
+    current: 'en_US',
+    install: vi.fn(),
+  }),
+}))
+
+vi.mock('quasar', () => ({
+  useMeta: vi.fn(),
+  useQuasar: () => ({
+    dark: { isActive: false },
+    notify: vi.fn(),
+    dialog: vi.fn(() => ({ onOk: (cb) => cb && cb() })),
+  }),
+  date: {
+    getDateDiff: vi.fn(() => 0),
+  },
+  format: {
+    humanStorageSize: vi.fn((val) => `${val} B`),
+  },
+  SessionStorage: {
+    getItem: vi.fn(() => null),
+    setItem: vi.fn(),
+    remove: vi.fn(),
+  },
+}))
 
 // Global stubs for Quasar components to avoid resolution warnings
 config.global.stubs = {
@@ -57,4 +91,9 @@ config.global.stubs = {
 // Global directives
 config.global.directives = {
   'close-popup': {},
+}
+
+// Global mocks
+config.global.mocks = {
+  $gettext: (msg) => msg,
 }
