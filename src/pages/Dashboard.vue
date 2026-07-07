@@ -373,7 +373,7 @@ const updateEventsHistory = () => {
 }
 
 const updateMonthlySyncs = async () => {
-  loadMonthlySyncs()
+  await loadMonthlySyncs()
   await nextTick()
   if (monthlySyncsContainer.value?.$el) {
     uiStore.scrollToElement(monthlySyncsContainer.value.$el)
