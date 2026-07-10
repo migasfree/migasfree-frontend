@@ -144,6 +144,11 @@ h1,
   margin-bottom: 1rem;
 }
 
+h2 {
+  margin-block-start: 0.3em;
+  margin-block-end: 0.3em;
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
@@ -1038,11 +1043,6 @@ h1,
   font-size: 0.85rem !important;
 }
 
-.vgt-wrap__footer .footer__navigation__page-btn {
-  color: var(--text-main) !important;
-  font-weight: bold !important;
-}
-
 /* Dark Mode: VGT */
 [data-theme='dark'] .vgt-global-search__input,
 [data-theme='dark'] .vgt-input,
@@ -1176,53 +1176,8 @@ h1,
 }
 
 /* --- VGT Dark Mode Overrides --- */
-.body--dark table.vgt-table,
-.body--dark .vgt-table th.vgt-checkbox-col,
-.body--dark .vgt-table thead th,
-.body--dark .vgt-table th.vgt-row-header,
-.body--dark .vgt-wrap__footer,
-.body--dark .vgt-input,
-.body--dark .vgt-select,
-.body--dark .vgt-selection-info-row {
-  background: transparent;
-  color: white;
-}
-
-.body--dark table.vgt-table,
-.body--dark .vgt-input,
-.body--dark .vgt-select {
-  border: 1px solid var(--border);
-}
-
-.body--dark table.vgt-table .vgt-input::placeholder {
-  color: white;
-}
-
-.body--dark table.vgt-table td {
-  color: white;
-  border-bottom: 1px solid var(--border);
-}
-
-.body--dark table.vgt-table thead th {
-  border-bottom: 1px solid var(--border);
-}
-
-.body--dark table.vgt-table th.line-numbers,
-.body--dark table.vgt-table th.vgt-checkbox-col {
-  border-right: 1px solid var(--border);
-}
-
-.body--dark .vgt-table.striped tbody tr:nth-of-type(odd) {
-  background: hsla(210, 11%, 23%, 0.7);
-}
-
-.body--dark .vgt-select option {
-  background: var(--bg-card);
-  color: white;
-}
-
-.body--dark .vgt-selection-info-row a {
-  color: var(--brand-primary);
+[data-theme='dark'] .vgt-table.striped tbody tr:nth-of-type(odd) {
+  background: rgba(255, 255, 255, 0.02) !important;
 }
 
 /* =========================================
@@ -1274,13 +1229,8 @@ h1,
 }
 
 /* =========================================
-   10. LEGACY APP.SASS MIGRATION
+   9. LEGACY APP.SASS MIGRATION
    ========================================= */
-
-h2 {
-  margin-block-start: 0.3em;
-  margin-block-end: 0.3em;
-}
 
 .overflow {
   min-height: 6em;
@@ -1392,7 +1342,7 @@ h2 {
 }
 
 /* =========================================
-   7. TELEPORTED DROPDOWNS & PORTAL OVERRIDES
+   10. TELEPORTED DROPDOWNS & PORTAL OVERRIDES
    ========================================= */
 
 /* Per-page pagination menu (moved from TablePagination.vue) */
