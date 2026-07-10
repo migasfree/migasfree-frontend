@@ -34,7 +34,11 @@
         <q-item-section side>
           <div class="row items-center q-gutter-x-sm">
             <span class="text-weight-bold">{{ group.value }}</span>
-            <q-badge v-if="dataTotal > 0" color="grey-4" text-color="grey-10">
+            <q-badge
+              v-if="dataTotal > 0"
+              :color="isDark ? 'grey-8' : 'grey-4'"
+              :text-color="isDark ? 'grey-2' : 'grey-10'"
+            >
               {{ getPercentage(group.value) }}%
             </q-badge>
           </div>
@@ -83,7 +87,11 @@
             >
               {{ child.value }}
             </span>
-            <q-badge v-if="dataTotal > 0" color="grey-4" text-color="grey-10">
+            <q-badge
+              v-if="dataTotal > 0"
+              :color="isDark ? 'grey-8' : 'grey-4'"
+              :text-color="isDark ? 'grey-2' : 'grey-10'"
+            >
               {{ getPercentage(child.value) }}%
             </q-badge>
           </div>
