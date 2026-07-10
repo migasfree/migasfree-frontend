@@ -41,12 +41,12 @@ const breadcrumbs = [
 ]
 
 const resolveRoute = (model) => {
-  const specialRoutes = {
-    synchronizations: 'syncs-list',
-    statuslogs: 'status-logs-list',
-  }
+  const specialRoutes = new Map([
+    ['synchronizations', 'syncs-list'],
+    ['statuslogs', 'status-logs-list'],
+  ])
 
-  return specialRoutes[model] ?? `${model}-list`
+  return specialRoutes.get(model) ?? `${model}-list`
 }
 
 // Handles chart click navigation.
