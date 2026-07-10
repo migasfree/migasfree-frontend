@@ -1,5 +1,5 @@
 <template>
-  <q-page class="auth-page flex flex-center" :data-theme="theme">
+  <q-page class="auth-page flex flex-center" :data-theme="activeTheme">
     <!-- Earthy Background Elements -->
     <div class="decor-background">
       <div class="decor-blob decor-blob-1"></div>
@@ -135,7 +135,7 @@
               <q-menu
                 anchor="top middle"
                 self="bottom middle"
-                content-class="glass-menu"
+                class="glass-menu"
               >
                 <q-list class="menu-list-dense">
                   <q-item
@@ -163,8 +163,8 @@
               <q-tooltip>{{ $gettext('Change App Language') }}</q-tooltip>
             </q-btn>
 
-            <!-- Using the recently refactored ToggleDarkMode component -->
-            <ToggleDarkMode class="opacity-80" />
+            <!-- Using the recently refactored ToggleThemeMode component -->
+            <ToggleThemeMode dropdown class="opacity-80" />
           </div>
         </div>
       </q-card-section>
@@ -195,7 +195,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, computed, onMounted } from 'vue'
+import { ref, reactive, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useRoute, useRouter } from 'vue-router'
 import { useGettext } from 'vue3-gettext'
@@ -206,7 +206,7 @@ import { useUiStore } from 'stores/ui'
 import { gettext } from 'boot/gettext'
 import { MIN_PASSWORD_LEN, MIGASFREE_MIN_YEAR } from 'config/app.conf'
 
-import ToggleDarkMode from 'components/ui/ToggleDarkMode.vue'
+import ToggleThemeMode from 'components/ui/ToggleThemeMode.vue'
 import { appIcon, modelIcon } from 'composables/element'
 import useAutoFocus from 'composables/autoFocus'
 
@@ -223,7 +223,31 @@ useMeta({ title: $gettext('Log In') })
 const loading = ref(false)
 const showPassword = ref(false)
 const model = reactive({ username: '', password: '' })
-const theme = ref(localStorage.getItem('theme') || 'light')
+const theme = ref(localStorage.getItem('theme') || 'system')
+const isSystemDark = ref(false)
+
+if (typeof window !== 'undefined') {
+  isSystemDark.value = window.matchMedia('(prefers-color-scheme: dark)').matches
+}
+
+const activeTheme = computed(() => {
+  if (theme.value === 'system') {
+    return isSystemDark.value ? 'dark' : 'light'
+  }
+  return theme.value
+})
+
+watch(
+  activeTheme,
+  (newVal) => {
+    $q.dark.set(newVal === 'dark')
+    if (typeof document !== 'undefined') {
+      document.documentElement.setAttribute('data-theme', newVal)
+      document.body.setAttribute('data-theme', newVal)
+    }
+  },
+  { immediate: true },
+)
 
 const { server } = storeToRefs(authStore)
 
@@ -262,13 +286,37 @@ const changeAppLanguage = (key) => {
   }
 }
 
+let mediaQueryList = null
+const handleMediaQueryChange = (e) => {
+  isSystemDark.value = e.matches
+}
+
 onMounted(async () => {
   await authStore.getServerInfo()
 
-  // To keep background synced if theme changes from ToggleDarkMode
+  if (typeof window !== 'undefined') {
+    mediaQueryList = window.matchMedia('(prefers-color-scheme: dark)')
+    if (mediaQueryList.addEventListener) {
+      mediaQueryList.addEventListener('change', handleMediaQueryChange)
+    } else {
+      mediaQueryList.addListener(handleMediaQueryChange)
+    }
+  }
+
+  // To keep background synced if theme changes from ToggleThemeMode
   window.addEventListener('theme-changed', (e) => {
     theme.value = e.detail
   })
+})
+
+onBeforeUnmount(() => {
+  if (mediaQueryList) {
+    if (mediaQueryList.removeEventListener) {
+      mediaQueryList.removeEventListener('change', handleMediaQueryChange)
+    } else {
+      mediaQueryList.removeListener(handleMediaQueryChange)
+    }
+  }
 })
 </script>
 

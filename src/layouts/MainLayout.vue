@@ -1,5 +1,5 @@
 <template>
-  <q-layout view="hHh Lpr lFf" :data-theme="theme">
+  <q-layout view="hHh Lpr lFf" :data-theme="activeTheme">
     <!-- APP HEADER -->
     <q-header elevated>
       <q-toolbar>
@@ -61,7 +61,7 @@
           />
 
           <ToggleFullScreen class="gt-sm" />
-          <ToggleDarkMode />
+          <ToggleThemeMode />
 
           <Alerts />
 
@@ -211,7 +211,7 @@ import UserAccount from 'components/ui/UserAccount.vue'
 import SearchBox from 'components/ui/SearchBox.vue'
 import AppFooter from 'components/ui/AppFooter.vue'
 import AppMenu from 'components/ui/AppMenu.vue'
-import ToggleDarkMode from 'components/ui/ToggleDarkMode.vue'
+import ToggleThemeMode from 'components/ui/ToggleThemeMode.vue'
 import ToggleFullScreen from 'components/ui/ToggleFullScreen.vue'
 
 defineOptions({ name: 'MainLayout' })
@@ -229,13 +229,34 @@ const scrollPosition = ref(0)
 
 const getInitialTheme = () => {
   const stored = localStorage.getItem('theme')
-  if (stored) return stored
-  return window.matchMedia('(prefers-color-scheme: dark)').matches
-    ? 'dark'
-    : 'light'
+  return stored || 'system'
 }
 
 const theme = ref(getInitialTheme())
+const isSystemDark = ref(false)
+
+if (typeof window !== 'undefined') {
+  isSystemDark.value = window.matchMedia('(prefers-color-scheme: dark)').matches
+}
+
+const activeTheme = computed(() => {
+  if (theme.value === 'system') {
+    return isSystemDark.value ? 'dark' : 'light'
+  }
+  return theme.value
+})
+
+watch(
+  activeTheme,
+  (newVal) => {
+    $q.dark.set(newVal === 'dark')
+    if (typeof document !== 'undefined') {
+      document.documentElement.setAttribute('data-theme', newVal)
+      document.body.setAttribute('data-theme', newVal)
+    }
+  },
+  { immediate: true },
+)
 
 const onScroll = (info) => {
   scrollPosition.value = info.position?.top ?? info.position ?? 0
@@ -297,19 +318,41 @@ watch(loggedIn, (newValue) => {
 
 // --- Lifecycle ---
 
+let mediaQueryList = null
+const handleMediaQueryChange = (e) => {
+  isSystemDark.value = e.matches
+}
+
 onMounted(() => {
-  $q.dark.set(theme.value === 'dark')
-  document.documentElement.setAttribute('data-theme', theme.value)
-  document.body.setAttribute('data-theme', theme.value)
+  if (typeof window !== 'undefined') {
+    mediaQueryList = window.matchMedia('(prefers-color-scheme: dark)')
+    if (mediaQueryList.addEventListener) {
+      mediaQueryList.addEventListener('change', handleMediaQueryChange)
+    } else {
+      mediaQueryList.addListener(handleMediaQueryChange)
+    }
+  }
+
+  // Active theme is already applied by the immediate watcher above, but let's make sure it's correct on mount
+  $q.dark.set(activeTheme.value === 'dark')
+  if (typeof document !== 'undefined') {
+    document.documentElement.setAttribute('data-theme', activeTheme.value)
+    document.body.setAttribute('data-theme', activeTheme.value)
+  }
 
   window.addEventListener('theme-changed', (e) => {
     theme.value = e.detail
-    document.documentElement.setAttribute('data-theme', theme.value)
-    document.body.setAttribute('data-theme', theme.value)
   })
 })
 
 onBeforeUnmount(() => {
+  if (mediaQueryList) {
+    if (mediaQueryList.removeEventListener) {
+      mediaQueryList.removeEventListener('change', handleMediaQueryChange)
+    } else {
+      mediaQueryList.removeListener(handleMediaQueryChange)
+    }
+  }
   debounceMini.cancel()
 })
 </script>

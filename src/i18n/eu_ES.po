@@ -70,8 +70,8 @@ msgstr "Esportatze menua"
 
 #: src/components/chart/ExportMenu.vue:11
 #: src/components/chart/PieDataDialog.vue:54
-#: src/components/chart/StackedBar.vue:210 src/components/ui/Header.vue:41
-#: src/components/ui/Header.vue:44 src/components/ui/Header.vue:83
+#: src/components/chart/StackedBar.vue:210 src/components/ui/Header.vue:42
+#: src/components/ui/Header.vue:45 src/components/ui/Header.vue:105
 msgid "Export"
 msgstr "Esportatu"
 
@@ -108,7 +108,7 @@ msgstr "Ikusi guztiak"
 msgid "No data available."
 msgstr "Ez dago daturik."
 
-#: src/components/chart/HeatMap.vue:292 src/composables/date.js:92
+#: src/components/chart/HeatMap.vue:292 src/composables/date.js:90
 #: src/pages/data/computers/results/events.vue:445
 #: src/pages/data/computers/results/events.vue:487
 #: src/pages/data/computers/results/events.vue:533
@@ -183,7 +183,7 @@ msgstr "Datuen ikuspegia"
 #: src/pages/devices/models/results/detail.vue:73
 #: src/pages/devices/models/results/detail.vue:127
 #: src/pages/devices/models/results/list.vue:60
-#: src/pages/golden-images/flavours/results/list.vue:96
+#: src/pages/golden-images/flavours/results/list.vue:106
 #: src/pages/golden-images/releases/results/list.vue:74
 #: src/pages/release/applications/results/detail.vue:27
 #: src/pages/release/applications/results/list.vue:99
@@ -192,7 +192,7 @@ msgstr "Datuen ikuspegia"
 #: src/pages/release/deployments/results/list.vue:172
 #: src/pages/release/package-sets/results/detail.vue:25
 #: src/pages/release/package-sets/results/list.vue:108
-#: src/pages/release/packages/results/detail.vue:235
+#: src/pages/release/packages/results/detail.vue:248
 #: src/pages/release/stores/results/detail.vue:59
 #: src/pages/release/stores/results/list.vue:70
 msgid "Name"
@@ -244,13 +244,13 @@ msgid "Final Day"
 msgstr "Azken eguna"
 
 #: src/components/chart/StackedBar.vue:137
-#: src/pages/configuration/user-profiles/results/detail.vue:131
-#: src/pages/configuration/user-profiles/results/detail.vue:453
+#: src/pages/configuration/user-profiles/results/detail.vue:129
+#: src/pages/configuration/user-profiles/results/detail.vue:451
 #: src/pages/Dashboard.vue:104 src/pages/Dashboard.vue:165
 msgid "Update"
 msgstr "Eguneraketa"
 
-#: src/components/chart/StackedBar.vue:491 src/composables/chart/export.js:81
+#: src/components/chart/StackedBar.vue:513 src/composables/chart/export.js:81
 #: src/composables/chart/export.js:92
 msgid "Browser denied file download..."
 msgstr "Arakatzaileak ukatu egin du fitxategia deskargatzea..."
@@ -347,16 +347,16 @@ msgstr "Gorde"
 
 #: src/components/computer/HardwareResume.vue:118
 #: src/components/computer/Identity.vue:64
-#: src/components/computer/RemoteAccess.vue:125
-#: src/components/computer/Software.vue:397 src/components/ui/Header.vue:84
+#: src/components/computer/RemoteAccess.vue:128
+#: src/components/computer/Software.vue:397 src/components/ui/Header.vue:106
 #: src/components/ui/RemoveDialog.vue:14
 #: src/composables/dataGrid/dataOperations.js:87
-#: src/pages/configuration/user-profiles/results/detail.vue:454
+#: src/pages/configuration/user-profiles/results/detail.vue:452
 #: src/pages/golden-images/builds/results/detail.vue:373
 #: src/pages/golden-images/builds/results/list.vue:149
 #: src/pages/golden-images/builds/results/list.vue:177
-#: src/pages/golden-images/releases/results/detail.vue:290
-#: src/pages/golden-images/releases/results/detail.vue:322
+#: src/pages/golden-images/releases/results/detail.vue:300
+#: src/pages/golden-images/releases/results/detail.vue:332
 msgid "Cancel"
 msgstr "Utzi"
 
@@ -421,20 +421,20 @@ msgid "Edit name"
 msgstr "Editatu izena"
 
 #: src/components/computer/Identity.vue:125
-#: src/components/computer/ReplacementInfo.vue:17
+#: src/components/computer/ReplacementInfo.vue:12
 #: src/pages/data/computers/results/events.vue:563
 #: src/pages/data/status-logs/results/list.vue:83
 #: src/pages/golden-images/builds/results/detail.vue:71
 #: src/pages/golden-images/builds/results/list.vue:276
-#: src/pages/golden-images/releases/results/detail.vue:389
+#: src/pages/golden-images/releases/results/detail.vue:399
 msgid "Status"
 msgstr "Egoera"
 
 #: src/components/computer/Identity.vue:175
-#: src/components/computer/ReplacementInfo.vue:25
+#: src/components/computer/ReplacementInfo.vue:29
 #: src/components/ui/AppMenu.vue:533 src/components/ui/SearchBox.vue:105
 #: src/pages/data/computers/results/simulate.vue:115
-#: src/pages/golden-images/flavours/results/list.vue:121
+#: src/pages/golden-images/flavours/results/list.vue:131
 #: src/pages/release/tags/index.vue:44
 #: src/pages/release/tags/results/detail.vue:223
 #: src/pages/release/tags/results/list.vue:59
@@ -501,37 +501,37 @@ msgstr "Kopiatua!"
 msgid "Google Maps"
 msgstr "Google Maps"
 
-#: src/components/computer/RemoteAccess.vue:33
+#: src/components/computer/RemoteAccess.vue:36
 msgid "Open connection tunnel"
 msgstr "Konexio-tunela ireki"
 
-#: src/components/computer/RemoteAccess.vue:46
+#: src/components/computer/RemoteAccess.vue:49
 msgid "Execute synchronization"
 msgstr "Sinkronizazioa exekutatu"
 
-#: src/components/computer/RemoteAccess.vue:74
+#: src/components/computer/RemoteAccess.vue:77
 #: src/pages/configuration/user-profiles/results/detail.vue:59
 #: src/pages/configuration/user-profiles/results/list.vue:104
 msgid "Username"
 msgstr "Erabiltzaile izena"
 
-#: src/components/computer/RemoteAccess.vue:85
+#: src/components/computer/RemoteAccess.vue:88
 msgid "Enter the remote user to connect with."
 msgstr "Sartu konektatzeko urruneko erabiltzailea."
 
-#: src/components/computer/RemoteAccess.vue:92
+#: src/components/computer/RemoteAccess.vue:95
 msgid "VNC Password"
 msgstr "VNC pasahitza"
 
-#: src/components/computer/RemoteAccess.vue:104
+#: src/components/computer/RemoteAccess.vue:107
 msgid "Enter the VNC password of the remote system."
 msgstr "Sartu urruneko sistemaren VNC pasahitza."
 
-#: src/components/computer/RemoteAccess.vue:112
+#: src/components/computer/RemoteAccess.vue:115
 msgid "Are you sure you want to trigger a synchronization on this computer?"
 msgstr "¿Ziur ordenagailu honetan sinkronizazio bat abiarazi nahi duzula?"
 
-#: src/components/computer/RemoteAccess.vue:153
+#: src/components/computer/RemoteAccess.vue:156
 #: src/components/computer/ReplacementInfo.vue:7
 #: src/components/computer/Software.vue:361
 #: src/pages/data/computers/replacement.vue:46
@@ -551,47 +551,47 @@ msgstr "¿Ziur ordenagailu honetan sinkronizazio bat abiarazi nahi duzula?"
 msgid "Computer"
 msgstr "Ordenagailua"
 
-#: src/components/computer/RemoteAccess.vue:167
+#: src/components/computer/RemoteAccess.vue:170
 msgid "Send Ctrl+Alt+Del"
 msgstr "Bidali Ctrl+Alt+Supr"
 
-#: src/components/computer/RemoteAccess.vue:175
+#: src/components/computer/RemoteAccess.vue:178
 msgid "Send Windows Key"
 msgstr "Bidali Windows tekla"
 
-#: src/components/computer/RemoteAccess.vue:188
+#: src/components/computer/RemoteAccess.vue:191
 msgid "Disable Scaling"
 msgstr "Eskalatzea desgaitu"
 
-#: src/components/computer/RemoteAccess.vue:189
+#: src/components/computer/RemoteAccess.vue:192
 msgid "Enable Scaling"
 msgstr "Eskalatzea gaitu"
 
-#: src/components/computer/RemoteAccess.vue:194
+#: src/components/computer/RemoteAccess.vue:197
 msgid "VNC Controls"
 msgstr "VNC kontrolak"
 
-#: src/components/computer/RemoteAccess.vue:217
+#: src/components/computer/RemoteAccess.vue:220
 msgid "Send text to remote"
 msgstr "Bidali testua urrunekoari"
 
-#: src/components/computer/RemoteAccess.vue:236
+#: src/components/computer/RemoteAccess.vue:239
 msgid "Sync Clipboard"
 msgstr "Sinkronizatu arbelean"
 
-#: src/components/computer/RemoteAccess.vue:251
+#: src/components/computer/RemoteAccess.vue:254
 msgid "CONNECTED"
 msgstr "KONEKTATUTA"
 
-#: src/components/computer/RemoteAccess.vue:251
+#: src/components/computer/RemoteAccess.vue:254
 msgid "CONNECTING..."
 msgstr "KONEKTATZEN..."
 
-#: src/components/computer/RemoteAccess.vue:301
+#: src/components/computer/RemoteAccess.vue:304
 msgid "Remote RDP Connection"
 msgstr "Urruneko RDP konexioa"
 
-#: src/components/computer/RemoteAccess.vue:305
+#: src/components/computer/RemoteAccess.vue:308
 msgid ""
 "To connect via RDP, copy and run the following command in your local system "
 "terminal:"
@@ -599,11 +599,11 @@ msgstr ""
 "RDP bidez konektatzeko, kopiatu eta exekutatu hurrengo komandoa zure tokiko "
 "sistemaren terminalean:"
 
-#: src/components/computer/RemoteAccess.vue:323
+#: src/components/computer/RemoteAccess.vue:326
 msgid "Copy command"
 msgstr "Kopiatu komandoa"
 
-#: src/components/computer/RemoteAccess.vue:330
+#: src/components/computer/RemoteAccess.vue:333
 msgid ""
 "Make sure you have \"migasfree-connect\" utility installed on your local "
 "machine."
@@ -611,60 +611,60 @@ msgstr ""
 "Ziurtatu \"migasfree-connect\" utilitatea zure tokiko makinan instalatuta "
 "duzula."
 
-#: src/components/computer/RemoteAccess.vue:427
+#: src/components/computer/RemoteAccess.vue:430
 msgid "Online"
 msgstr "Linean"
 
-#: src/components/computer/RemoteAccess.vue:428
+#: src/components/computer/RemoteAccess.vue:431
 msgid "Offline"
 msgstr "Deskonektatuta"
 
-#: src/components/computer/RemoteAccess.vue:429 src/composables/element.js:260
+#: src/components/computer/RemoteAccess.vue:432 src/composables/element.js:260
 msgid "Unknown"
 msgstr "Ezezaguna"
 
-#: src/components/computer/RemoteAccess.vue:446
+#: src/components/computer/RemoteAccess.vue:449
 msgid "Connection error"
 msgstr "Konexio-errorea"
 
-#: src/components/computer/RemoteAccess.vue:484
+#: src/components/computer/RemoteAccess.vue:487
 msgid "SSH Connection"
 msgstr "SSH konexioa"
 
-#: src/components/computer/RemoteAccess.vue:485
+#: src/components/computer/RemoteAccess.vue:488
 msgid "RDP Connection"
 msgstr "RDP konexioa"
 
-#: src/components/computer/RemoteAccess.vue:486
+#: src/components/computer/RemoteAccess.vue:489
 msgid "VNC Connection"
 msgstr "VNC konexioa"
 
-#: src/components/computer/RemoteAccess.vue:487
+#: src/components/computer/RemoteAccess.vue:490
 msgid "Trigger Synchronization"
 msgstr "Sinkronizazioa abiarazi"
 
-#: src/components/computer/RemoteAccess.vue:488
+#: src/components/computer/RemoteAccess.vue:491
 msgid "Remote Connection"
 msgstr "Urruneko konexioa"
 
-#: src/components/computer/RemoteAccess.vue:492
 #: src/components/computer/RemoteAccess.vue:495
+#: src/components/computer/RemoteAccess.vue:498
 msgid "Connect"
 msgstr "Konektatu"
 
-#: src/components/computer/RemoteAccess.vue:494
+#: src/components/computer/RemoteAccess.vue:497
 msgid "Synchronize"
 msgstr "Sinkronizatu"
 
-#: src/components/computer/RemoteAccess.vue:549
+#: src/components/computer/RemoteAccess.vue:552
 msgid "Command copied to clipboard"
 msgstr "Komandoa arbelean kopiatu da"
 
-#: src/components/computer/RemoteAccess.vue:772
+#: src/components/computer/RemoteAccess.vue:775
 msgid "Failed to initialize connection"
 msgstr "Ezin izan da konexioa hasieratu"
 
-#: src/components/computer/ReplacementInfo.vue:47
+#: src/components/computer/ReplacementInfo.vue:51
 #: src/components/ui/AppMenu.vue:310
 #: src/pages/data/computers/results/simulate.vue:374
 #: src/pages/devices/devices/results/detail.vue:114
@@ -673,11 +673,12 @@ msgstr "Ezin izan da konexioa hasieratu"
 msgid "Logical Devices"
 msgstr "Gailu logikoak"
 
-#: src/components/computer/ReplacementInfo.vue:55
+#: src/components/computer/ReplacementInfo.vue:76
+#: src/components/computer/ReplacementInfo.vue:108
 msgid "Default Device"
 msgstr "Gailu lehenetsia"
 
-#: src/components/computer/ReplacementInfo.vue:82
+#: src/components/computer/ReplacementInfo.vue:86
 msgid "Inflicted Devices"
 msgstr "Eragindako gailuak"
 
@@ -731,8 +732,8 @@ msgstr "Kopia"
 #: src/pages/golden-images/builds/results/detail.vue:191
 #: src/pages/golden-images/builds/results/list.vue:105
 #: src/pages/golden-images/builds/results/list.vue:144
-#: src/pages/golden-images/releases/results/detail.vue:196
-#: src/pages/golden-images/releases/results/detail.vue:285
+#: src/pages/golden-images/releases/results/detail.vue:198
+#: src/pages/golden-images/releases/results/detail.vue:295
 #: src/pages/release/applications/results/detail.vue:159
 msgid "Delete"
 msgstr "Ezabatu"
@@ -760,6 +761,7 @@ msgid "Software Compare"
 msgstr "Softwarearen alderaketa"
 
 #: src/components/computer/Telemetry.vue:19
+#: src/components/ui/ToggleThemeMode.vue:58
 msgid "System"
 msgstr "Sistema"
 
@@ -858,6 +860,9 @@ msgid "Synchronization User"
 msgstr "Sinkronizazioaren erabiltzailea"
 
 #: src/components/computer/Telemetry.vue:374
+msgid "Synchronization Attributes"
+msgstr "Sinkronizazioaren atributuak"
+
 #: src/components/computer/Telemetry.vue:383 src/components/ui/AppMenu.vue:528
 #: src/components/ui/SearchBox.vue:99
 #: src/pages/configuration/attribute-sets/results/detail.vue:54
@@ -885,7 +890,7 @@ msgstr "Atributu multzoak"
 #: src/components/computer/Telemetry.vue:399 src/components/ui/AppMenu.vue:375
 #: src/pages/configuration/domains/results/detail.vue:226
 #: src/pages/configuration/domains/results/list.vue:83
-#: src/pages/configuration/user-profiles/results/detail.vue:220
+#: src/pages/configuration/user-profiles/results/detail.vue:218
 #: src/pages/data/computers/results/simulate.vue:131
 msgid "Domains"
 msgstr "Domeinuak"
@@ -901,7 +906,7 @@ msgstr[0] "%{n} egun, %{s}"
 msgstr[1] "%{n} egun, %{s}"
 
 #: src/components/deployment/Actions.vue:5 src/composables/listConfig.js:64
-#: src/pages/golden-images/releases/results/detail.vue:387
+#: src/pages/golden-images/releases/results/detail.vue:397
 msgid "Actions"
 msgstr "Ekintzak"
 
@@ -977,7 +982,7 @@ msgstr "Orokorra"
 #: src/pages/configuration/policies/results/detail.vue:39
 #: src/pages/configuration/singularities/results/detail.vue:35
 #: src/pages/configuration/stamps/results/detail.vue:89
-#: src/pages/configuration/user-profiles/results/detail.vue:155
+#: src/pages/configuration/user-profiles/results/detail.vue:153
 #: src/pages/golden-images/flavours/results/detail.vue:73
 msgid "Enabled?"
 msgstr "Gaituta?"
@@ -1078,8 +1083,8 @@ msgstr "Domeinu-administratzaileek editatu dezakete"
 
 #: src/components/deployment/Info.vue:56
 #: src/pages/configuration/scopes/results/detail.vue:47
-#: src/pages/configuration/user-profiles/results/detail.vue:225
-#: src/pages/configuration/user-profiles/results/detail.vue:277
+#: src/pages/configuration/user-profiles/results/detail.vue:223
+#: src/pages/configuration/user-profiles/results/detail.vue:275
 msgid "Add Domain"
 msgstr "Gehitu domeinua"
 
@@ -1192,27 +1197,27 @@ msgstr "Hasi"
 msgid "End"
 msgstr "Amaiera"
 
-#: src/components/deployment/Timeline.vue:95
+#: src/components/deployment/Timeline.vue:93
 msgid "View assigned Computers"
 msgstr "Ikusi esleitutako ordenagailuak"
 
-#: src/components/deployment/Timeline.vue:105
+#: src/components/deployment/Timeline.vue:103
 msgid "Computers Status"
 msgstr "Ordenagailuen egoera"
 
-#: src/components/deployment/Timeline.vue:110
+#: src/components/deployment/Timeline.vue:108
 msgid "OK Computers"
 msgstr "OK Ordenagailuak"
 
-#: src/components/deployment/Timeline.vue:119
+#: src/components/deployment/Timeline.vue:117
 msgid "Computers with any error"
 msgstr "Edozein errore duten ordenagailuak"
 
-#: src/components/deployment/Timeline.vue:126
+#: src/components/deployment/Timeline.vue:124
 msgid "Pending"
 msgstr "Zain"
 
-#: src/components/deployment/Timeline.vue:135 src/components/ui/AppMenu.vue:502
+#: src/components/deployment/Timeline.vue:133 src/components/ui/AppMenu.vue:502
 #: src/components/ui/SearchBox.vue:93
 #: src/pages/data/attributes/results/list.vue:89
 #: src/pages/data/computers/index.vue:79
@@ -1257,41 +1262,41 @@ msgstr "Ez da erlaziorik aurkitu"
 msgid "Alerts"
 msgstr "Alertak"
 
-#: src/components/ui/Alerts.vue:177
+#: src/components/ui/Alerts.vue:168
 msgid "Orphan Packages"
 msgstr "Pakete umezurtz"
 
-#: src/components/ui/Alerts.vue:178
+#: src/components/ui/Alerts.vue:169
 msgid "Unchecked Notifications"
 msgstr "Markatu gabeko jakinarazpenak"
 
-#: src/components/ui/Alerts.vue:179 src/pages/Dashboard.vue:213
+#: src/components/ui/Alerts.vue:170 src/pages/Dashboard.vue:213
 #: src/pages/data/faults/index.vue:43
 msgid "Unchecked Faults"
 msgstr "Egiaztatu gabeko akatsak"
 
-#: src/components/ui/Alerts.vue:180 src/pages/Dashboard.vue:212
+#: src/components/ui/Alerts.vue:171 src/pages/Dashboard.vue:212
 #: src/pages/data/errors/index.vue:43
 msgid "Unchecked Errors"
 msgstr "Markatu gabeko erroreak"
 
-#: src/components/ui/Alerts.vue:187
+#: src/components/ui/Alerts.vue:178
 msgid "Generating Repositories"
 msgstr "Biltegiak sortzea"
 
-#: src/components/ui/Alerts.vue:188
+#: src/components/ui/Alerts.vue:179
 msgid "Active schedule Deployments"
 msgstr "Ordutegi aktiboa Ezarpenak"
 
-#: src/components/ui/Alerts.vue:190
+#: src/components/ui/Alerts.vue:181
 msgid "Finished schedule Deployments"
 msgstr "Egitaraua amaitutako hedapenak"
 
-#: src/components/ui/Alerts.vue:195
+#: src/components/ui/Alerts.vue:186
 msgid "Synchronizing Computers Now"
 msgstr "Ordenagailuak orain sinkronizatzen"
 
-#: src/components/ui/Alerts.vue:196
+#: src/components/ui/Alerts.vue:187
 msgid "Delayed Computers"
 msgstr "Ordenagailu atzeratuak"
 
@@ -1365,7 +1370,7 @@ msgstr "Gidariak"
 #: src/pages/configuration/stamps/results/detail.vue:140
 #: src/pages/configuration/stamps/results/list.vue:69
 #: src/pages/configuration/user-profiles/results/changePassword.vue:148
-#: src/pages/configuration/user-profiles/results/detail.vue:355
+#: src/pages/configuration/user-profiles/results/detail.vue:353
 #: src/pages/configuration/user-profiles/results/list.vue:98
 #: src/pages/golden-images/configs/results/detail.vue:218
 #: src/pages/golden-images/flavours/results/detail.vue:34
@@ -1415,7 +1420,7 @@ msgstr "Akatsen definizioak"
 #: src/pages/configuration/fault-definitions/results/detail.vue:99
 #: src/pages/configuration/fault-definitions/results/detail.vue:106
 #: src/pages/configuration/user-profiles/results/changePassword.vue:152
-#: src/pages/configuration/user-profiles/results/detail.vue:359
+#: src/pages/configuration/user-profiles/results/detail.vue:357
 #: src/pages/configuration/user-profiles/results/list.vue:94
 msgid "User Profiles"
 msgstr "Erabiltzaile-profilak"
@@ -1423,7 +1428,7 @@ msgstr "Erabiltzaile-profilak"
 #: src/components/ui/AppMenu.vue:370
 #: src/pages/configuration/groups/results/detail.vue:123
 #: src/pages/configuration/groups/results/list.vue:54
-#: src/pages/configuration/user-profiles/results/detail.vue:206
+#: src/pages/configuration/user-profiles/results/detail.vue:204
 msgid "Groups"
 msgstr "Taldeak"
 
@@ -1464,7 +1469,7 @@ msgstr "Gailuen ordezkapena"
 #: src/pages/configuration/schedules/results/detail.vue:163
 #: src/pages/configuration/schedules/results/list.vue:54
 #: src/pages/golden-images/builds/results/detail.vue:115
-#: src/pages/golden-images/releases/results/detail.vue:272
+#: src/pages/golden-images/releases/results/detail.vue:282
 #: src/pages/release/applications/index.vue:109
 #: src/pages/release/applications/results/detail.vue:256
 #: src/pages/release/applications/results/list.vue:93
@@ -1476,7 +1481,7 @@ msgstr "Gailuen ordezkapena"
 #: src/pages/release/package-sets/results/detail.vue:182
 #: src/pages/release/package-sets/results/list.vue:102
 #: src/pages/release/packages/index.vue:57
-#: src/pages/release/packages/results/detail.vue:177
+#: src/pages/release/packages/results/detail.vue:178
 #: src/pages/release/packages/results/information.vue:86
 #: src/pages/release/packages/results/list.vue:85
 #: src/pages/release/stores/index.vue:57
@@ -1508,7 +1513,7 @@ msgstr "Dendak"
 #: src/components/ui/AppMenu.vue:439 src/components/ui/SearchBox.vue:117
 #: src/pages/release/package-sets/results/detail.vue:90
 #: src/pages/release/packages/index.vue:44
-#: src/pages/release/packages/results/detail.vue:181
+#: src/pages/release/packages/results/detail.vue:182
 #: src/pages/release/packages/results/information.vue:90
 #: src/pages/release/packages/results/list.vue:81
 msgid "Packages"
@@ -1549,9 +1554,9 @@ msgstr "Politikak"
 #: src/pages/golden-images/configs/results/detail.vue:253
 #: src/pages/golden-images/configs/results/list.vue:82
 #: src/pages/golden-images/flavours/index.vue:58
-#: src/pages/golden-images/flavours/results/detail.vue:264
-#: src/pages/golden-images/flavours/results/list.vue:90
-#: src/pages/golden-images/releases/results/detail.vue:373
+#: src/pages/golden-images/flavours/results/detail.vue:304
+#: src/pages/golden-images/flavours/results/list.vue:100
+#: src/pages/golden-images/releases/results/detail.vue:383
 #: src/pages/golden-images/releases/results/list.vue:68
 msgid "Golden Images"
 msgstr "Irudi Nagusiak"
@@ -1567,14 +1572,14 @@ msgstr "Konfigurazioak"
 
 #: src/components/ui/AppMenu.vue:478
 #: src/pages/golden-images/flavours/index.vue:45
-#: src/pages/golden-images/flavours/results/detail.vue:268
-#: src/pages/golden-images/flavours/results/list.vue:86
-#: src/pages/golden-images/flavours/results/list.vue:87
+#: src/pages/golden-images/flavours/results/detail.vue:308
+#: src/pages/golden-images/flavours/results/list.vue:96
+#: src/pages/golden-images/flavours/results/list.vue:97
 msgid "Flavours"
 msgstr "Zaporeak (Flavours)"
 
 #: src/components/ui/AppMenu.vue:483
-#: src/pages/golden-images/releases/results/detail.vue:377
+#: src/pages/golden-images/releases/results/detail.vue:387
 #: src/pages/golden-images/releases/results/list.vue:64
 #: src/pages/golden-images/releases/results/list.vue:65
 msgid "Releases"
@@ -1734,17 +1739,17 @@ msgid_plural "%{ count } elements"
 msgstr[0] "Elementu %{ count }"
 msgstr[1] "%{ count } elementu"
 
-#: src/components/ui/Header.vue:29 src/components/ui/Header.vue:32
+#: src/components/ui/Header.vue:30 src/components/ui/Header.vue:33
 #: src/components/ui/ItemDetail.vue:33 src/components/ui/ItemDetail.vue:37
 #: src/composables/detail.js:101 src/composables/detail.js:118
 msgid "Add"
 msgstr "Gehitu"
 
-#: src/components/ui/Header.vue:79
+#: src/components/ui/Header.vue:101
 msgid "Confirm Export"
 msgstr "Berretsi esportazioa"
 
-#: src/components/ui/Header.vue:80
+#: src/components/ui/Header.vue:102
 msgid "Do you want to export so many results? This might take a while."
 msgstr "Hainbeste emaitza esportatu nahi dituzu? Honek pixka bat har dezake."
 
@@ -1765,7 +1770,7 @@ msgstr[1] "%{ number } lerro detektatuta"
 #: src/components/ui/RemoveDialog.vue:54
 #: src/composables/dataGrid/dataOperations.js:67
 #: src/pages/golden-images/builds/results/list.vue:141
-#: src/pages/golden-images/releases/results/detail.vue:282
+#: src/pages/golden-images/releases/results/detail.vue:292
 msgid "Are you sure you want to remove this item?"
 msgstr "¿Ziur elementu hau kendu nahi duzula?"
 
@@ -1950,16 +1955,6 @@ msgstr "Desgaitu"
 msgid "Edit"
 msgstr "Editatu"
 
-#: src/components/ui/ToggleDarkMode.vue:8
-#: src/components/ui/ToggleDarkMode.vue:15
-msgid "Switch to Light mode"
-msgstr "Aldatu Argi modura"
-
-#: src/components/ui/ToggleDarkMode.vue:9
-#: src/components/ui/ToggleDarkMode.vue:16
-msgid "Switch to Dark mode"
-msgstr "Aldatu modu ilunera"
-
 #: src/components/ui/ToggleFullScreen.vue:9
 #: src/components/ui/ToggleFullScreen.vue:16
 msgid "Switch to Regular Screen view"
@@ -1969,6 +1964,30 @@ msgstr "Aldatu Pantaila arruntaren ikuspegira"
 #: src/components/ui/ToggleFullScreen.vue:17
 msgid "Switch to Full Screen view"
 msgstr "Aldatu pantaila osoko ikuspegira"
+
+#: src/components/ui/ToggleThemeMode.vue:10
+msgid "Theme options"
+msgstr "Gaiaren aukerak"
+
+#: src/components/ui/ToggleThemeMode.vue:34
+msgid "Light"
+msgstr "Argia"
+
+#: src/components/ui/ToggleThemeMode.vue:46
+msgid "Dark"
+msgstr "Iluna"
+
+#: src/components/ui/ToggleThemeMode.vue:92
+msgid "Theme: Light"
+msgstr "Gaia: Argia"
+
+#: src/components/ui/ToggleThemeMode.vue:93
+msgid "Theme: Dark"
+msgstr "Gaia: Iluna"
+
+#: src/components/ui/ToggleThemeMode.vue:94
+msgid "Theme: System"
+msgstr "Gaia: Sistema"
 
 #: src/components/ui/UserAccount.vue:10
 msgid "User account menu"
@@ -1995,7 +2014,7 @@ msgid "Organization"
 msgstr "Antolakuntza"
 
 #: src/components/ui/UserAccount.vue:73
-#: src/pages/configuration/user-profiles/results/detail.vue:265
+#: src/pages/configuration/user-profiles/results/detail.vue:263
 msgid "Preferences"
 msgstr "Hobespenak"
 
@@ -2107,7 +2126,7 @@ msgstr "Arakatzaile honek ez du arbelaren irakurketa inplementatzen"
 
 #: src/composables/dataGrid/dataOperations.js:58
 #: src/pages/golden-images/builds/results/list.vue:155
-#: src/pages/golden-images/releases/results/detail.vue:296
+#: src/pages/golden-images/releases/results/detail.vue:306
 msgid "Item deleted!"
 msgstr "Elementua ezabatu da!"
 
@@ -2208,159 +2227,159 @@ msgstr "Hautatu errenkada"
 msgid "Filter by %{name}"
 msgstr "%{name}-(r)en arabera iragazi"
 
-#: src/composables/date.js:44
+#: src/composables/date.js:42
 msgid "Sunday"
 msgstr "Igandea"
 
-#: src/composables/date.js:45
+#: src/composables/date.js:43
 msgid "Monday"
 msgstr "astelehena"
 
-#: src/composables/date.js:46
+#: src/composables/date.js:44
 msgid "Tuesday"
 msgstr "asteartea"
 
-#: src/composables/date.js:47
+#: src/composables/date.js:45
 msgid "Wednesday"
 msgstr "asteazkena"
 
-#: src/composables/date.js:48
+#: src/composables/date.js:46
 msgid "Thursday"
 msgstr "osteguna"
 
-#: src/composables/date.js:49
+#: src/composables/date.js:47
 msgid "Friday"
 msgstr "ostirala"
 
-#: src/composables/date.js:50
+#: src/composables/date.js:48
 msgid "Saturday"
 msgstr "larunbata"
 
-#: src/composables/date.js:53
+#: src/composables/date.js:51
 msgid "Sun"
 msgstr "Eguzkia"
 
-#: src/composables/date.js:54
+#: src/composables/date.js:52
 msgid "Mon"
 msgstr "ast"
 
-#: src/composables/date.js:55
+#: src/composables/date.js:53
 msgid "Tue"
 msgstr "ast"
 
-#: src/composables/date.js:56
+#: src/composables/date.js:54
 msgid "Wed"
 msgstr "aste"
 
-#: src/composables/date.js:57
+#: src/composables/date.js:55
 msgid "Thu"
 msgstr "Og"
 
-#: src/composables/date.js:58
+#: src/composables/date.js:56
 msgid "Fri"
 msgstr "Os"
 
-#: src/composables/date.js:59
+#: src/composables/date.js:57
 msgid "Sat"
 msgstr "Lar"
 
-#: src/composables/date.js:62
+#: src/composables/date.js:60
 msgid "January"
 msgstr "urtarrila"
 
-#: src/composables/date.js:63
+#: src/composables/date.js:61
 msgid "February"
 msgstr "otsaila"
 
-#: src/composables/date.js:64
+#: src/composables/date.js:62
 msgid "March"
 msgstr "martxoa"
 
-#: src/composables/date.js:65
+#: src/composables/date.js:63
 msgid "April"
 msgstr "apirila"
 
-#: src/composables/date.js:66 src/composables/date.js:80
+#: src/composables/date.js:64 src/composables/date.js:78
 msgid "May"
 msgstr "maiatza"
 
-#: src/composables/date.js:67
+#: src/composables/date.js:65
 msgid "June"
 msgstr "ekaina"
 
-#: src/composables/date.js:68
+#: src/composables/date.js:66
 msgid "July"
 msgstr "uztaila"
 
-#: src/composables/date.js:69
+#: src/composables/date.js:67
 msgid "August"
 msgstr "abuztu"
 
-#: src/composables/date.js:70
+#: src/composables/date.js:68
 msgid "September"
 msgstr "Iraila"
 
-#: src/composables/date.js:71
+#: src/composables/date.js:69
 msgid "October"
 msgstr "Urria"
 
-#: src/composables/date.js:72
+#: src/composables/date.js:70
 msgid "November"
 msgstr "azaroa"
 
-#: src/composables/date.js:73
+#: src/composables/date.js:71
 msgid "December"
 msgstr "abendua"
 
-#: src/composables/date.js:76
+#: src/composables/date.js:74
 msgid "Jan"
 msgstr "urt"
 
-#: src/composables/date.js:77
+#: src/composables/date.js:75
 msgid "Feb"
 msgstr "ots"
 
-#: src/composables/date.js:78
+#: src/composables/date.js:76
 msgid "Mar"
 msgstr "mar"
 
-#: src/composables/date.js:79
+#: src/composables/date.js:77
 msgid "Apr"
 msgstr "api"
 
-#: src/composables/date.js:81
+#: src/composables/date.js:79
 msgid "Jun"
 msgstr "eka"
 
-#: src/composables/date.js:82
+#: src/composables/date.js:80
 msgid "Jul"
 msgstr "uzt"
 
-#: src/composables/date.js:83
+#: src/composables/date.js:81
 msgid "Aug"
 msgstr "abu"
 
-#: src/composables/date.js:84
+#: src/composables/date.js:82
 msgid "Sep"
 msgstr "ira"
 
-#: src/composables/date.js:85
+#: src/composables/date.js:83
 msgid "Oct"
 msgstr "urr"
 
-#: src/composables/date.js:86
+#: src/composables/date.js:84
 msgid "Nov"
 msgstr "aza"
 
-#: src/composables/date.js:87
+#: src/composables/date.js:85
 msgid "Dec"
 msgstr "abe"
 
-#: src/composables/date.js:91
+#: src/composables/date.js:89
 msgid "days"
 msgstr "egunak"
 
-#: src/composables/date.js:93
+#: src/composables/date.js:91
 msgid "Time"
 msgstr "Denbora"
 
@@ -2393,21 +2412,21 @@ msgstr "Harpidetza kendu"
 #: src/composables/element.js:262
 #: src/pages/golden-images/builds/results/detail.vue:650
 #: src/pages/golden-images/builds/results/list.vue:250
-#: src/pages/golden-images/releases/results/detail.vue:509
+#: src/pages/golden-images/releases/results/detail.vue:538
 msgid "Queued"
 msgstr "Ilaran"
 
 #: src/composables/element.js:263
 #: src/pages/golden-images/builds/results/detail.vue:651
 #: src/pages/golden-images/builds/results/list.vue:251
-#: src/pages/golden-images/releases/results/detail.vue:510
+#: src/pages/golden-images/releases/results/detail.vue:539
 msgid "Running"
 msgstr "Exekutatzen"
 
 #: src/composables/element.js:264 src/pages/golden-images/builds/index.vue:66
 #: src/pages/golden-images/builds/results/detail.vue:653
 #: src/pages/golden-images/builds/results/list.vue:252
-#: src/pages/golden-images/releases/results/detail.vue:511
+#: src/pages/golden-images/releases/results/detail.vue:540
 msgid "Completed"
 msgstr "Osatua"
 
@@ -2415,8 +2434,8 @@ msgstr "Osatua"
 #: src/pages/golden-images/builds/results/detail.vue:654
 #: src/pages/golden-images/builds/results/list.vue:253
 #: src/pages/golden-images/builds/results/list.vue:254
-#: src/pages/golden-images/releases/results/detail.vue:512
-#: src/pages/golden-images/releases/results/detail.vue:513
+#: src/pages/golden-images/releases/results/detail.vue:541
+#: src/pages/golden-images/releases/results/detail.vue:542
 msgid "Failed"
 msgstr "Huts egin du"
 
@@ -2434,7 +2453,7 @@ msgstr "Huts egin du"
 #: src/pages/configuration/singularities/results/detail.vue:194
 #: src/pages/configuration/stamps/results/detail.vue:135
 #: src/pages/configuration/user-profiles/results/changePassword.vue:143
-#: src/pages/configuration/user-profiles/results/detail.vue:350
+#: src/pages/configuration/user-profiles/results/detail.vue:348
 #: src/pages/Dashboard.vue:201 src/pages/data/attributes/index.vue:46
 #: src/pages/data/attributes/results/detail.vue:171
 #: src/pages/data/computers/index.vue:86
@@ -2470,8 +2489,8 @@ msgstr "Huts egin du"
 #: src/pages/golden-images/configs/index.vue:53
 #: src/pages/golden-images/configs/results/detail.vue:248
 #: src/pages/golden-images/flavours/index.vue:53
-#: src/pages/golden-images/flavours/results/detail.vue:259
-#: src/pages/golden-images/releases/results/detail.vue:368
+#: src/pages/golden-images/flavours/results/detail.vue:299
+#: src/pages/golden-images/releases/results/detail.vue:378
 #: src/pages/release/applications/index.vue:104
 #: src/pages/release/applications/results/detail.vue:251
 #: src/pages/release/categories/results/detail.vue:75
@@ -2479,7 +2498,7 @@ msgstr "Huts egin du"
 #: src/pages/release/deployments/results/detail.vue:134
 #: src/pages/release/package-sets/results/detail.vue:177
 #: src/pages/release/packages/index.vue:52
-#: src/pages/release/packages/results/detail.vue:172
+#: src/pages/release/packages/results/detail.vue:173
 #: src/pages/release/packages/results/information.vue:81
 #: src/pages/release/stores/index.vue:52
 #: src/pages/release/stores/results/detail.vue:106
@@ -2509,14 +2528,14 @@ msgstr "Hobespenetan domeinu edo esparru bat ezarri duzu"
 #: src/pages/configuration/domains/results/detail.vue:194
 #: src/pages/configuration/scopes/results/detail.vue:43
 #: src/pages/configuration/scopes/results/list.vue:70
-#: src/pages/configuration/user-profiles/results/detail.vue:273
+#: src/pages/configuration/user-profiles/results/detail.vue:271
 #: src/pages/release/deployments/results/list.vue:199
 msgid "Domain"
 msgstr "Domeinua"
 
 #: src/layouts/MainLayout.vue:154
 #: src/pages/configuration/scopes/results/detail.vue:116
-#: src/pages/configuration/user-profiles/results/detail.vue:285
+#: src/pages/configuration/user-profiles/results/detail.vue:283
 msgid "Scope"
 msgstr "Eremua"
 
@@ -2648,7 +2667,7 @@ msgstr "Atributu multzoen zerrenda"
 #: src/pages/devices/logical-devices/results/list.vue:82
 #: src/pages/devices/manufacturers/results/list.vue:65
 #: src/pages/devices/models/results/list.vue:65
-#: src/pages/golden-images/flavours/results/list.vue:101
+#: src/pages/golden-images/flavours/results/list.vue:111
 #: src/pages/golden-images/releases/results/list.vue:79
 #: src/pages/release/applications/results/list.vue:104
 #: src/pages/release/categories/results/list.vue:66
@@ -2670,7 +2689,7 @@ msgstr "Iragazkia"
 #: src/pages/configuration/stamps/results/list.vue:94
 #: src/pages/configuration/user-profiles/results/list.vue:132
 #: src/pages/data/computers/results/hardware.vue:95
-#: src/pages/golden-images/flavours/results/list.vue:116
+#: src/pages/golden-images/flavours/results/list.vue:126
 #: src/pages/release/deployments/results/list.vue:221
 msgid "Enabled"
 msgstr "Gaituta"
@@ -2714,7 +2733,7 @@ msgstr "Ez"
 #: src/pages/configuration/domains/results/detail.vue:31
 #: src/pages/configuration/domains/results/list.vue:25
 #: src/pages/configuration/user-profiles/results/detail.vue:29
-#: src/pages/configuration/user-profiles/results/detail.vue:289
+#: src/pages/configuration/user-profiles/results/detail.vue:287
 #: src/pages/configuration/user-profiles/results/list.vue:40
 msgid "Add Scope"
 msgstr "Gehitu eremua"
@@ -2809,7 +2828,9 @@ msgstr "Mota"
 msgid ""
 "This code will execute in the client computer, and it must put in the "
 "standard output the value of the attribute correspondent to this property."
-msgstr "Kode hau bezeroaren ordenagailuan exekutatuko da, eta irteera estandarrean jabetza honi dagokion atributuaren balioa itzuli behar du."
+msgstr ""
+"Kode hau bezeroaren ordenagailuan exekutatuko da, eta irteera estandarrean "
+"jabetza honi dagokion atributuaren balioa itzuli behar du."
 
 #: src/pages/configuration/formulas/results/detail.vue:131
 #: src/pages/configuration/singularities/results/detail.vue:120
@@ -2861,7 +2882,9 @@ msgstr "Plataformen zerrenda"
 
 #: src/pages/configuration/policies/results/detail.vue:43
 msgid "If you uncheck this field, the policy is disabled for all computers."
-msgstr "Lauki hau desmarkatzen baduzu, politika ordenagailu guztientzat desgaituko da."
+msgstr ""
+"Lauki hau desmarkatzen baduzu, politika ordenagailu guztientzat desgaituko "
+"da."
 
 #: src/pages/configuration/policies/results/detail.vue:54
 msgid "Exclusive?"
@@ -2958,7 +2981,7 @@ msgstr "Paketeak Kudeatzeko Sistema"
 
 #: src/pages/configuration/projects/results/detail.vue:165
 #: src/pages/configuration/projects/results/detail.vue:166
-#: src/pages/release/packages/results/detail.vue:243
+#: src/pages/release/packages/results/detail.vue:256
 msgid "Architecture"
 msgstr "Architecture"
 
@@ -3045,7 +3068,7 @@ msgid "Scopes List"
 msgstr "Eremuen zerrenda"
 
 #: src/pages/configuration/scopes/results/list.vue:75
-#: src/pages/configuration/user-profiles/results/detail.vue:323
+#: src/pages/configuration/user-profiles/results/detail.vue:321
 msgid "User Profile"
 msgstr "Erabiltzaile profila"
 
@@ -3112,37 +3135,37 @@ msgstr "Pasahitza aldatu da!"
 msgid "Only letters, digits and @/./+/-/_"
 msgstr "Hizkiak, digituak eta @/./ /-/_ bakarrik"
 
-#: src/pages/configuration/user-profiles/results/detail.vue:75
+#: src/pages/configuration/user-profiles/results/detail.vue:74
+msgid "Email"
+msgstr "Posta elektronikoa"
+
+#: src/pages/configuration/user-profiles/results/detail.vue:87
 #: src/pages/configuration/user-profiles/results/list.vue:114
 msgid "First Name"
 msgstr "Izena"
 
-#: src/pages/configuration/user-profiles/results/detail.vue:82
+#: src/pages/configuration/user-profiles/results/detail.vue:94
 #: src/pages/configuration/user-profiles/results/list.vue:123
 msgid "Last Name"
 msgstr "Abizena"
 
-#: src/pages/configuration/user-profiles/results/detail.vue:92
-msgid "Email"
-msgstr "Posta elektronikoa"
-
-#: src/pages/configuration/user-profiles/results/detail.vue:105
+#: src/pages/configuration/user-profiles/results/detail.vue:103
 msgid "Joined Date"
 msgstr "Batasunaren data"
 
-#: src/pages/configuration/user-profiles/results/detail.vue:114
+#: src/pages/configuration/user-profiles/results/detail.vue:112
 msgid "Last Login"
 msgstr "Azken saioa"
 
-#: src/pages/configuration/user-profiles/results/detail.vue:124
+#: src/pages/configuration/user-profiles/results/detail.vue:122
 msgid "Token"
 msgstr "Fitxa"
 
-#: src/pages/configuration/user-profiles/results/detail.vue:147
+#: src/pages/configuration/user-profiles/results/detail.vue:145
 msgid "Authorizations"
 msgstr "Baimenak"
 
-#: src/pages/configuration/user-profiles/results/detail.vue:159
+#: src/pages/configuration/user-profiles/results/detail.vue:157
 msgid ""
 "Indicates whether the user should be treated as active. Uncheck this option "
 "instead of deleting the account."
@@ -3151,11 +3174,11 @@ msgstr ""
 "aukera hau kontua ezabatu beharrean.Erabiltzailea aktibo gisa tratatu behar "
 "den adierazten du. Desmarkatu aukera hau kontua ezabatu beharrean."
 
-#: src/pages/configuration/user-profiles/results/detail.vue:172
+#: src/pages/configuration/user-profiles/results/detail.vue:170
 msgid "Is Super User?"
 msgstr "Super erabiltzailea al da?"
 
-#: src/pages/configuration/user-profiles/results/detail.vue:176
+#: src/pages/configuration/user-profiles/results/detail.vue:174
 msgid ""
 "Indicates that this user has all permissions without explicitly assigning "
 "them."
@@ -3164,31 +3187,32 @@ msgstr ""
 "gabe.Erabiltzaile honek baimen guztiak dituela espresuki esleitu gabe "
 "adierazten du."
 
-#: src/pages/configuration/user-profiles/results/detail.vue:189
+#: src/pages/configuration/user-profiles/results/detail.vue:187
 msgid "Is Staff?"
 msgstr "Langileak al dira?"
 
-#: src/pages/configuration/user-profiles/results/detail.vue:193
+#: src/pages/configuration/user-profiles/results/detail.vue:191
 msgid "Indicates whether the user can enter this administration site."
-msgstr "Erabiltzailea administrazio gune honetan sar daitekeen ala ez adierazten du."
+msgstr ""
+"Erabiltzailea administrazio gune honetan sar daitekeen ala ez adierazten du."
 
-#: src/pages/configuration/user-profiles/results/detail.vue:211
+#: src/pages/configuration/user-profiles/results/detail.vue:209
 msgid "Add Group"
 msgstr "Gehitu taldea"
 
-#: src/pages/configuration/user-profiles/results/detail.vue:234
+#: src/pages/configuration/user-profiles/results/detail.vue:232
 msgid "User Permissions"
 msgstr "Erabiltzaileen baimenak"
 
-#: src/pages/configuration/user-profiles/results/detail.vue:371
+#: src/pages/configuration/user-profiles/results/detail.vue:369
 msgid "Invalid email"
 msgstr "E-posta baliogabea"
 
-#: src/pages/configuration/user-profiles/results/detail.vue:451
+#: src/pages/configuration/user-profiles/results/detail.vue:449
 msgid "Confirm"
 msgstr "Berretsi"
 
-#: src/pages/configuration/user-profiles/results/detail.vue:452
+#: src/pages/configuration/user-profiles/results/detail.vue:450
 msgid "Would you like to update token?"
 msgstr "Tokena eguneratu nahi duzu?"
 
@@ -3259,7 +3283,9 @@ msgstr "Urtean sisteman ordenagailu fisikoak sartzen dira"
 
 #: src/pages/data/computers/replacement.vue:15
 msgid "This procedure changes status, tags and devices between two computers."
-msgstr "Prozedura honek bi ordenagailuren arteko egoera, etiketak eta gailuak aldatzen ditu."
+msgstr ""
+"Prozedura honek bi ordenagailuren arteko egoera, etiketak eta gailuak "
+"aldatzen ditu."
 
 #: src/pages/data/computers/replacement.vue:91
 #: src/pages/data/computers/replacement.vue:193
@@ -3387,7 +3413,7 @@ msgid "Product"
 msgstr "Produktua"
 
 #: src/pages/data/computers/results/hardware.vue:115
-#: src/pages/release/packages/results/detail.vue:239
+#: src/pages/release/packages/results/detail.vue:252
 msgid "Version"
 msgstr "Bertsioa"
 
@@ -3408,7 +3434,7 @@ msgid "Slot"
 msgstr "Zirrikitua"
 
 #: src/pages/data/computers/results/hardware.vue:140
-#: src/pages/golden-images/releases/results/detail.vue:396
+#: src/pages/golden-images/releases/results/detail.vue:406
 msgid "Size"
 msgstr "Tamaina"
 
@@ -3596,7 +3622,7 @@ msgid "Packages History List"
 msgstr "Paketeen historia zerrenda"
 
 #: src/pages/data/packages-history/results/list.vue:109
-#: src/pages/release/packages/results/detail.vue:155
+#: src/pages/release/packages/results/detail.vue:156
 #: src/pages/release/packages/results/list.vue:91
 msgid "Package"
 msgstr "Paketea"
@@ -3740,7 +3766,8 @@ msgstr "Gailuak / Fabrikatzailea"
 
 #: src/pages/devices/devices/replacement.vue:15
 msgid "This procedure switches assigned computers between two devices."
-msgstr "Prozedura honek esleitutako ordenagailuak bi gailuren artean aldatzen ditu."
+msgstr ""
+"Prozedura honek esleitutako ordenagailuak bi gailuren artean aldatzen ditu."
 
 #: src/pages/devices/devices/replacement.vue:86
 #: src/pages/devices/devices/replacement.vue:183
@@ -3910,6 +3937,8 @@ msgstr "Eraikitzeak / Egoera"
 #: src/pages/golden-images/builds/results/detail.vue:6
 #: src/pages/golden-images/builds/results/detail.vue:430
 #: src/pages/golden-images/builds/results/detail.vue:432
+#: src/pages/golden-images/builds/results/list.vue:271
+#: src/pages/golden-images/releases/results/detail.vue:398
 msgid "Build"
 msgstr "Eraikitzea"
 
@@ -3917,8 +3946,8 @@ msgstr "Eraikitzea"
 #: src/pages/golden-images/builds/results/detail.vue:369
 #: src/pages/golden-images/builds/results/list.vue:82
 #: src/pages/golden-images/builds/results/list.vue:173
-#: src/pages/golden-images/releases/results/detail.vue:154
-#: src/pages/golden-images/releases/results/detail.vue:318
+#: src/pages/golden-images/releases/results/detail.vue:156
+#: src/pages/golden-images/releases/results/detail.vue:328
 msgid "Publish"
 msgstr "Argitaratu"
 
@@ -3926,8 +3955,8 @@ msgstr "Argitaratu"
 #: src/pages/golden-images/builds/results/detail.vue:369
 #: src/pages/golden-images/builds/results/list.vue:94
 #: src/pages/golden-images/builds/results/list.vue:173
-#: src/pages/golden-images/releases/results/detail.vue:168
-#: src/pages/golden-images/releases/results/detail.vue:318
+#: src/pages/golden-images/releases/results/detail.vue:170
+#: src/pages/golden-images/releases/results/detail.vue:328
 msgid "Unpublish"
 msgstr "Desargitaratu"
 
@@ -3950,7 +3979,7 @@ msgid "Progress"
 msgstr "Progresioa"
 
 #: src/pages/golden-images/builds/results/detail.vue:132
-#: src/pages/golden-images/flavours/results/detail.vue:224
+#: src/pages/golden-images/flavours/results/detail.vue:264
 msgid "Flavour"
 msgstr "Zaporea"
 
@@ -3960,7 +3989,7 @@ msgstr "Ataza-IDa"
 
 #: src/pages/golden-images/builds/results/detail.vue:157
 #: src/pages/golden-images/builds/results/list.vue:281
-#: src/pages/golden-images/releases/results/detail.vue:392
+#: src/pages/golden-images/releases/results/detail.vue:402
 msgid "Started At"
 msgstr "Hasiera"
 
@@ -4003,25 +4032,25 @@ msgstr "Eraikitzea arrakastaz ezabatu da."
 
 #: src/pages/golden-images/builds/results/detail.vue:362
 #: src/pages/golden-images/builds/results/list.vue:166
-#: src/pages/golden-images/releases/results/detail.vue:311
+#: src/pages/golden-images/releases/results/detail.vue:321
 msgid "Are you sure you want to publish this build image?"
 msgstr "¿Ziur elementu hau kendu nahi duzula?"
 
 #: src/pages/golden-images/builds/results/detail.vue:363
 #: src/pages/golden-images/builds/results/list.vue:167
-#: src/pages/golden-images/releases/results/detail.vue:312
+#: src/pages/golden-images/releases/results/detail.vue:322
 msgid "Are you sure you want to unpublish this build image?"
 msgstr "¿Ziur elementu hau kendu nahi duzula?"
 
 #: src/pages/golden-images/builds/results/detail.vue:382
 #: src/pages/golden-images/builds/results/list.vue:186
-#: src/pages/golden-images/releases/results/detail.vue:331
+#: src/pages/golden-images/releases/results/detail.vue:341
 msgid "Build published successfully!"
 msgstr "Konpilazioa arrakastaz hasi da!"
 
 #: src/pages/golden-images/builds/results/detail.vue:383
 #: src/pages/golden-images/builds/results/list.vue:187
-#: src/pages/golden-images/releases/results/detail.vue:332
+#: src/pages/golden-images/releases/results/detail.vue:342
 msgid "Build unpublished successfully!"
 msgstr "Konpilazioa arrakastaz hasi da!"
 
@@ -4132,7 +4161,7 @@ msgid "SquashFS (.squashfs)"
 msgstr "SquashFS (.squashfs)"
 
 #: src/pages/golden-images/configs/results/list.vue:92
-#: src/pages/golden-images/flavours/results/list.vue:106
+#: src/pages/golden-images/flavours/results/list.vue:116
 #: src/pages/golden-images/releases/results/list.vue:84
 msgid "Config"
 msgstr "Konfigurazioa"
@@ -4169,27 +4198,27 @@ msgstr "Sistemaren ordu-eremua"
 msgid "Associated Tags"
 msgstr "Lotutako etiketak"
 
-#: src/pages/golden-images/flavours/results/detail.vue:166
+#: src/pages/golden-images/flavours/results/detail.vue:184
 msgid "Keyboard & System Console"
 msgstr "Teklatua eta sistemaren kontsola"
 
-#: src/pages/golden-images/flavours/results/detail.vue:173
+#: src/pages/golden-images/flavours/results/detail.vue:191
 msgid "Keymap"
 msgstr "Teklatu-mapa (Keymap)"
 
-#: src/pages/golden-images/flavours/results/detail.vue:181
+#: src/pages/golden-images/flavours/results/detail.vue:199
 msgid "Keyboard Model"
 msgstr "Teklatu-eredua"
 
-#: src/pages/golden-images/flavours/results/detail.vue:189
+#: src/pages/golden-images/flavours/results/detail.vue:207
 msgid "Charmap"
 msgstr "Karaktere-mapa (Charmap)"
 
-#: src/pages/golden-images/flavours/results/detail.vue:197
+#: src/pages/golden-images/flavours/results/detail.vue:215
 msgid "Codeset"
 msgstr "Kode multzoa"
 
-#: src/pages/golden-images/flavours/results/list.vue:111
+#: src/pages/golden-images/flavours/results/list.vue:121
 msgid "Hostname"
 msgstr "Ostalari-izena"
 
@@ -4207,25 +4236,27 @@ msgstr "Irudien Eraikuntzak"
 
 #: src/pages/golden-images/releases/results/detail.vue:84
 msgid "Manage, monitor, and launch new build tasks for this release version."
-msgstr "Kudeatu, monitorizatu eta abiarazi konpilazio ataza berriak bertsio honetarako."
+msgstr ""
+"Kudeatu, monitorizatu eta abiarazi konpilazio ataza berriak bertsio "
+"honetarako."
 
 #: src/pages/golden-images/releases/results/detail.vue:100
 msgid "Launch Build"
 msgstr "Abiarazi konpilazioa"
 
-#: src/pages/golden-images/releases/results/detail.vue:117
+#: src/pages/golden-images/releases/results/detail.vue:118
 msgid "No compilations launched for this release."
 msgstr "Ez da konpilaziorik abiarazi argitaratze honetarako."
 
-#: src/pages/golden-images/releases/results/detail.vue:138
+#: src/pages/golden-images/releases/results/detail.vue:140
 msgid "View Build Logs & Details"
 msgstr "Ikusi konpilazioaren erregistroak eta xehetasunak"
 
-#: src/pages/golden-images/releases/results/detail.vue:183
+#: src/pages/golden-images/releases/results/detail.vue:185
 msgid "Download System Image"
 msgstr "Deskargatu sistemaren irudia"
 
-#: src/pages/golden-images/releases/results/detail.vue:438
+#: src/pages/golden-images/releases/results/detail.vue:467
 msgid "Compilation started successfully!"
 msgstr "Konpilazioa arrakastaz hasi da!"
 
@@ -4402,13 +4433,13 @@ msgstr "Inplementazioen zerrenda"
 
 #: src/pages/release/package-sets/results/detail.vue:34
 #: src/pages/release/package-sets/results/detail.vue:61
-#: src/pages/release/packages/results/detail.vue:75
+#: src/pages/release/packages/results/detail.vue:76
 msgid "Project / Store"
 msgstr "Proiektua / Denda"
 
 #: src/pages/release/package-sets/results/detail.vue:52
 #: src/pages/release/package-sets/results/list.vue:135
-#: src/pages/release/packages/results/detail.vue:88
+#: src/pages/release/packages/results/detail.vue:89
 #: src/pages/release/packages/results/list.vue:118
 #: src/pages/release/stores/results/detail.vue:89
 msgid "Store"
@@ -4457,7 +4488,7 @@ msgstr "Paketearen informazioa"
 msgid "Download"
 msgstr "Deskargatu"
 
-#: src/pages/release/packages/results/detail.vue:101
+#: src/pages/release/packages/results/detail.vue:102
 msgid "Select one file"
 msgstr "Hautatu fitxategi bat"
 
@@ -4503,7 +4534,3 @@ msgstr "Etiketen zerrenda"
 #: src/stores/auth.js:71
 msgid "Invalid credentials"
 msgstr "Kredentzial baliogabeak"
-
-#: src/components/computer/Telemetry.vue:374
-msgid "Synchronization Attributes"
-msgstr "Sinkronizazioaren atributuak"
