@@ -94,7 +94,7 @@ graph TD
 | ARCH-001 | 🟡 Medium | `routes.js` is a monolithic 906-line file; all 43+ page routes in a single export make maintenance error-prone (Remediated)                |   [Virtual Adversary]: The flat structure is simple and avoids module resolution complexity   | **[Remediated ✅]** Split into 5 domain route modules (`configuration.js`, `devices.js`, etc.) and compose in `routes.js` using spread                              |
 | ARCH-002 | 🟡 Medium | No route-level lazy-loading grouping; each component is an independent chunk, increasing HTTP round-trips on first navigation (Remediated) |       [Virtual Adversary]: Webpack code-splitting is already active via dynamic imports       | **[Remediated ✅]** Add named chunk groups per domain (`configuration`, `devices`, `release`, `golden-images`, `data`) for optimized lazy-loading                   |
 | ARCH-003 |  🟠 High  | Page unit test coverage: 2 specs for 176 `.vue` pages (1.1%). Regressions in page logic are undetectable (Remediated)                      | [Virtual Adversary]: E2E Cypress tests provide integration coverage as a compensating control | **[Remediated ✅]** Implemented domain page unit test suites across all 5 core domains (list & detail views) with centralized mock utilities (`pageTestHelper.js`). |
-| ARCH-004 | 🟡 Medium | `Dashboard.vue` (12 KB) is a God Component handling stats, charts, and layout in one file                                                  |       [Virtual Adversary]: Dashboard complexity is inherent to a fleet management tool        | Decompose into domain dashboard widgets: `ComputerStats.vue`, `DeploymentStats.vue`, etc.                                                                           |
+| ARCH-004 | 🟡 Medium | `Dashboard.vue` (12 KB) is a God Component handling stats, charts, and layout in one file (Remediated)                                     |       [Virtual Adversary]: Dashboard complexity is inherent to a fleet management tool        | **[Remediated ✅]** Decomposed into domain dashboard widgets: `ComputerStats.vue`, `EventsHistory.vue`, and `SyncStats.vue`.                                        |
 
 #### Code Examples
 
@@ -251,7 +251,7 @@ graph TD
 
 | ID       | Tech/Area | Recommendation                                                                          |
 | :------- | :-------: | :-------------------------------------------------------------------------------------- |
-| ARCH-004 | Dashboard | Decompose `Dashboard.vue` (12 KB) into domain stat widgets                              |
+| ARCH-004 | Dashboard | ~~Decompose `Dashboard.vue` (12 KB) into domain stat widgets~~ (Remediated ✅)          |
 | CICD-001 |   CI/CD   | ~~Split security audit into blocking (prod) + informational (devDeps)~~ (Remediated ✅) |
 
 **P3 — Low**
