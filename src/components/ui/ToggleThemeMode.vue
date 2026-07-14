@@ -29,7 +29,7 @@
           @click="setTheme('light')"
         >
           <q-item-section avatar>
-            <q-icon name="mdi-weather-sunny" size="18px" />
+            <q-icon :name="appIcon('light')" size="18px" />
           </q-item-section>
           <q-item-section>{{ $gettext('Light') }}</q-item-section>
         </q-item>
@@ -41,7 +41,7 @@
           @click="setTheme('dark')"
         >
           <q-item-section avatar>
-            <q-icon name="mdi-weather-night" size="18px" />
+            <q-icon :name="appIcon('dark')" size="18px" />
           </q-item-section>
           <q-item-section>{{ $gettext('Dark') }}</q-item-section>
         </q-item>
@@ -53,7 +53,7 @@
           @click="setTheme('system')"
         >
           <q-item-section avatar>
-            <q-icon name="mdi-monitor" size="18px" />
+            <q-icon :name="appIcon('system')" size="18px" />
           </q-item-section>
           <q-item-section>{{ $gettext('System') }}</q-item-section>
         </q-item>
@@ -65,6 +65,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { useGettext } from 'vue3-gettext'
+import { appIcon } from 'composables/element'
 
 const { $gettext } = useGettext()
 
@@ -83,9 +84,9 @@ const getInitialPreference = () => {
 const themePreference = ref(getInitialPreference())
 
 const currentIcon = computed(() => {
-  if (themePreference.value === 'light') return 'mdi-weather-sunny'
-  if (themePreference.value === 'dark') return 'mdi-weather-night'
-  return 'mdi-monitor'
+  if (themePreference.value === 'light') return appIcon('light')
+  if (themePreference.value === 'dark') return appIcon('dark')
+  return appIcon('system')
 })
 
 const tooltipText = computed(() => {

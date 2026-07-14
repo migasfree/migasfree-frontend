@@ -100,6 +100,11 @@ const APP_ICON = {
   image: 'mdi-image-multiple',
   script: 'mdi-file-code',
   'golden-images': 'mdi-disc',
+
+  // Theme Modes
+  light: 'mdi-weather-sunny',
+  dark: 'mdi-weather-night',
+  system: 'mdi-theme-light-dark',
 }
 
 const TECH_ICON = {
