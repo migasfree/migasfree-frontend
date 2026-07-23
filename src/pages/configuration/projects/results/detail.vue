@@ -297,7 +297,7 @@ const loadRelated = async () => {
     for (const [key, val] of Object.entries(pmsResponse.data)) {
       pms.value.push({
         id: key,
-        name: val.module,
+        name: key,
         architectures: val.architectures,
       })
     }
@@ -313,8 +313,12 @@ const loadRelated = async () => {
     uiStore.notifyError(error)
   }
 
-  if (typeof element.pms === 'string')
-    element.pms = pms.value.find((x) => x.id === element.pms)
+  if (typeof element.pms === 'string') {
+    const foundPms = pms.value.find(
+      (x) => x.id === element.pms || `plugins.${x.id}` === element.pms,
+    )
+    if (foundPms) element.pms = foundPms
+  }
 
   if (typeof element.architecture === 'string')
     element.architecture = element.architecture
