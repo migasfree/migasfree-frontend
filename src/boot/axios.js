@@ -1,4 +1,4 @@
-import { SessionStorage, Notify } from 'quasar'
+import { LocalStorage, Notify } from 'quasar'
 import { boot } from 'quasar/wrappers'
 import axios from 'axios'
 import { stringify } from 'qs'
@@ -35,7 +35,7 @@ export default boot(({ app, router }) => {
   api.interceptors.request.use(
     (config) => {
       try {
-        const authToken = SessionStorage.getItem('auth.token')
+        const authToken = LocalStorage.getItem('auth.token')
 
         if (
           authToken &&
@@ -52,7 +52,7 @@ export default boot(({ app, router }) => {
         // Safe language detection
         const currentLang =
           app.config.globalProperties.$language?.current ||
-          SessionStorage.getItem('language') ||
+          LocalStorage.getItem('language') ||
           'en_US'
 
         config.headers['Accept-Language'] = getAcceptLanguage(currentLang)
@@ -107,7 +107,7 @@ export default boot(({ app, router }) => {
               message: gettext.$gettext('Session Expired'),
               caption: gettext.$gettext('Please login again'),
             })
-            SessionStorage.remove('auth.token')
+            LocalStorage.remove('auth.token')
 
             router.push({ name: 'login' })
             break

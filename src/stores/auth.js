@@ -1,18 +1,18 @@
 import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
-import { SessionStorage } from 'quasar'
+import { LocalStorage } from 'quasar'
 
 import { api } from 'boot/axios'
 import { gettext } from 'boot/gettext'
 import { useUiStore } from './ui.js'
 
 export const useAuthStore = defineStore('auth', () => {
-  const token = ref(SessionStorage.getItem('auth.token') || '')
-  const loggedIn = ref(SessionStorage.getItem('auth.loggedIn') || false)
-  const user = ref(SessionStorage.getItem('auth.user') || {})
-  const server = ref(SessionStorage.getItem('auth.server') || {})
+  const token = ref(LocalStorage.getItem('auth.token') || '')
+  const loggedIn = ref(LocalStorage.getItem('auth.loggedIn') || false)
+  const user = ref(LocalStorage.getItem('auth.user') || {})
+  const server = ref(LocalStorage.getItem('auth.server') || {})
   const domains = ref(
-    SessionStorage.getItem('auth.domains') || [
+    LocalStorage.getItem('auth.domains') || [
       {
         id: 0,
         name: gettext.$gettext('All').toUpperCase(),
@@ -20,7 +20,7 @@ export const useAuthStore = defineStore('auth', () => {
     ],
   )
   const scopes = ref(
-    SessionStorage.getItem('auth.scopes') || [
+    LocalStorage.getItem('auth.scopes') || [
       {
         id: 0,
         name: gettext.$gettext('All').toLowerCase(),
@@ -120,7 +120,7 @@ export const useAuthStore = defineStore('auth', () => {
       deleteDomain(payload.id)
       domains.value.push(payload)
       domains.value.sort(sortByName)
-      SessionStorage.set('auth.domains', domains.value)
+      LocalStorage.set('auth.domains', domains.value)
     }
   }
 
@@ -144,7 +144,7 @@ export const useAuthStore = defineStore('auth', () => {
       deleteScope(payload.id)
       scopes.value.push(payload)
       scopes.value.sort(sortByName)
-      SessionStorage.set('auth.scopes', scopes.value)
+      LocalStorage.set('auth.scopes', scopes.value)
     }
   }
 
@@ -171,32 +171,32 @@ export const useAuthStore = defineStore('auth', () => {
 
   const setLoggedIn = (value) => {
     loggedIn.value = value
-    SessionStorage.set('auth.loggedIn', loggedIn.value)
+    LocalStorage.set('auth.loggedIn', loggedIn.value)
   }
 
   const setUser = (value) => {
     user.value = value
-    SessionStorage.set('auth.user', user.value)
+    LocalStorage.set('auth.user', user.value)
   }
 
   const setServerInfo = (value) => {
     server.value = value
-    SessionStorage.set('auth.server', server.value)
+    LocalStorage.set('auth.server', server.value)
   }
 
   const setToken = (value) => {
     token.value = value
-    SessionStorage.set('auth.token', token.value)
+    LocalStorage.set('auth.token', token.value)
   }
 
   const resetUser = () => {
     user.value = {}
-    SessionStorage.set('auth.user', user.value)
+    LocalStorage.set('auth.user', user.value)
   }
 
   const resetServerInfo = () => {
     server.value = {}
-    SessionStorage.set('auth.server', server.value)
+    LocalStorage.set('auth.server', server.value)
   }
 
   const deleteDomain = (id) => {
@@ -211,7 +211,7 @@ export const useAuthStore = defineStore('auth', () => {
         name: gettext.$gettext('All').toUpperCase(),
       },
     ]
-    SessionStorage.set('auth.domains', domains.value)
+    LocalStorage.set('auth.domains', domains.value)
   }
 
   const deleteScope = (id) => {
@@ -226,7 +226,7 @@ export const useAuthStore = defineStore('auth', () => {
         name: gettext.$gettext('All').toLowerCase(),
       },
     ]
-    SessionStorage.set('auth.scopes', scopes.value)
+    LocalStorage.set('auth.scopes', scopes.value)
   }
 
   return {

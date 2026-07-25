@@ -348,7 +348,7 @@
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
 import { useGettext } from 'vue3-gettext'
 import { api } from 'boot/axios'
-import { useQuasar, SessionStorage } from 'quasar'
+import { useQuasar, LocalStorage } from 'quasar'
 import { Terminal } from '@xterm/xterm'
 import { FitAddon } from '@xterm/addon-fit'
 import RFB from '@novnc/novnc'
@@ -578,7 +578,7 @@ const toggleFullscreen = () => {
 // Console Initialization
 const initConsole = async () => {
   isConnected.value = false
-  const token = SessionStorage.getItem('auth.token')
+  const token = LocalStorage.getItem('auth.token')
   const service = selectedService.value.toLowerCase()
 
   if (service === 'rdp') {
