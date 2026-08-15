@@ -17,6 +17,63 @@ const getAcceptLanguage = (lang) => {
   return `${language}-${country}, ${language};q=0.9`
 }
 
+const MAX_RETRIES = 3
+const RETRY_DELAY_BASE = 1000
+
+const isRetryableError = (error) => {
+  if (
+    axios.isCancel(error) ||
+    error.code === 'ERR_CANCELED' ||
+    error.name === 'CanceledError' ||
+    error.message === 'canceled'
+  ) {
+    return false
+  }
+
+  const config = error.config
+  if (!config) return false
+
+  // Only retry idempotent methods or read-only filter endpoints
+  const method = (config.method || 'get').toLowerCase()
+  const isFilterPost =
+    method === 'post' && config.url && config.url.includes('/filter/')
+  const isIdempotentMethod = ['get', 'head', 'options'].includes(method)
+
+  if (!isIdempotentMethod && !isFilterPost) {
+    return false
+  }
+
+  // Do not retry 4xx client errors (400, 401, 403, 404, etc.)
+  if (error.response && error.response.status < 500) {
+    return false
+  }
+
+  // Retry on network errors (no response, connection dropped) or 5xx server errors
+  return !error.response || error.response.status >= 500
+}
+
+const retryRequest = async (error) => {
+  const config = error.config
+  config.__retryCount = config.__retryCount || 0
+
+  if (config.__retryCount >= MAX_RETRIES) {
+    return Promise.reject(error)
+  }
+
+  config.__retryCount += 1
+  const delay = RETRY_DELAY_BASE * Math.pow(2, config.__retryCount - 1)
+
+  if (process.env.NODE_ENV === 'development') {
+    console.debug(
+      `[ RETRY ${config.__retryCount}/${MAX_RETRIES} in ${delay}ms ]`,
+      config.url,
+    )
+  }
+
+  await new Promise((resolve) => setTimeout(resolve, delay))
+  return api(config)
+}
+
 export default boot(({ app, router }) => {
   let abortController = null
 
@@ -78,7 +135,7 @@ export default boot(({ app, router }) => {
       return response
     },
 
-    (error) => {
+    async (error) => {
       if (
         axios.isCancel(error) ||
         error.code === 'ERR_CANCELED' ||
@@ -86,6 +143,20 @@ export default boot(({ app, router }) => {
         error.message === 'canceled'
       ) {
         console.debug('Cancelled request:', error.message)
+        return Promise.reject(error)
+      }
+
+      // Retry transient errors before displaying notifications
+      if (isRetryableError(error)) {
+        const config = error.config || {}
+        const retryCount = config.__retryCount || 0
+        if (retryCount < MAX_RETRIES) {
+          return retryRequest(error)
+        }
+      }
+
+      // Suppress UI notifications for silent requests
+      if (error.config?.silent) {
         return Promise.reject(error)
       }
 
@@ -163,7 +234,7 @@ export default boot(({ app, router }) => {
           }
         }
       } else if (error.request) {
-        // The request was made but no response was received
+        // The request was made but no response was received (after all retries)
         console.error('Network Error:', error.message)
         Notify.create({
           type: 'negative',

@@ -40,7 +40,9 @@ const checkAppVersion = async () => {
   if (!authStore.server.version) return
 
   try {
-    const { data } = await api.get('/api/v1/public/server/info/')
+    const { data } = await api.get('/api/v1/public/server/info/', {
+      silent: true,
+    })
     if (data.version && data.version !== authStore.server.version) {
       // The version has changed and we haven't shown the dialog yet
       if (!notificationShowing.value) {
