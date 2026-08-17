@@ -190,17 +190,28 @@ const resolveAlertText = (item) => {
   return item.msg
 }
 
-// --- WebSocket ---
+const WS_RECONNECT_BASE = 1000
+const WS_RECONNECT_MAX = 30000
+const wsReconnectDelay = ref(WS_RECONNECT_BASE)
 
 const connectWS = () => {
   const wsScheme = uiStore.server.startsWith('https') ? 'wss' : 'ws'
   const wsHost = uiStore.server.split('//')[1]
   socket.value = new WebSocket(`${wsScheme}://${wsHost}/alerts/`)
 
+  socket.value.onopen = () => {
+    wsReconnectDelay.value = WS_RECONNECT_BASE
+  }
   socket.value.onmessage = (event) => updateData(JSON.parse(event.data))
-  socket.value.onclose = () => setTimeout(connectWS, 1000)
-  socket.value.onerror = (error) => {
-    console.error(error.message ?? error)
+  socket.value.onclose = () => {
+    if (!loggedIn.value) return
+    setTimeout(connectWS, wsReconnectDelay.value)
+    wsReconnectDelay.value = Math.min(
+      wsReconnectDelay.value * 2,
+      WS_RECONNECT_MAX,
+    )
+  }
+  socket.value.onerror = () => {
     socket.value?.close()
   }
 }
