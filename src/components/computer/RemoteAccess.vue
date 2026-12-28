@@ -348,7 +348,7 @@
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
 import { useGettext } from 'vue3-gettext'
 import { api } from 'boot/axios'
-import { useQuasar, LocalStorage } from 'quasar'
+import { useQuasar } from 'quasar'
 import { Terminal } from '@xterm/xterm'
 import { FitAddon } from '@xterm/addon-fit'
 import RFB from '@novnc/novnc'
@@ -515,7 +515,7 @@ const confirmConnection = () => {
 }
 
 // WebSocket URL builder
-const getWsUrl = (cid, service, token, user) => {
+const getWsUrl = (cid, service, ticket, user) => {
   let wsProtocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
   let wsHost = window.location.host
 
@@ -526,7 +526,7 @@ const getWsUrl = (cid, service, token, user) => {
     wsHost = url.host
   }
 
-  let url = `${wsProtocol}//${wsHost}/ws/tunnel/computers/${cid}/?token=${token}&service=${service}`
+  let url = `${wsProtocol}//${wsHost}/ws/tunnel/computers/${cid}/?ticket=${encodeURIComponent(ticket)}&service=${encodeURIComponent(service)}`
   if (user) {
     url += `&user=${encodeURIComponent(user)}`
   }
@@ -578,7 +578,6 @@ const toggleFullscreen = () => {
 // Console Initialization
 const initConsole = async () => {
   isConnected.value = false
-  const token = LocalStorage.getItem('auth.token')
   const service = selectedService.value.toLowerCase()
 
   if (service === 'rdp') {
@@ -593,17 +592,22 @@ const initConsole = async () => {
     userParam = credentials.value.password.trim()
   }
 
-  const wsUrl = getWsUrl(
-    props.cid,
-    service === 'sync' ? 'exec' : service,
-    token,
-    userParam,
-  )
+  const targetService = service === 'sync' ? 'exec' : service
 
   try {
-    ws = new WebSocket(wsUrl)
+    const { data: ticketData } = await api.post(
+      `/api/v1/token/computers/${props.cid}/remote-access/ticket/`,
+      { service: targetService },
+    )
+    const wsUrl = getWsUrl(
+      props.cid,
+      targetService,
+      ticketData.ticket,
+      userParam,
+    )
 
     if (service === 'ssh' || service === 'sync') {
+      ws = new WebSocket(wsUrl)
       term = new Terminal({
         fontFamily: 'JetBrains Mono, monospace',
         fontSize: 14,
