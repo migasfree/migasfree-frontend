@@ -25,7 +25,7 @@
           color="secondary"
           text-color="white"
           type="a"
-          :href="`${server}${element.url}`"
+          :href="safeHref(`${server}${element.url}`)"
           ><q-tooltip>{{ $gettext('Download') }}</q-tooltip></q-btn
         >
       </template>
@@ -58,6 +58,7 @@ import { useUiStore } from 'stores/ui'
 import ItemDetail from 'components/ui/ItemDetail'
 
 import { appIcon, modelIcon } from 'composables/element'
+import { safeHref } from 'utils/format'
 
 const uiStore = useUiStore()
 const { $gettext } = useGettext()

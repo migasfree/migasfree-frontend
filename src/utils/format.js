@@ -122,3 +122,31 @@ export const pluralize = {
         : word
   },
 }
+
+/**
+ * Validates that a URL uses an allowed scheme (http/https) or a safe relative path.
+ * Blocks javascript:, data:, vbscript:, and protocol-relative // URLs.
+ * @param {string} url
+ * @returns {string|undefined}
+ */
+export function safeHref(url) {
+  if (!url || typeof url !== 'string') return undefined
+  const trimmed = url.trim()
+  if (trimmed.startsWith('//')) return undefined
+  if (
+    trimmed.startsWith('/') ||
+    trimmed.startsWith('./') ||
+    trimmed.startsWith('../')
+  ) {
+    return trimmed
+  }
+  try {
+    const parsed = new URL(trimmed)
+    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+      return trimmed
+    }
+  } catch {
+    return undefined
+  }
+  return undefined
+}

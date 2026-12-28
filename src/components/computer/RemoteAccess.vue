@@ -70,7 +70,14 @@
             <span>{{ getDialogTitle() }}</span>
           </div>
           <q-space />
-          <q-btn v-close-popup icon="mdi-close" flat round dense />
+          <q-btn
+            v-close-popup
+            icon="mdi-close"
+            flat
+            round
+            dense
+            :aria-label="$gettext('Close')"
+          />
         </q-card-section>
 
         <q-card-section class="q-pt-md">
@@ -84,7 +91,7 @@
               v-model="credentials.username"
               dense
               outlined
-              placeholder="e.g. root"
+              :placeholder="$gettext('e.g. root')"
               @keyup.enter="confirmConnection"
             />
             <div class="text-caption opacity-60 q-mt-xs">
@@ -103,7 +110,7 @@
               dense
               outlined
               type="password"
-              placeholder="Password"
+              :placeholder="$gettext('Password')"
               @keyup.enter="confirmConnection"
             />
             <div class="text-caption opacity-60 q-mt-xs">
@@ -154,7 +161,14 @@
       <q-card class="console-card flex no-scroll">
         <!-- Toolbar Header -->
         <q-toolbar class="console-toolbar text-white">
-          <q-btn flat round dense icon="mdi-remote-desktop" class="q-mr-sm" />
+          <q-btn
+            flat
+            round
+            dense
+            icon="mdi-remote-desktop"
+            class="q-mr-sm"
+            :aria-label="$gettext('Remote Access')"
+          />
           <q-toolbar-title class="text-weight-bold title-text">
             {{ agentData.name || $gettext('Computer') }} -
             {{ selectedService ? selectedService.toUpperCase() : '' }}
@@ -162,7 +176,14 @@
 
           <!-- VNC Specific Tools -->
           <template v-if="selectedService === 'vnc' && isConnected">
-            <q-btn flat round dense icon="mdi-keyboard-outline" class="q-mx-xs">
+            <q-btn
+              flat
+              round
+              dense
+              icon="mdi-keyboard-outline"
+              class="q-mx-xs"
+              :aria-label="$gettext('VNC Controls')"
+            >
               <q-menu anchor="bottom right" self="top right">
                 <q-list class="vnc-menu-list">
                   <q-item v-close-popup clickable @click="sendCtrlAltDel">
@@ -207,6 +228,7 @@
               dense
               icon="mdi-clipboard-text-outline"
               class="q-mx-xs"
+              :aria-label="$gettext('Sync Clipboard')"
             >
               <q-menu
                 anchor="bottom right"
@@ -232,7 +254,7 @@
                       flat
                       dense
                       no-caps
-                      label="Send"
+                      :label="$gettext('Send')"
                       color="primary"
                       @click="sendVncClipboard"
                     />
@@ -264,6 +286,11 @@
             dense
             :icon="isFullscreen ? 'mdi-fullscreen-exit' : 'mdi-fullscreen'"
             class="q-mx-sm"
+            :aria-label="
+              isFullscreen
+                ? $gettext('Exit fullscreen')
+                : $gettext('Fullscreen')
+            "
             @click="toggleFullscreen"
           />
           <q-btn
@@ -271,6 +298,7 @@
             round
             dense
             icon="mdi-close"
+            :aria-label="$gettext('Close')"
             @click="consoleDialogOpen = false"
           />
         </q-toolbar>
@@ -324,6 +352,7 @@
                   icon="mdi-content-copy"
                   color="primary"
                   class="copy-command-btn"
+                  :aria-label="$gettext('Copy command')"
                   @click="copyRdpCommand"
                 >
                   <q-tooltip>{{ $gettext('Copy command') }}</q-tooltip>

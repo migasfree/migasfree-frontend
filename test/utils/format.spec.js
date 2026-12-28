@@ -1,5 +1,10 @@
 import { describe, it, expect } from 'vitest'
-import { abbreviateNumber, arrayToTree, pluralize } from 'src/utils/format'
+import {
+  abbreviateNumber,
+  arrayToTree,
+  pluralize,
+  safeHref,
+} from 'src/utils/format'
 
 describe('format utils', () => {
   describe('abbreviateNumber', () => {
@@ -73,8 +78,29 @@ describe('format utils', () => {
     it('singularizes words correctly', () => {
       expect(pluralize.singular('computers')).toBe('computer')
       expect(pluralize.singular('syncs')).toBe('sync')
+      expect(pluralize.singular('deployments')).toBe('deployment')
       expect(pluralize.singular('unknowns')).toBe('unknown')
       expect(pluralize.singular('computer')).toBe('computer')
+      expect(pluralize.plural('constructor')).toBe('constructors')
+    })
+  })
+
+  describe('safeHref', () => {
+    it('allows http, https, and relative paths', () => {
+      expect(safeHref('https://example.com/a')).toBe('https://example.com/a')
+      expect(safeHref('http://example.com')).toBe('http://example.com')
+      expect(safeHref('/computers/results/1')).toBe('/computers/results/1')
+      expect(safeHref('./file.txt')).toBe('./file.txt')
+    })
+
+    it('blocks dangerous or protocol-relative URLs', () => {
+      expect(safeHref('javascript:alert(1)')).toBeUndefined()
+      expect(
+        safeHref('data:text/html,<script>alert(1)</script>'),
+      ).toBeUndefined()
+      expect(safeHref('//evil.example/x')).toBeUndefined()
+      expect(safeHref('')).toBeUndefined()
+      expect(safeHref(null)).toBeUndefined()
     })
   })
 })

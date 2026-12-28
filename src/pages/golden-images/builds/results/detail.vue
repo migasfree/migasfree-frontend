@@ -40,8 +40,9 @@
           color="primary"
           :icon="appIcon('download')"
           type="a"
-          :href="build.uri"
+          :href="safeHref(build.uri)"
           target="_blank"
+          rel="noopener noreferrer"
           class="q-mr-sm"
         >
           <q-tooltip>{{ $gettext('Download Image') }}</q-tooltip>
@@ -304,6 +305,7 @@ import DateView from 'components/ui/DateView'
 import RemoveDialog from 'components/ui/RemoveDialog'
 
 import { appIcon, modelIcon } from 'composables/element'
+import { safeHref } from 'utils/format'
 
 const route = useRoute()
 const router = useRouter()

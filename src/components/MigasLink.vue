@@ -107,7 +107,7 @@
                   no-caps
                   size="sm"
                   class="action-chip"
-                  :href="action.url"
+                  :href="safeHref(action.url)"
                   type="a"
                   @click.stop
                 >
@@ -133,7 +133,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
-import { abbreviateNumber, pluralize } from 'utils/format'
+import { abbreviateNumber, pluralize, safeHref } from 'utils/format'
 
 import { api } from 'boot/axios'
 import { format } from 'quasar'

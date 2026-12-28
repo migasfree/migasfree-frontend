@@ -260,9 +260,13 @@ const copyCoordinates = async () => {
 }
 
 const openGoogleMaps = () => {
+  const lat = Number(center.value[0])
+  const lng = Number(center.value[1])
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return
   window.open(
-    `https://www.google.com/maps/search/?api=1&query=${center.value[0]},${center.value[1]}`,
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${lat},${lng}`)}`,
     '_blank',
+    'noopener,noreferrer',
   )
 }
 </script>

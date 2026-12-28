@@ -58,6 +58,7 @@
             icon="mdi-magnify"
             class="lt-sm"
             :aria-label="$gettext('Search')"
+            @click="mobileSearchOpen = true"
           />
 
           <ToggleFullScreen class="gt-sm" />
@@ -193,6 +194,13 @@
       </q-page-scroller>
     </q-page-container>
 
+    <!-- MOBILE SEARCH DIALOG -->
+    <q-dialog v-model="mobileSearchOpen" position="top">
+      <q-card class="full-width q-pa-sm" style="max-width: 96vw">
+        <SearchBox />
+      </q-card>
+    </q-dialog>
+
     <!-- FOOTER -->
     <AppFooter />
   </q-layout>
@@ -223,6 +231,7 @@ const authStore = useAuthStore()
 const { loggedIn, user, server, domains, scopes } = storeToRefs(authStore)
 
 const leftDrawerOpen = ref(false)
+const mobileSearchOpen = ref(false)
 const miniState = ref(true)
 const userAccountRef = ref(null)
 const scrollPosition = ref(0)
