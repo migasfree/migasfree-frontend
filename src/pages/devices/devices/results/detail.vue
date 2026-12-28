@@ -215,7 +215,12 @@ const routes = {
 }
 const model = 'devices/devices'
 
-const element = reactive({ id: 0, available_for_attributes: [], model: null })
+const element = reactive({
+  id: 0,
+  available_for_attributes: [],
+  model: null,
+  connection: null,
+})
 
 const logicalDevices = ref([])
 const removedLogicalDevices = ref([])
@@ -240,12 +245,8 @@ const breadcrumbs = ref([
 ])
 
 const isValid = computed(() => {
-  return (
-    element.name !== undefined &&
-    element.name.trim() !== '' &&
-    element.model !== undefined &&
-    element.model !== null &&
-    element.connection !== null
+  return Boolean(
+    element.name?.trim() && element.model?.id && element.connection?.id,
   )
 })
 
@@ -257,15 +258,18 @@ const localConnectionFields = async () => {
       `/api/v1/token/devices/connections/${element.connection.id}/`,
     )
     // `data.fields` is a string separated by commas
-    element.connection.fields = data.fields.split(',').map((item) => {
-      const [id, hint] = item.trim().split(':')
+    element.connection.fields = (data.fields || '')
+      .split(',')
+      .filter((item) => item.trim())
+      .map((item) => {
+        const [id, hint] = item.trim().split(':')
 
-      return {
-        id,
-        value: element.data?.[id] ?? null,
-        hint: hint ?? null,
-      }
-    })
+        return {
+          id,
+          value: element.data?.[id] ?? null,
+          hint: hint ?? null,
+        }
+      })
   } catch (error) {
     uiStore.notifyError(error)
   }
@@ -292,7 +296,7 @@ const loadRelated = async () => {
       isLoadingLogical.value = false
     }
 
-    localConnectionFields()
+    await localConnectionFields()
   }
 }
 
@@ -304,7 +308,7 @@ const elementData = () => {
     available_for_attributes: element.available_for_attributes
       ? element.available_for_attributes.map((item) => item.id)
       : [],
-    data: element.connection.fields.reduce((obj, v) => {
+    data: (element.connection?.fields || []).reduce((obj, v) => {
       if (v.value) obj[v.id] = v.value
       return obj
     }, {}),

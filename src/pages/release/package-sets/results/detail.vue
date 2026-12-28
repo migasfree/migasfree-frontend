@@ -190,17 +190,22 @@ const breadcrumbs = ref([
 ])
 
 const isValid = computed(() => {
-  return element.project !== null && element.name !== null
+  const hasName = Boolean(element.name?.trim())
+  const hasLocation =
+    Boolean(element.id) ||
+    (Boolean(element.project?.id) && Boolean(element.store?.id))
+  return hasName && hasLocation
 })
 
 const nodeSelected = (value) => {
-  if (typeof value !== 'string') return
+  if (typeof value !== 'string' || !tree.value) return
 
   const keys = value.split('|')
   if (keys.length !== 2) return
 
-  const nodeProject = tree.value.getNodeByKey(parseInt(keys[0]))
+  const nodeProject = tree.value.getNodeByKey(parseInt(keys[0], 10))
   const nodeStore = tree.value.getNodeByKey(value)
+  if (!nodeProject || !nodeStore) return
 
   projectStore.selected = `${nodeProject.label} / ${nodeStore.label}`
   Object.assign(element, {
@@ -210,7 +215,7 @@ const nodeSelected = (value) => {
 
   loadPackages()
 
-  menu.value.hide()
+  menu.value?.hide()
 }
 
 const onLazyLoad = async ({ key, done, fail }) => {
@@ -271,24 +276,22 @@ const loadRelated = async () => {
 const elementData = () => {
   const data = new FormData()
 
-  data.append('name', element.name)
+  data.append('name', element.name ?? '')
   data.append('description', element.description ?? '')
 
-  if (element.packages) {
+  if (element.packages?.length) {
     for (let i = 0; i < element.packages.length; i++) {
       data.append('packages', element.packages[i].id)
     }
-  } else {
-    data.append('packages', [])
   }
 
-  if (element.files) {
+  if (element.files?.length) {
     for (let i = 0; i < element.files.length; i++) {
       data.append('files', element.files[i])
     }
   }
 
-  if (!element.id) {
+  if (!element.id && element.project?.id && element.store?.id) {
     data.append('project', element.project.id)
     data.append('store', element.store.id)
   }

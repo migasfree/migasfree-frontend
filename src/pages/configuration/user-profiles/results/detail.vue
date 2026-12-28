@@ -122,7 +122,30 @@
             <div class="col-6 col-md col-sm">
               <p>
                 {{ $gettext('Token') }}:
-                <strong>{{ element.token }}</strong>
+                <strong>{{
+                  showToken
+                    ? element.token
+                    : element.token
+                      ? '•'.repeat(Math.min(element.token.length, 24))
+                      : ''
+                }}</strong>
+                <q-btn
+                  v-if="element.token"
+                  class="q-ma-xs"
+                  flat
+                  round
+                  dense
+                  :icon="appIcon(showToken ? 'hide' : 'show')"
+                  :aria-label="
+                    showToken ? $gettext('Hide token') : $gettext('Show token')
+                  "
+                  :aria-pressed="showToken"
+                  @click="showToken = !showToken"
+                >
+                  <q-tooltip>{{
+                    showToken ? $gettext('Hide') : $gettext('Show')
+                  }}</q-tooltip>
+                </q-btn>
                 <q-btn
                   class="q-ma-sm"
                   :icon="appIcon('update')"
@@ -405,9 +428,12 @@ const loadRelated = async () => {
   }
 }
 
+const showToken = ref(false)
+
 const elementData = () => {
   return {
     username: element.username,
+    email: element.email,
     first_name: element.first_name,
     last_name: element.last_name,
     is_active: element.is_active,

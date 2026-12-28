@@ -25,16 +25,22 @@
               outlined
               counter
               :label="$gettext('Current Password')"
-              :type="showPassword ? 'text' : 'password'"
+              :type="showOldPassword ? 'text' : 'password'"
               lazy-rules
               :rules="requiredOldPassword"
             >
               <template #append>
-                <q-icon
-                  class="cursor-pointer"
-                  :name="appIcon(showPassword ? 'show' : 'hide')"
-                  @click="showPassword = !showPassword"
-                />
+                <q-btn
+                  flat
+                  round
+                  dense
+                  :icon="appIcon(showOldPassword ? 'show' : 'hide')"
+                  :aria-label="$gettext('Show / hide password')"
+                  :aria-pressed="showOldPassword"
+                  @click="showOldPassword = !showOldPassword"
+                >
+                  <q-tooltip>{{ $gettext('Show / hide password') }}</q-tooltip>
+                </q-btn>
               </template>
             </q-input>
           </div>
@@ -43,44 +49,52 @@
         <div class="row q-pa-md q-gutter-md">
           <div class="col">
             <q-input
-              ref="fldPasswordChange"
               v-model="password"
               outlined
               counter
               :label="$gettext('New Password')"
-              :type="showPassword ? 'text' : 'password'"
+              :type="showNewPassword ? 'text' : 'password'"
               lazy-rules
               :rules="required"
             >
               <template #append>
-                <q-icon
-                  class="cursor-pointer"
-                  :name="appIcon(showPassword ? 'show' : 'hide')"
-                  @click="showPassword = !showPassword"
-                />
-                <q-tooltip>{{ $gettext('Show / hide password') }}</q-tooltip>
+                <q-btn
+                  flat
+                  round
+                  dense
+                  :icon="appIcon(showNewPassword ? 'show' : 'hide')"
+                  :aria-label="$gettext('Show / hide password')"
+                  :aria-pressed="showNewPassword"
+                  @click="showNewPassword = !showNewPassword"
+                >
+                  <q-tooltip>{{ $gettext('Show / hide password') }}</q-tooltip>
+                </q-btn>
               </template>
             </q-input>
           </div>
 
           <div class="col">
             <q-input
-              ref="fldPasswordChangeConfirm"
               v-model="passwordConfirm"
               outlined
               counter
               :label="$gettext('Password Confirmation')"
-              :type="showPassword ? 'text' : 'password'"
+              :type="showConfirmPassword ? 'text' : 'password'"
               lazy-rules
               :rules="confirmPassword"
             >
               <template #append>
-                <q-icon
-                  class="cursor-pointer"
-                  :name="appIcon(showPassword ? 'show' : 'hide')"
-                  @click="showPassword = !showPassword"
-                />
-                <q-tooltip>{{ $gettext('Show / hide password') }}</q-tooltip>
+                <q-btn
+                  flat
+                  round
+                  dense
+                  :icon="appIcon(showConfirmPassword ? 'show' : 'hide')"
+                  :aria-label="$gettext('Show / hide password')"
+                  :aria-pressed="showConfirmPassword"
+                  @click="showConfirmPassword = !showConfirmPassword"
+                >
+                  <q-tooltip>{{ $gettext('Show / hide password') }}</q-tooltip>
+                </q-btn>
               </template>
             </q-input>
           </div>
@@ -155,17 +169,17 @@ const breadcrumbs = reactive([
   },
 ])
 
-const showPassword = ref(false)
+const showOldPassword = ref(false)
+const showNewPassword = ref(false)
+const showConfirmPassword = ref(false)
 
 const oldPassword = ref(null)
 const password = ref(null)
 const passwordConfirm = ref(null)
 
-const fldPasswordChange = ref(null)
-
 let element = reactive({ id: 0 })
 
-const currentUser = authStore.user
+const currentUser = computed(() => authStore.user)
 
 const isValid = computed(() => {
   const hasNewPasswords =
@@ -175,7 +189,7 @@ const isValid = computed(() => {
     passwordConfirm.value.length >= MIN_PASSWORD_RECOMMENDED_LEN &&
     password.value === passwordConfirm.value
 
-  return element.id === currentUser.id
+  return element.id === currentUser.value?.id
     ? hasNewPasswords &&
         oldPassword.value &&
         oldPassword.value.length >= MIN_PASSWORD_LEN
@@ -191,8 +205,7 @@ const confirmPassword = computed(() => {
         n: MIN_PASSWORD_RECOMMENDED_LEN,
       }),
     (v) =>
-      v === (fldPasswordChange.value?.modelValue ?? '') ||
-      $gettext('The passwords are different'),
+      v === (password.value ?? '') || $gettext('The passwords are different'),
   ]
 })
 
@@ -219,7 +232,7 @@ const requiredOldPassword = computed(() => {
 })
 
 const elementData = () => {
-  if (element.id === currentUser.id) {
+  if (element.id === currentUser.value?.id) {
     return {
       old_password: oldPassword.value,
       new_password1: password.value,
@@ -247,10 +260,10 @@ const changePassword = async () => {
 
   loading.value = true
   const endpoint =
-    element.id === currentUser.id
+    element.id === currentUser.value?.id
       ? '/rest-auth/password/change/'
       : `/api/v1/token/user-profiles/${element.id}/change-password/`
-  const method = element.id === currentUser.id ? 'post' : 'put'
+  const method = element.id === currentUser.value?.id ? 'post' : 'put'
 
   try {
     await api[method](endpoint, elementData())
