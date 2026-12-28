@@ -834,12 +834,12 @@ h2 {
   box-shadow: 0 4px 12px rgba(var(--brand-primary-rgb), 0.12);
 }
 
-.q-chip :deep(.q-chip__icon--remove) {
+.q-chip .q-chip__icon--remove {
   opacity: 0.6;
   transition: opacity 0.2s;
 }
 
-.q-chip :deep(.q-chip__icon--remove:hover) {
+.q-chip .q-chip__icon--remove:hover {
   opacity: 1;
 }
 
@@ -1163,11 +1163,11 @@ h2 {
 }
 
 .vgt-wrap__footer .footer__navigation__page-btn .chevron.right::after {
-  border-left: 6px solid black !important;
+  border-left: 6px solid var(--brand-on-primary) !important;
 }
 
 .vgt-wrap__footer .footer__navigation__page-btn .chevron.left::after {
-  border-right: 6px solid black !important;
+  border-right: 6px solid var(--brand-on-primary) !important;
 }
 
 .q-table th,

@@ -295,7 +295,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, computed, onMounted, nextTick } from 'vue'
+import { ref, reactive, computed, onMounted, onUnmounted, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useGettext } from 'vue3-gettext'
 import { date, useMeta } from 'quasar'
@@ -585,7 +585,7 @@ const loadItems = async () => {
       const { data } = await api.get(endpoint, { params: queryString })
       target.data = data
       target.total = data.reduce(
-        (accumulator, current) => accumulator + parseInt(current[1]),
+        (accumulator, current) => accumulator + parseInt(current[1], 10),
         0,
       )
     } catch (error) {
@@ -620,7 +620,15 @@ const loadItems = async () => {
   loading.value = false
 }
 
+let scrollTimer = null
+
+const parseLocalDate = (dateStr) => {
+  const [year, month, day] = String(dateStr).split('-').map(Number)
+  return new Date(year, month - 1, day)
+}
+
 const updateEvent = (evt) => {
+  if (!Object.prototype.hasOwnProperty.call(events, evt)) return
   Object.assign(current, events[evt])
   items.value = []
 }
@@ -636,7 +644,7 @@ const showItems = async (params) => {
     computer__id: computer.id,
     created_at__gte: params.data[0],
     created_at__lt: showDate(
-      date.addToDate(Date.parse(params.data[0]), { days: 1 }),
+      date.addToDate(parseLocalDate(params.data[0]), { days: 1 }),
       'YYYY-MM-DD',
     ),
   }
@@ -648,7 +656,9 @@ const showItems = async (params) => {
     const { data } = await api.get(url, { params: queryString })
     items.value = data.results
 
-    setTimeout(async () => {
+    if (scrollTimer) clearTimeout(scrollTimer)
+    scrollTimer = setTimeout(async () => {
+      scrollTimer = null
       await nextTick()
       const el = eventsContainer.value
       // We assume user added ref="eventsContainer" to "events" div
@@ -667,7 +677,7 @@ const goToModel = () => {
 }
 
 const goToItems = (day) => {
-  const oneDayPlus = new Date(day)
+  const oneDayPlus = parseLocalDate(day)
   oneDayPlus.setDate(oneDayPlus.getDate() + 1)
 
   router.push({
@@ -697,6 +707,13 @@ onMounted(async () => {
     loadItems()
   } catch (error) {
     uiStore.notifyError(error)
+  }
+})
+
+onUnmounted(() => {
+  if (scrollTimer) {
+    clearTimeout(scrollTimer)
+    scrollTimer = null
   }
 })
 </script>

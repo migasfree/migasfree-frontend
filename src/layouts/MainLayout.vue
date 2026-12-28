@@ -327,6 +327,10 @@ watch(loggedIn, (newValue) => {
 
 // --- Lifecycle ---
 
+const handleThemeChanged = (e) => {
+  theme.value = e.detail
+}
+
 let mediaQueryList = null
 const handleMediaQueryChange = (e) => {
   isSystemDark.value = e.matches
@@ -349,9 +353,7 @@ onMounted(() => {
     document.body.setAttribute('data-theme', activeTheme.value)
   }
 
-  window.addEventListener('theme-changed', (e) => {
-    theme.value = e.detail
-  })
+  window.addEventListener('theme-changed', handleThemeChanged)
 })
 
 onBeforeUnmount(() => {
@@ -362,6 +364,7 @@ onBeforeUnmount(() => {
       mediaQueryList.removeListener(handleMediaQueryChange)
     }
   }
+  window.removeEventListener('theme-changed', handleThemeChanged)
   debounceMini.cancel()
 })
 </script>

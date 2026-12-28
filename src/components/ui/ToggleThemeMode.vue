@@ -63,7 +63,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useGettext } from 'vue3-gettext'
 import { appIcon } from 'composables/element'
 
@@ -101,10 +101,16 @@ const setTheme = (pref) => {
   window.dispatchEvent(new CustomEvent('theme-changed', { detail: pref }))
 }
 
+const handleThemeChanged = (e) => {
+  themePreference.value = e.detail
+}
+
 onMounted(() => {
-  window.addEventListener('theme-changed', (e) => {
-    themePreference.value = e.detail
-  })
+  window.addEventListener('theme-changed', handleThemeChanged)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('theme-changed', handleThemeChanged)
 })
 </script>
 

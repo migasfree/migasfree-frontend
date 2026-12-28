@@ -493,16 +493,22 @@ const fetchLogs = async () => {
   }
 }
 
+let isUnmounted = false
+const MAX_LOG_PAGES = 500
+
 const fetchAllLogs = async () => {
   let hasMore = true
+  let iterations = 0
   nextStart = 0
   logLines.value = []
   try {
-    while (hasMore) {
+    while (hasMore && !isUnmounted && iterations < MAX_LOG_PAGES) {
+      iterations += 1
       const { data } = await api.get(
         `/api/v1/token/mgi/build/${route.params.id}/logs/`,
         { params: { start: nextStart } },
       )
+      if (isUnmounted) return
       if (data.logs && data.logs.length > 0) {
         logLines.value.push(...data.logs)
         const previousStart = nextStart
@@ -569,6 +575,7 @@ onMounted(async () => {
 })
 
 onUnmounted(() => {
+  isUnmounted = true
   stopPolling()
 })
 

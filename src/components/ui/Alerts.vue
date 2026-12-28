@@ -191,7 +191,9 @@ const resolveAlertText = (item) => {
 
 const WS_RECONNECT_BASE = 1000
 const WS_RECONNECT_MAX = 30000
+const WS_MAX_RETRIES = 10
 const wsReconnectDelay = ref(WS_RECONNECT_BASE)
+let wsReconnectAttempts = 0
 let wsReconnectTimer = null
 
 const clearReconnectTimer = () => {
@@ -201,16 +203,27 @@ const clearReconnectTimer = () => {
   }
 }
 
+const buildAlertsWsUrl = (serverUrl) => {
+  try {
+    const parsed = new URL(serverUrl)
+    const wsScheme = parsed.protocol === 'https:' ? 'wss:' : 'ws:'
+    return `${wsScheme}//${parsed.host}/alerts/`
+  } catch {
+    return null
+  }
+}
+
 const connectWS = () => {
   if (!authStore.token) return
+  const wsUrl = buildAlertsWsUrl(uiStore.server)
+  if (!wsUrl) return
   clearReconnectTimer()
 
-  const wsScheme = uiStore.server.startsWith('https') ? 'wss' : 'ws'
-  const wsHost = uiStore.server.split('//')[1]
-  socket.value = new WebSocket(`${wsScheme}://${wsHost}/alerts/`)
+  socket.value = new WebSocket(wsUrl)
 
   socket.value.onopen = () => {
     wsReconnectDelay.value = WS_RECONNECT_BASE
+    wsReconnectAttempts = 0
     socket.value?.send(JSON.stringify({ type: 'auth', token: authStore.token }))
   }
   socket.value.onmessage = (event) => {
@@ -224,18 +237,27 @@ const connectWS = () => {
       if (payload.type === 'auth_ok') return
       if (payload.type === 'auth_error') {
         socket.value?.close(4401)
+        authStore.reset?.()
         return
       }
     }
     updateData(payload)
   }
   socket.value.onclose = (event) => {
-    if (!loggedIn.value || event?.code === 4401) return
+    if (
+      !loggedIn.value ||
+      event?.code === 4401 ||
+      wsReconnectAttempts >= WS_MAX_RETRIES
+    ) {
+      return
+    }
     clearReconnectTimer()
+    const jitter = Math.floor(Math.random() * 500)
+    wsReconnectAttempts += 1
     wsReconnectTimer = setTimeout(() => {
       wsReconnectTimer = null
       connectWS()
-    }, wsReconnectDelay.value)
+    }, wsReconnectDelay.value + jitter)
     wsReconnectDelay.value = Math.min(
       wsReconnectDelay.value * 2,
       WS_RECONNECT_MAX,

@@ -18,7 +18,7 @@
         flat
         label="GPLv3"
         type="a"
-        href="http://www.gnu.org/licenses/gpl.html"
+        href="https://www.gnu.org/licenses/gpl-3.0.html"
         no-caps
         size="16px"
         ><q-tooltip>{{ $gettext('License') }}</q-tooltip></q-btn
@@ -75,7 +75,7 @@
         flat
         :icon="appIcon('doc')"
         type="a"
-        href="http://fun-with-migasfree.readthedocs.io/"
+        href="https://fun-with-migasfree.readthedocs.io/"
         :aria-label="$gettext('migasfree documentation')"
       >
         <q-tooltip anchor="top middle" self="bottom right">{{
