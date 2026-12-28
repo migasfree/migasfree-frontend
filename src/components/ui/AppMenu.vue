@@ -561,11 +561,15 @@ const items = computed(() => {
           icon: modelIcon('migrations'),
           separatorAfter: true,
         },
-        {
-          title: $gettext('Messages'),
-          to: 'messages-list',
-          icon: modelIcon('messages'),
-        },
+        ...(authStore.user?.is_superuser
+          ? [
+              {
+                title: $gettext('Messages'),
+                to: 'messages-list',
+                icon: modelIcon('messages'),
+              },
+            ]
+          : []),
         {
           title: $gettext('Notifications'),
           to: 'notifications-dashboard',

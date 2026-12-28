@@ -195,16 +195,29 @@ const WS_RECONNECT_MAX = 30000
 const wsReconnectDelay = ref(WS_RECONNECT_BASE)
 
 const connectWS = () => {
+  if (!authStore.token) return
+
   const wsScheme = uiStore.server.startsWith('https') ? 'wss' : 'ws'
   const wsHost = uiStore.server.split('//')[1]
   socket.value = new WebSocket(`${wsScheme}://${wsHost}/alerts/`)
 
   socket.value.onopen = () => {
     wsReconnectDelay.value = WS_RECONNECT_BASE
+    socket.value?.send(JSON.stringify({ type: 'auth', token: authStore.token }))
   }
-  socket.value.onmessage = (event) => updateData(JSON.parse(event.data))
-  socket.value.onclose = () => {
-    if (!loggedIn.value) return
+  socket.value.onmessage = (event) => {
+    const payload = JSON.parse(event.data)
+    if (payload && typeof payload === 'object' && !Array.isArray(payload)) {
+      if (payload.type === 'auth_ok') return
+      if (payload.type === 'auth_error') {
+        socket.value?.close(4401)
+        return
+      }
+    }
+    updateData(payload)
+  }
+  socket.value.onclose = (event) => {
+    if (!loggedIn.value || event?.code === 4401) return
     setTimeout(connectWS, wsReconnectDelay.value)
     wsReconnectDelay.value = Math.min(
       wsReconnectDelay.value * 2,
@@ -228,7 +241,13 @@ onMounted(async () => {
 onUnmounted(() => socket.value?.close())
 
 watch(loggedIn, (val) => {
-  if (val) loadAlerts()
+  if (val) {
+    loadAlerts()
+    connectWS()
+  } else {
+    socket.value?.close()
+    socket.value = null
+  }
 })
 
 defineExpose({
