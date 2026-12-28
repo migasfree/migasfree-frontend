@@ -1,4 +1,4 @@
-import { onMounted, onUpdated, nextTick } from 'vue'
+import { onMounted, onUpdated, onUnmounted, nextTick } from 'vue'
 import { useGettext } from 'vue3-gettext'
 
 /**
@@ -44,13 +44,24 @@ export function useTableAccessibility(tableRef) {
     })
   }
 
+  let timers = []
+
+  const clearTimers = () => {
+    timers.forEach((id) => clearTimeout(id))
+    timers = []
+  }
+
   const fixAccessibility = () => {
+    clearTimers()
     nextTick(runFix)
-    setTimeout(runFix, 500)
-    setTimeout(runFix, 1500)
-    setTimeout(runFix, 3000)
+    timers = [
+      setTimeout(runFix, 500),
+      setTimeout(runFix, 1500),
+      setTimeout(runFix, 3000),
+    ]
   }
 
   onMounted(fixAccessibility)
   onUpdated(fixAccessibility)
+  onUnmounted(clearTimers)
 }

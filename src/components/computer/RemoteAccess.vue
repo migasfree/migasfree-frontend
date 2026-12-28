@@ -444,6 +444,7 @@ const vncScaling = ref(true)
 let pollingInterval = null
 let resizeTimer = null
 let closeDialogTimer = null
+let ticketAbortController = null
 let ws = null
 let term = null
 let fitAddon = null
@@ -463,11 +464,21 @@ const statusLabel = computed(() => {
   return $gettext('Unknown')
 })
 
+const stripControlChars = (value) =>
+  String(value)
+    .split('')
+    .filter((ch) => {
+      const code = ch.charCodeAt(0)
+      return code >= 0x20 && code !== 0x7f
+    })
+    .join('')
+
 const fetchStatus = async () => {
+  if (loading.value || !hasPermission.value || document.hidden) return
   loading.value = true
   try {
     const response = await api.get(
-      `/api/v1/token/computers/${props.cid}/remote-access/`,
+      `/api/v1/token/computers/${encodeURIComponent(props.cid)}/remote-access/`,
       { silent: true },
     )
     hasPermission.value = true
@@ -567,7 +578,7 @@ const getWsUrl = (cid, service, ticket, user) => {
     wsHost = url.host
   }
 
-  let url = `${wsProtocol}//${wsHost}/ws/tunnel/computers/${cid}/?ticket=${encodeURIComponent(ticket)}&service=${encodeURIComponent(service)}`
+  let url = `${wsProtocol}//${wsHost}/ws/tunnel/computers/${encodeURIComponent(cid)}/?ticket=${encodeURIComponent(ticket)}&service=${encodeURIComponent(service)}`
   if (user) {
     url += `&user=${encodeURIComponent(user)}`
   }
@@ -650,11 +661,19 @@ const initConsole = async () => {
 
   const targetService = service === 'sync' ? 'exec' : service
 
+  if (ticketAbortController) {
+    ticketAbortController.abort()
+  }
+  ticketAbortController = new AbortController()
+  const signal = ticketAbortController.signal
+
   try {
     const { data: ticketData } = await api.post(
-      `/api/v1/token/computers/${props.cid}/remote-access/ticket/`,
+      `/api/v1/token/computers/${encodeURIComponent(props.cid)}/remote-access/ticket/`,
       { service: targetService },
+      { signal },
     )
+    if (signal.aborted || !consoleDialogOpen.value) return
     const wsUrl = getWsUrl(
       props.cid,
       targetService,
@@ -668,6 +687,9 @@ const initConsole = async () => {
         import('@xterm/addon-fit'),
         import('@xterm/xterm/css/xterm.css'),
       ])
+      if (signal.aborted || !consoleDialogOpen.value || !terminalRef.value) {
+        return
+      }
       ws = new WebSocket(wsUrl)
       term = new Terminal({
         fontFamily: 'JetBrains Mono, monospace',
@@ -736,8 +758,8 @@ const initConsole = async () => {
       term.clear()
       const connMsg =
         service === 'ssh'
-          ? `→ Connecting to ${credentials.value.username.trim()}@Computer ${props.cid}...`
-          : `→ Connecting to execute Sync on Computer ${props.cid}...`
+          ? `→ Connecting to ${stripControlChars(credentials.value.username.trim())}@Computer ${stripControlChars(props.cid)}...`
+          : `→ Connecting to execute Sync on Computer ${stripControlChars(props.cid)}...`
       term.writeln(`\x1b[1;36m${connMsg}\x1b[0m`)
 
       ws.onopen = () => {
@@ -780,7 +802,7 @@ const initConsole = async () => {
             )
           } else if (message.type === 'command_error') {
             term.writeln(
-              `\r\n\x1b[1;31m✗ Synchronization failed: ${message.error}\x1b[0m`,
+              `\r\n\x1b[1;31m✗ Synchronization failed: ${stripControlChars(message.error)}\x1b[0m`,
             )
           } else if (message.status === 'closed') {
             term.writeln(
@@ -788,7 +810,9 @@ const initConsole = async () => {
             )
             isConnected.value = false
           } else if (message.error) {
-            term.writeln(`\r\n\x1b[1;31m✗ Error: ${message.error}\x1b[0m`)
+            term.writeln(
+              `\r\n\x1b[1;31m✗ Error: ${stripControlChars(message.error)}\x1b[0m`,
+            )
           }
         } catch (err) {
           console.error(err)
@@ -814,6 +838,13 @@ const initConsole = async () => {
       }
     } else if (service === 'vnc') {
       const { default: RFB } = await import('@novnc/novnc')
+      if (
+        signal.aborted ||
+        !consoleDialogOpen.value ||
+        !vncContainerRef.value
+      ) {
+        return
+      }
       vncContainerRef.value.innerHTML = ''
       await new Promise((resolve) =>
         requestAnimationFrame(() => requestAnimationFrame(resolve)),
@@ -840,6 +871,7 @@ const initConsole = async () => {
       })
     }
   } catch (err) {
+    if (signal.aborted || err?.code === 'ERR_CANCELED') return
     console.error(err)
     $q.notify({
       type: 'negative',
@@ -851,6 +883,10 @@ const initConsole = async () => {
 
 // Close Console
 const closeConsole = () => {
+  if (ticketAbortController) {
+    ticketAbortController.abort()
+    ticketAbortController = null
+  }
   if (resizeTimer) {
     clearTimeout(resizeTimer)
     resizeTimer = null
@@ -913,10 +949,17 @@ const sendVncClipboard = () => {
   }
 }
 
+const handleVisibilityChange = () => {
+  if (!document.hidden && hasPermission.value) {
+    fetchStatus()
+  }
+}
+
 // Lifecycle Hooks (Polling setup)
 onMounted(() => {
   fetchStatus()
   pollingInterval = setInterval(fetchStatus, 30000)
+  document.addEventListener('visibilitychange', handleVisibilityChange)
 })
 
 onUnmounted(() => {
@@ -924,6 +967,7 @@ onUnmounted(() => {
     clearInterval(pollingInterval)
     pollingInterval = null
   }
+  document.removeEventListener('visibilitychange', handleVisibilityChange)
   closeConsole()
 })
 </script>

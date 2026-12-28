@@ -1,7 +1,7 @@
 <template>
   <q-page padding>
     <ItemDetail
-      :key="$route.fullPath"
+      :key="$route.path"
       :breadcrumbs="breadcrumbs"
       :original-title="title"
       :model="model"

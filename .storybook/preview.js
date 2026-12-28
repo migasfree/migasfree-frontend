@@ -72,16 +72,18 @@ import { createRouter, createMemoryHistory } from 'vue-router'
 
 // Import Quasar styles
 import 'quasar/dist/quasar.css'
-import '@quasar/extras/material-icons/material-icons.css'
+import '@fontsource/dosis'
+import '@fontsource/jetbrains-mono'
 import '@quasar/extras/mdi-v7/mdi-v7.css'
+import '../src/css/style.css'
 
 // Import Quasar icon set
 import iconSet from 'quasar/icon-set/mdi-v7'
 
 // Create gettext instance with empty translations (passthrough)
 const gettext = createGettext({
-  availableLanguages: { en: 'English' },
-  defaultLanguage: 'en',
+  availableLanguages: { en_US: 'English', es_ES: 'Español' },
+  defaultLanguage: 'es_ES',
   translations: {},
   silent: true,
 })
@@ -165,14 +167,14 @@ setup((app) => {
     iconSet: iconSet,
     config: {
       brand: {
-        primary: '#1976d2',
-        secondary: '#26A69A',
-        accent: '#9C27B0',
-        dark: '#1d1d1d',
-        positive: '#21BA45',
-        negative: '#C10015',
-        info: '#31CCEC',
-        warning: '#F2C037',
+        primary: '#431407',
+        secondary: '#705a56',
+        accent: '#feda00',
+        dark: '#1a1210',
+        positive: '#166534',
+        negative: '#dc2626',
+        info: '#1e40af',
+        warning: '#a16207',
       },
     },
   })
