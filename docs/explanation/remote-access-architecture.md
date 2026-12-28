@@ -25,7 +25,7 @@ graph TD
 
 Instead of forcing the administrator's browser to present an mTLS client certificate directly to the Swarm Manager, the browser communicates over standard HTTPS/WSS with `migasfree-backend`.
 
-- **Token Authentication**: Standard API tokens authorize the WebSocket handshake at `/ws/tunnel/computers/<id>/`.
+- **Ephemeral Ticket Authentication**: Before opening the WebSocket at `/ws/tunnel/computers/<id>/`, the frontend requests a single-use ticket (TTL 30s) via `POST /api/v1/token/computers/<id>/remote-access/ticket/` using standard API auth. The handshake passes `?ticket=<ticket>&service=<ssh|vnc|exec>`, keeping long-lived API tokens out of proxy and server logs while staying compatible with both `xterm.js` (JSON) and `noVNC`/RFB (binary).
 - **mTLS Delegation**: `migasfree-backend` establishes a secure mTLS channel downstream to the Swarm Manager (`manager:8080`) using the repository's dedicated administrative client certificates (validated against `OU=ADMINS`).
 - **Bidirectional Frame Relay**: Frame-forwarding between the client browser and the Swarm Manager is done entirely in memory inside Django Channels, avoiding browser certificate configuration and reducing the exposed attack surface.
 
