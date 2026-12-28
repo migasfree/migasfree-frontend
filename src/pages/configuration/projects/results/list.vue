@@ -95,7 +95,7 @@
             </span>
           </div>
           <q-space />
-          <q-btn v-close-popup flat round dense icon="close" />
+          <q-btn v-close-popup flat round dense icon="mdi-close" />
         </q-card-section>
 
         <q-card-section class="q-pa-md">

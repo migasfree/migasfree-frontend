@@ -1,5 +1,4 @@
-import { stringify } from 'qs'
-import { api } from 'boot/axios'
+import { api, serializeParams } from 'boot/axios'
 import {
   URL_LENGTH_THRESHOLD,
   FILTER_ENDPOINT_SUFFIX,
@@ -30,8 +29,11 @@ export function useSmartRequest() {
    * @returns {number} Estimated URL length in characters
    */
   const estimateUrlLength = (baseUrl, params) => {
-    const queryString = stringify(params, { arrayFormat: 'comma' })
-    return baseUrl.length + queryString.length + 1 // +1 for '?'
+    const queryString = serializeParams
+      ? serializeParams(params)
+      : new URLSearchParams(params).toString()
+    const fullBase = api.defaults?.baseURL || ''
+    return fullBase.length + baseUrl.length + queryString.length + 1 // +1 for '?'
   }
 
   /**

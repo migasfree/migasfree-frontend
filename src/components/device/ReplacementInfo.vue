@@ -28,7 +28,7 @@
       >
         <div class="section-title">
           <q-icon
-            :name="modelIcon('logical-devices')"
+            :name="modelIcon('devices/logical')"
             size="xs"
             class="q-mr-xs"
           />

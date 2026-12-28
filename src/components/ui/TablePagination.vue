@@ -150,14 +150,6 @@ const customPerPageChange = (perPage) => {
 
 // --- Watchers ---
 
-watch(
-  currentPerPage,
-  (_newVal, oldVal) => {
-    if (oldVal) props.perPageChanged(oldVal)
-  },
-  { immediate: true },
-)
-
 watch(currentPageTable, (val) => {
   currentPage.value = val
 })

@@ -49,7 +49,7 @@
       flat
       round
       dense
-      icon="more_vert"
+      icon="mdi-dots-vertical"
       class="context-trigger-btn"
       :color="light ? 'white' : undefined"
       :aria-label="$gettext('Relations')"

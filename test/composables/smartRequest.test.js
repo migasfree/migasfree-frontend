@@ -6,7 +6,9 @@ vi.mock('boot/axios', () => ({
   api: {
     get: vi.fn(),
     post: vi.fn(),
+    defaults: { baseURL: '' },
   },
+  serializeParams: (params) => new URLSearchParams(params).toString(),
 }))
 
 // Mock the config

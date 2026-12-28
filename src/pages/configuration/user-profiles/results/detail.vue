@@ -75,7 +75,9 @@
                 lazy-rules
                 :rules="[(val) => !!val, isValidEmail]"
               >
-                <template #prepend> <q-icon name="mail" /> </template>
+                <template #prepend>
+                  <q-icon name="mdi-email-outline" />
+                </template>
               </q-input>
             </div>
           </div>

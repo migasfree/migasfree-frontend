@@ -111,26 +111,13 @@ export default [
   {
     path: '/features',
     name: 'attributes-dashboard',
-    component: () =>
-      import(/* webpackChunkName: "data" */ 'pages/data/attributes/index.vue'),
-  },
-  {
-    path: '/features',
-    name: 'features-dashboard',
+    alias: '/attributes',
     component: () =>
       import(/* webpackChunkName: "data" */ 'pages/data/attributes/index.vue'),
   },
   {
     path: '/features/results',
     name: 'attributes-list',
-    component: () =>
-      import(
-        /* webpackChunkName: "data" */ 'pages/data/attributes/results/list.vue'
-      ),
-  },
-  {
-    path: '/features/results',
-    name: 'features-list',
     component: () =>
       import(
         /* webpackChunkName: "data" */ 'pages/data/attributes/results/list.vue'
@@ -144,24 +131,12 @@ export default [
         /* webpackChunkName: "data" */ 'pages/data/attributes/results/detail.vue'
       ),
   },
-  {
-    path: '/features/results/:id',
-    name: 'feature-detail',
-    component: () =>
-      import(
-        /* webpackChunkName: "data" */ 'pages/data/attributes/results/detail.vue'
-      ),
-  },
 
   {
     path: '/syncs',
     name: 'syncs-dashboard',
     component: () =>
       import(/* webpackChunkName: "data" */ 'pages/data/syncs/index.vue'),
-  },
-  {
-    path: '/syncs',
-    redirect: { name: 'syncs-list' },
   },
   {
     path: '/syncs/results',
@@ -177,10 +152,6 @@ export default [
     name: 'errors-dashboard',
     component: () =>
       import(/* webpackChunkName: "data" */ 'pages/data/errors/index.vue'),
-  },
-  {
-    path: '/errors',
-    redirect: { name: 'errors-list' },
   },
   {
     path: '/errors/results',
@@ -206,10 +177,6 @@ export default [
       import(/* webpackChunkName: "data" */ 'pages/data/faults/index.vue'),
   },
   {
-    path: '/faults',
-    redirect: { name: 'faults-list' },
-  },
-  {
     path: '/faults/results',
     name: 'faults-list',
     component: () =>
@@ -233,10 +200,6 @@ export default [
       import(/* webpackChunkName: "data" */ 'pages/data/status-logs/index.vue'),
   },
   {
-    path: '/status-logs',
-    redirect: { name: 'status-logs-list' },
-  },
-  {
     path: '/status-logs/results',
     name: 'status-logs-list',
     component: () =>
@@ -250,10 +213,6 @@ export default [
     name: 'migrations-dashboard',
     component: () =>
       import(/* webpackChunkName: "data" */ 'pages/data/migrations/index.vue'),
-  },
-  {
-    path: '/migrations',
-    redirect: { name: 'migrations-list' },
   },
   {
     path: '/migrations/results',
@@ -284,10 +243,6 @@ export default [
       import(
         /* webpackChunkName: "data" */ 'pages/data/notifications/index.vue'
       ),
-  },
-  {
-    path: '/notifications',
-    redirect: { name: 'notifications-list' },
   },
   {
     path: '/notifications/results',

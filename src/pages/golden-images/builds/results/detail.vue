@@ -221,7 +221,7 @@
                 clearable
               >
                 <template #prepend>
-                  <q-icon name="search" size="xs" />
+                  <q-icon name="mdi-magnify" size="xs" />
                 </template>
               </q-input>
 

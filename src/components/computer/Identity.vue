@@ -46,7 +46,7 @@
                       flat
                       round
                       dense
-                      icon="check"
+                      icon="mdi-check"
                       color="positive"
                       :loading="loading"
                       @click="saveName"
@@ -57,7 +57,7 @@
                       flat
                       round
                       dense
-                      icon="close"
+                      icon="mdi-close"
                       color="negative"
                       @click="cancelEdit"
                     >

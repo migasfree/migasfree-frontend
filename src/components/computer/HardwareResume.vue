@@ -98,7 +98,7 @@
               flat
               round
               dense
-              icon="check"
+              icon="mdi-check"
               color="positive"
               size="sm"
               :loading="loading"
@@ -110,7 +110,7 @@
               flat
               round
               dense
-              icon="close"
+              icon="mdi-close"
               color="negative"
               size="sm"
               @click="cancelDateEdit"

@@ -445,15 +445,16 @@ const getComputerStatus = async () => {
   }
 }
 
-const setRelated = () => {
-  loadSyncInfo()
-  loadErrors()
-  loadFaults()
-
-  getComputerStatus()
+const setRelated = async () => {
+  await Promise.all([
+    loadSyncInfo(),
+    loadErrors(),
+    loadFaults(),
+    getComputerStatus(),
+  ])
 
   if (element.tags) {
-    Object.entries(element.tags).map(([, val]) => {
+    Object.entries(element.tags).forEach(([, val]) => {
       if (val.latitude !== null) {
         markers.value.push({
           id: val.id,

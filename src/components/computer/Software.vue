@@ -604,9 +604,11 @@ const copyHistory = async () => {
   let history = []
   Object.entries(filteredSoftwareHistory.value).map(([key, val]) => {
     history.push(showDate(key))
-    sortArray(val).forEach((item) => {
-      history.push(`${item.mode}${item.name}`)
-    })
+    sortArray(val)
+      .sort((a, b) => `${a.mode}${a.name}`.localeCompare(`${b.mode}${b.name}`))
+      .forEach((item) => {
+        history.push(`${item.mode}${item.name}`)
+      })
     history.push('')
   })
 

@@ -213,7 +213,7 @@ const nodeSelected = (value) => {
   menu.value.hide()
 }
 
-const onLazyLoad = async ({ key, done }) => {
+const onLazyLoad = async ({ key, done, fail }) => {
   try {
     const { data } = await api.get('/api/v1/token/stores/', {
       params: { project__id: key },
@@ -229,6 +229,7 @@ const onLazyLoad = async ({ key, done }) => {
     done(items)
   } catch (error) {
     uiStore.notifyError(error)
+    fail?.()
   }
 }
 

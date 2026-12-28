@@ -25,8 +25,8 @@
       <template #cell-score="{ props }">
         <q-rating
           v-model="props.row.score"
-          icon="star_border"
-          icon-selected="star"
+          icon="mdi-star-outline"
+          icon-selected="mdi-star"
           readonly
         />
       </template>

@@ -8,7 +8,7 @@
         dense
         class="scope-selector"
         content-class="scope-menu"
-        dropdown-icon="expand_more"
+        dropdown-icon="mdi-chevron-down"
       >
         <template #label>
           <q-icon :name="selectedScope.icon" size="20px" />
@@ -56,13 +56,13 @@
               flat
               round
               dense
-              icon="cancel"
+              icon="mdi-close-circle"
               size="sm"
               class="clear-btn"
               @click="searchText = ''"
             />
             <q-icon
-              name="search"
+              name="mdi-magnify"
               size="20px"
               class="search-icon-hint q-ml-xs"
             />

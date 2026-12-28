@@ -3,7 +3,7 @@
     v-if="$q.screen.gt.sm"
     round
     flat
-    :icon="$q.fullscreen.isActive ? 'fullscreen_exit' : 'fullscreen'"
+    :icon="$q.fullscreen.isActive ? 'mdi-fullscreen-exit' : 'mdi-fullscreen'"
     :aria-label="
       $q.fullscreen.isActive
         ? $gettext('Switch to Regular Screen view')

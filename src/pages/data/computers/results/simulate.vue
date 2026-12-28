@@ -646,6 +646,6 @@ onMounted(async () => {
 }
 
 .bg-negative-surface {
-  background: var(--critical-surface);
+  background: var(--error-surface);
 }
 </style>

@@ -8,7 +8,7 @@
     @click="monthPicker.show()"
   >
     <template #append>
-      <q-icon name="event" class="cursor-pointer">
+      <q-icon name="mdi-calendar" class="cursor-pointer">
         <q-popup-proxy
           ref="monthPicker"
           transition-show="scale"

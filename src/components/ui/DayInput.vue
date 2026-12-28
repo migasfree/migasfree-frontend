@@ -9,7 +9,7 @@
     @click="dayPicker.show()"
   >
     <template #append>
-      <q-icon name="event" class="cursor-pointer">
+      <q-icon name="mdi-calendar" class="cursor-pointer">
         <q-popup-proxy
           ref="dayPicker"
           transition-show="scale"

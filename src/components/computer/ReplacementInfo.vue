@@ -44,7 +44,7 @@
       <div v-if="element.devices" class="info-section">
         <div class="section-title">
           <q-icon
-            :name="modelIcon('logical-devices')"
+            :name="modelIcon('devices/logical')"
             size="xs"
             class="q-mr-xs"
           />
@@ -119,14 +119,10 @@
 </template>
 
 <script setup>
-import { ref, reactive, watch } from 'vue'
-import { api } from 'boot/axios'
-import { useUiStore } from 'stores/ui'
 import MigasLink from 'components/MigasLink'
-import { useElement } from 'composables/element'
-import { modelIcon } from 'composables/element'
+import { useElement, modelIcon } from 'composables/element'
 
-const props = defineProps({
+defineProps({
   element: {
     type: Object,
     required: false,
@@ -139,41 +135,7 @@ const props = defineProps({
   },
 })
 
-const uiStore = useUiStore()
 const { attributeValue, computerStatus, elementIcon } = useElement()
-
-const mutableElement = ref(null)
-const loading = ref(false)
-
-const loadDevices = async () => {
-  if (!mutableElement.value) return
-
-  loading.value = true
-  try {
-    const { data } = await api.get(
-      `/api/v1/token/computers/${mutableElement.value.id}/devices/`,
-    )
-    mutableElement.value.devices = data
-  } catch (error) {
-    uiStore.notifyError(error)
-  } finally {
-    loading.value = false
-  }
-}
-
-watch(
-  () => props.element,
-  (val) => {
-    if (val) {
-      mutableElement.value = reactive({ ...val })
-      loadDevices()
-    } else {
-      mutableElement.value = null
-      loading.value = false
-    }
-  },
-  { immediate: true, deep: true },
-)
 </script>
 
 <style scoped>

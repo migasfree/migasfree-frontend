@@ -70,7 +70,7 @@
             <span>{{ getDialogTitle() }}</span>
           </div>
           <q-space />
-          <q-btn v-close-popup icon="close" flat round dense />
+          <q-btn v-close-popup icon="mdi-close" flat round dense />
         </q-card-section>
 
         <q-card-section class="q-pt-md">
@@ -262,7 +262,7 @@
             flat
             round
             dense
-            :icon="isFullscreen ? 'fullscreen_exit' : 'fullscreen'"
+            :icon="isFullscreen ? 'mdi-fullscreen-exit' : 'mdi-fullscreen'"
             class="q-mx-sm"
             @click="toggleFullscreen"
           />
@@ -270,7 +270,7 @@
             flat
             round
             dense
-            icon="close"
+            icon="mdi-close"
             @click="consoleDialogOpen = false"
           />
         </q-toolbar>
@@ -352,10 +352,6 @@ import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
 import { useGettext } from 'vue3-gettext'
 import { api } from 'boot/axios'
 import { useQuasar } from 'quasar'
-import { Terminal } from '@xterm/xterm'
-import { FitAddon } from '@xterm/addon-fit'
-import RFB from '@novnc/novnc'
-import '@xterm/xterm/css/xterm.css'
 
 defineOptions({
   name: 'ComputerRemoteAccess',
@@ -638,6 +634,11 @@ const initConsole = async () => {
     )
 
     if (service === 'ssh' || service === 'sync') {
+      const [{ Terminal }, { FitAddon }] = await Promise.all([
+        import('@xterm/xterm'),
+        import('@xterm/addon-fit'),
+        import('@xterm/xterm/css/xterm.css'),
+      ])
       ws = new WebSocket(wsUrl)
       term = new Terminal({
         fontFamily: 'JetBrains Mono, monospace',
@@ -783,6 +784,7 @@ const initConsole = async () => {
         }
       }
     } else if (service === 'vnc') {
+      const { default: RFB } = await import('@novnc/novnc')
       vncContainerRef.value.innerHTML = ''
       await new Promise((resolve) =>
         requestAnimationFrame(() => requestAnimationFrame(resolve)),

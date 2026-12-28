@@ -87,10 +87,9 @@ export function useDataOperations(deps) {
         label: $gettext('Cancel'),
       },
       persistent: true,
-    }).onOk(() => {
-      items.forEach((id) => {
-        remove(id, items[items.length - 1] === id)
-      })
+    }).onOk(async () => {
+      await Promise.all(items.map((id) => remove(id, false)))
+      await loadItems()
     })
   }
 
@@ -169,11 +168,8 @@ export function useDataOperations(deps) {
     const items = selectedRows.value.map(({ id }) => id)
     if (items.length === 0) return
 
-    await Promise.all(
-      items.map((id, idx) =>
-        updateChecked(id, value, idx === items.length - 1),
-      ),
-    )
+    await Promise.all(items.map((id) => updateChecked(id, value, false)))
+    await loadItems()
   }
 
   const updateEnabled = async (id, value, reload = true) => {
@@ -195,11 +191,8 @@ export function useDataOperations(deps) {
     const items = selectedRows.value.map(({ id }) => id)
     if (items.length === 0) return
 
-    await Promise.all(
-      items.map((id, idx) =>
-        updateEnabled(id, value, idx === items.length - 1),
-      ),
-    )
+    await Promise.all(items.map((id) => updateEnabled(id, value, false)))
+    await loadItems()
   }
 
   return {

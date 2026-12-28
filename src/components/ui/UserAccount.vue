@@ -6,7 +6,7 @@
     dense
     class="app-user-dropdown"
     content-class="app-user-menu"
-    dropdown-icon="expand_more"
+    dropdown-icon="mdi-chevron-down"
     :aria-label="$gettext('User account menu')"
   >
     <template #label>
@@ -166,7 +166,7 @@ import { ref, computed, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useRouter } from 'vue-router'
 import { useGettext } from 'vue3-gettext'
-import { useQuasar } from 'quasar'
+import { LocalStorage } from 'quasar'
 
 import { api } from 'boot/axios'
 import { gettext } from 'boot/gettext'
@@ -175,7 +175,6 @@ import { useUiStore } from 'stores/ui'
 
 import { appIcon, modelIcon } from 'composables/element'
 
-const $q = useQuasar()
 const router = useRouter()
 const { $gettext } = useGettext()
 const authStore = useAuthStore()
@@ -224,8 +223,8 @@ const logout = async () => {
 const changeAppLanguage = (val) => {
   if (gettext.current !== val) {
     gettext.current = val
-    $q.cookies.set('language', val)
-    window.location.reload(true)
+    LocalStorage.set('language', val)
+    window.location.reload()
   }
 }
 

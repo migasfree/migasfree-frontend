@@ -73,8 +73,8 @@
                   <q-rating
                     v-model="element.score"
                     size="sm"
-                    icon="star_border"
-                    icon-selected="star"
+                    icon="mdi-star-outline"
+                    icon-selected="mdi-star"
                   />
                 </template>
               </q-field>

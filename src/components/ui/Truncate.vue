@@ -66,10 +66,10 @@ const safeModelValue = computed(() => {
 const localValue = computed(() => {
   if (!safeModelValue.value) return ''
 
-  let content = safeModelValue.value
-  if (!props.formatted) {
-    content = content.replaceAll('\n', '<br />')
+  if (props.formatted) {
+    return safeModelValue.value
   }
+  const content = safeModelValue.value.replaceAll('\n', '<br />')
   return DOMPurify.sanitize(content)
 })
 </script>

@@ -17,9 +17,13 @@ const isPublicApiUrl = (url, baseURL) => {
   }
 }
 
+const QS_OPTIONS = { arrayFormat: 'comma' }
+
+const serializeParams = (params) => stringify(params, QS_OPTIONS)
+
 const api = axios.create({
   paramsSerializer: {
-    serialize: stringify,
+    serialize: serializeParams,
   },
   baseURL: process.env.MIGASFREE_SERVER || 'http://localhost',
 })
@@ -280,4 +284,4 @@ export default boot(({ app, router, store }) => {
   //       so you can easily perform requests against your app's API
 })
 
-export { api }
+export { api, serializeParams }

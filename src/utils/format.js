@@ -51,7 +51,7 @@ export function humanizeCount(number) {
  */
 export function arrayToTree(items, { parentId = 'parent', id = 'id' } = {}) {
   const root = []
-  const mapping = {}
+  const mapping = Object.create(null)
 
   items.forEach((item) => {
     mapping[item[id]] = { ...item, children: [] }
@@ -59,7 +59,12 @@ export function arrayToTree(items, { parentId = 'parent', id = 'id' } = {}) {
 
   items.forEach((item) => {
     const parent = item[parentId]
-    if (parent && mapping[parent]) {
+    if (
+      parent !== null &&
+      parent !== undefined &&
+      parent !== '' &&
+      Object.prototype.hasOwnProperty.call(mapping, parent)
+    ) {
       mapping[parent].children.push(mapping[item[id]])
     } else {
       root.push(mapping[item[id]])
@@ -90,9 +95,9 @@ const MODEL_PLURALS = {
   tag: 'tags',
   feature: 'features',
   attribute: 'attributes',
-  singularities: 'singularities', // already plural
-  stamps: 'stamps',
-  deployments: 'deployments',
+  singularity: 'singularities',
+  stamp: 'stamps',
+  deployment: 'deployments',
 }
 
 const MODEL_SINGULARS = Object.fromEntries(
@@ -100,8 +105,20 @@ const MODEL_SINGULARS = Object.fromEntries(
 )
 
 export const pluralize = {
-  plural: (word) =>
-    MODEL_PLURALS[word] || (word.endsWith('s') ? word : `${word}s`),
-  singular: (word) =>
-    MODEL_SINGULARS[word] || (word.endsWith('s') ? word.slice(0, -1) : word),
+  plural: (word) => {
+    if (!word) return ''
+    return Object.prototype.hasOwnProperty.call(MODEL_PLURALS, word)
+      ? MODEL_PLURALS[word]
+      : word.endsWith('s')
+        ? word
+        : `${word}s`
+  },
+  singular: (word) => {
+    if (!word) return ''
+    return Object.prototype.hasOwnProperty.call(MODEL_SINGULARS, word)
+      ? MODEL_SINGULARS[word]
+      : word.endsWith('s')
+        ? word.slice(0, -1)
+        : word
+  },
 }

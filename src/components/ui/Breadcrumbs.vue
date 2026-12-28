@@ -6,7 +6,7 @@
     <template #separator>
       <q-icon
         size="1.2em"
-        name="chevron_right"
+        name="mdi-chevron-right"
         class="breadcrumbs-separator"
         aria-hidden="true"
       />

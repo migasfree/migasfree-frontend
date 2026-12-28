@@ -195,6 +195,7 @@
 </template>
 
 <script setup>
+import { LocalStorage } from 'quasar'
 import { ref, reactive, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useRoute, useRouter } from 'vue-router'
@@ -287,7 +288,7 @@ const login = async () => {
 const changeAppLanguage = (key) => {
   if (gettext.current !== key) {
     gettext.current = key
-    $q.cookies.set('language', key)
+    LocalStorage.set('language', key)
   }
 }
 

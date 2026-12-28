@@ -20,7 +20,7 @@
           flat
           round
           dense
-          icon="close"
+          icon="mdi-close"
           class="close-btn text-grey-5"
           :disabled="submitting"
         />

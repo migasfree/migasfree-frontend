@@ -45,14 +45,14 @@ export default defineConfig((ctx) => {
 
     css: ['style.css'],
 
-    extras: ['mdi-v7', 'material-icons'],
+    extras: ['mdi-v7'],
 
     build: {
       env: {
         MIGASFREE_SERVER: MIGASFREE_SERVER || 'http://localhost',
       },
       vueRouterMode: 'history',
-      analyze: true,
+      analyze: process.env.ANALYZE === 'true',
 
       alias: {
         composables: fileURLToPath(

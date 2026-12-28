@@ -6,7 +6,7 @@
     dense
     class="alerts-dropdown"
     content-class="alerts-menu"
-    dropdown-icon="expand_more"
+    dropdown-icon="mdi-chevron-down"
   >
     <template #label>
       <div class="alerts-pill">

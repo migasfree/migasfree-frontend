@@ -160,7 +160,7 @@
                       round
                       dense
                       size="xs"
-                      icon="cancel"
+                      icon="mdi-close-circle"
                       class="tag-chip-remove"
                       @click.stop="scope.removeAtIndex(scope.index)"
                     />

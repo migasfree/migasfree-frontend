@@ -1,8 +1,24 @@
-import _merge from 'lodash/merge.js'
 import { useRoute } from 'vue-router'
 
 import { useUiStore } from 'stores/ui'
 import { fieldMappings } from 'composables/dataGrid/fieldMappings'
+
+const isPlainObject = (val) =>
+  val !== null && typeof val === 'object' && !Array.isArray(val)
+
+const deepMerge = (target, source) => {
+  for (const [key, val] of Object.entries(source)) {
+    if (key === '__proto__' || key === 'constructor' || key === 'prototype') {
+      continue
+    }
+    if (isPlainObject(val) && isPlainObject(target[key])) {
+      deepMerge(target[key], val)
+    } else {
+      target[key] = val
+    }
+  }
+  return target
+}
 
 export function useQueryParams(deps) {
   const { columns, model, tableFilters, serverParams, paginationOptions } = deps
@@ -19,7 +35,7 @@ export function useQueryParams(deps) {
   }
 
   const updateParams = (newProps) => {
-    _merge(serverParams, newProps)
+    deepMerge(serverParams, newProps)
     if (!('page' in newProps)) {
       serverParams.page = 1
       paginationOptions.setCurrentPage = 1

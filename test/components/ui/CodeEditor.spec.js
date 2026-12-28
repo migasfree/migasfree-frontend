@@ -1,9 +1,14 @@
-import { mount } from '@vue/test-utils'
+import { mount, flushPromises } from '@vue/test-utils'
 import { describe, it, expect, vi } from 'vitest'
 import CodeEditor from 'src/components/ui/CodeEditor.vue'
 import { reactive } from 'vue'
 
 const mockDark = reactive({ isActive: false })
+
+vi.mock('ace-builds/src-noconflict/mode-python', () => ({}))
+vi.mock('ace-builds/src-noconflict/mode-sh', () => ({}))
+vi.mock('ace-builds/src-noconflict/theme-chrome', () => ({}))
+vi.mock('ace-builds/src-noconflict/theme-cobalt', () => ({}))
 
 // Mock useQuasar
 vi.mock('quasar', () => ({
@@ -40,8 +45,9 @@ describe('CodeEditor.vue', () => {
     })
   }
 
-  it('renders correctly', () => {
+  it('renders correctly', async () => {
     const wrapper = mountComponent()
+    await flushPromises()
     expect(wrapper.findComponent(VAceEditorStub).exists()).toBe(true)
     expect(wrapper.findComponent(CopyToClipboardStub).exists()).toBe(true)
   })

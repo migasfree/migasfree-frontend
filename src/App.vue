@@ -3,6 +3,7 @@
 </template>
 
 <script setup>
+import { LocalStorage } from 'quasar'
 import { watch, onMounted, onUnmounted, ref } from 'vue'
 import { useQuasar } from 'quasar'
 import { gettext } from 'boot/gettext'
@@ -15,9 +16,26 @@ defineOptions({ name: 'App' })
 const $q = useQuasar()
 const authStore = useAuthStore()
 
-$q.dark.set($q.cookies.get('darkMode'), { expires: '30d' })
-if ($q.cookies.has('language')) {
-  gettext.current = $q.cookies.get('language')
+const storedTheme = (() => {
+  try {
+    return localStorage.getItem('theme')
+  } catch {
+    return null
+  }
+})()
+if (storedTheme === 'dark') {
+  $q.dark.set(true)
+} else if (storedTheme === 'light') {
+  $q.dark.set(false)
+} else if (typeof window !== 'undefined' && window.matchMedia) {
+  $q.dark.set(window.matchMedia('(prefers-color-scheme: dark)').matches)
+}
+
+const storedLanguage =
+  LocalStorage.getItem('language') || $q.cookies.get('language')
+if (storedLanguage) {
+  gettext.current = storedLanguage
+  LocalStorage.set('language', storedLanguage)
 }
 
 watch(
@@ -67,7 +85,7 @@ const checkAppVersion = async () => {
               color: 'primary',
               icon: appIcon('update'),
               handler: () => {
-                window.location.reload(true)
+                window.location.reload()
               },
             },
           ],
