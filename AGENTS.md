@@ -7,23 +7,23 @@
 
 **migasfree-frontend** is the web-based frontend for the Migasfree Systems Management System.
 
-- **Framework**: Vue 3 + Quasar Framework (Webpack)
+- **Framework**: Vue 3 + Quasar Framework (`@quasar/app-vite` / Vite)
 - **State Management**: Pinia
-- **Language**: JavaScript (Modules) / Vue SFC
+- **Language**: JavaScript (ESM Modules) / Vue SFC
 - **Testing**: Vitest (Unit), Cypress (E2E)
-- **Style**: SASS / SCSS
+- **Style**: SASS / SCSS / CSS custom properties
 
 ## 2. Setup & Commands
 
-Use `yarn` for package management.
+Use `yarnpkg` for package management.
 
-- **Install Dependencies**: `yarn`
-- **Start Dev Server**: `yarn dev` (runs `quasar dev`)
-- **Run Unit Tests**: `yarn test` (`vitest run`)
-- **Run E2E Tests**: `yarn cypress:run`
-- **Lint Code**: `yarn lint`
-- **Format Code**: `yarn format`
-- **Internationalization (i18n)**: `yarn gettext:all` (Extracts new strings, auto-translates empty/fuzzy entries, and compiles them).
+- **Install Dependencies**: `yarnpkg install --immutable`
+- **Start Dev Server**: `yarnpkg dev` (runs `quasar dev`)
+- **Run Unit Tests**: `yarnpkg test` (`vitest run`)
+- **Run E2E Tests**: `yarnpkg cypress:run`
+- **Lint Code**: `yarnpkg lint`
+- **Format Code**: `yarnpkg format`
+- **Internationalization (i18n)**: `yarnpkg gettext:all` (Extracts new strings, auto-translates empty/fuzzy entries, and compiles them).
 
 ## 3. Code Style & Conventions
 
@@ -37,11 +37,13 @@ Use `yarn` for package management.
 
 ## 4. Architecture Standards
 
+- **Boot**: `src/boot/` - App initialization (Axios client, i18n, fonts, plugins).
+- **Config**: `src/config/` - API thresholds and application constants.
 - **Components**: `src/components/` - Atomic design principles.
 - **Pages**: `src/pages/` - Route views.
-- **Stores**: `src/stores/` - Pinia stores for global state.
-- **Composables**: `src/composables/` - Reusable logic.
-- **Services**: `src/services/` - API communication (Axios).
+- **Stores**: `src/stores/` - Pinia stores for global state (`auth`, `ui`).
+- **Composables**: `src/composables/` - Reusable logic (`smartRequest`, `dataGrid/`, `chart/`, etc.).
+- **Utils**: `src/utils/` - Pure formatting and transformation helpers.
 
 ## 5. Available Skills & specialized constraints
 
@@ -63,4 +65,4 @@ This project is equipped with specialized AI Skills in `.agent/skills`.
 
 1. **User Rules**: Always follow user-defined rules in memory (e.g., specific language requirements).
 2. **Safe Editing**: Do not blindly overwrite large files. Use specific line edits or chunks.
-3. **Verification**: Always verify changes with `yarn test` or by checking the dev server status if possible.
+3. **Verification**: Always verify changes with `yarnpkg test` or by checking the dev server status if possible.

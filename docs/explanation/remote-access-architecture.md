@@ -39,8 +39,7 @@ All interactive terminals and graphical canvases are rendered directly inside Qu
 
 ### C. Zero Double-Login UI (Credential Injection)
 
-To ensure maximum usability, the frontend intercepts the connection attempt to gather session-specific credentials (e.g. standard usernames for SSH, passwords for VNC, or simple confirmations for package synchronization) _before_ the WebSocket handshake begins.
-These credentials are safely serialized as query parameters inside the WebSocket handshake request. The `TunnelConsumer` in `migasfree-backend` extracts and forwards them cleanly to the Swarm Manager, logging the administrator directly into the target machine.
+To ensure maximum usability, the frontend collects session-specific credentials _before_ opening the WebSocket connection: for SSH, the username is passed as the `&user=` query parameter alongside the single-use ticket; for VNC, the password is supplied client-side through the noVNC `RFB` options (`credentials: { password }`) and never placed in the WebSocket URL query string.
 
 ---
 

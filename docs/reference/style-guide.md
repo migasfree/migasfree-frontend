@@ -20,8 +20,8 @@ The ecosystem uses a warm corporate palette (_Earth Palette_) in light mode, alo
 
 **Corporate Scheme (Brand):**
 
-- `Primary`: `#431407` (Deep Brown - ACME Brand) - Hex RGB: `67, 20, 7`
-- `Secondary`: `#8d7772`
+- `Primary`: `#431407` (Deep Brown - Migasfree Brand) - Hex RGB: `67, 20, 7`
+- `Secondary`: `#705a56`
 - `Tertiary/Accent`: `#feda00` (Corporate Yellow)
 - `On-Primary`: `#ffffff` (Main text over Primary backgrounds)
 
@@ -41,7 +41,7 @@ In dark mode, the scheme adapts dynamically for graphical interfaces and website
 - **Critical/Error**: `#dc2626` (Red - Light) / Dark Mode Inverted: `#f87171` (6.67:1 ratio) / Light Surface: `rgba(220, 38, 38, 0.08)`
 - **Info**: `#1e40af` (Blue - Light) / Dark Mode Inverted: `#38bdf8` (8.61:1 ratio) / Light Surface: `rgba(30, 64, 175, 0.08)`
 
-_Note on Badge Text Contrast_: In Light Mode, status badges use dark background tones with white text (`#ffffff`). In Dark Mode, status badges use translucent pastel backgrounds (`rgba(..., 0.15)`) with dark text (`#0d0807`) to guarantee WCAG AA (>4.5:1) legibility across all UI elements.
+_Note on Badge Text Contrast_: In Light Mode, status badges use dark background tones with white text (`#ffffff`). In Dark Mode, status badges use solid pastel backgrounds (`#4ade80`, `#fbbf24`, `#f87171`, `#38bdf8`) with dark text (`#0d0807`) to guarantee WCAG AA (>4.5:1) legibility across all UI elements.
 
 _Note on technical implementation: If the project uses styled frameworks (like Quasar, Vuetify, Tailwind, or vanilla SCSS), the base utilities or variables must be explicitly mapped to these global corporate CSS properties._
 
@@ -120,7 +120,7 @@ Text boxes, searches (`SearchFilter`), or forms (regardless of the library) shou
 
 1. **Inter-Component Contrast**: The current dynamic scheme inherently pursues validating base contrast controls by coloration. Consistently use associated variables (e.g., use `--brand-on-primary` against pure dark textures on `--brand-primary`).
 2. **Semantic SEO/HTML Usage**: The rendered DOM (even if based on Vue/Nuxt/Frameworks) must maintain coherent WAI-ARIA attributes and an explicit taxonomy (e.g., `nav` blocks in option menus in `migasfree-frontend` or generic `main`, `header`, `footer` website blocks).
-3. **Environment Ergonomics**: Administration and prolonged console query elements have an imperative obligation to have the palette switcher (`ToggleDarkMode`) for the analyst's comfort and eye health, and to be accessible for the operator facing incidents.
+3. **Environment Ergonomics**: Administration and prolonged console query elements have an imperative obligation to have the palette switcher (`ToggleThemeMode`) for the analyst's comfort and eye health, and to be accessible for the operator facing incidents.
 
 ---
 

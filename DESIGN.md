@@ -226,7 +226,7 @@ Inputs and select components reflect the geometric precision of the Luxury Scien
 To maintain code excellence across components:
 
 - **Separation of Concerns (DRY):** **NEVER** write global, un-scoped `<style>` blocks inside individual Vue Single File Components (`.vue`).
-- **Centralization of Portals:** If a style applies to teleported elements rendered at the root of the DOM (like Quasar's `.q-menu`, `.scope-menu`, or `.alerts-menu`), its definitions **MUST** reside exclusively inside [style.css](file:///home/usuarioayto/github/migasfree-frontend/src/css/style.css). Components should only maintain local, scoped CSS using `<style scoped>`.
+- **Centralization of Portals:** If a style applies to teleported elements rendered at the root of the DOM (like Quasar's `.q-menu`, `.scope-menu`, or `.alerts-menu`), its definitions **MUST** reside exclusively inside [style.css](src/css/style.css). Components should only maintain local, scoped CSS using `<style scoped>`.
 
 ---
 

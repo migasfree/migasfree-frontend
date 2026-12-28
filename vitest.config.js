@@ -22,8 +22,6 @@ export default defineConfig({
         'src/pages/configuration/projects/results/*.vue',
       ],
       exclude: [
-        'src/**/*.spec.js',
-        'src/**/*.test.js',
         'src/**/*.stories.js',
         'src/boot/**',
         'src/router/**',

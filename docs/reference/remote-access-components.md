@@ -10,18 +10,17 @@ The core component responsible for displaying available remote control utilities
 
 - **Path**: `src/components/computer/RemoteAccess.vue`
 - **UI Framework**: Quasar 2 (`q-dialog`, `q-input`, `q-btn`, `q-card`)
-- **Core Dependecies**: `xterm`, `xterm-addon-fit`, `@novnc/novnc`
+- **Core Dependencies**: `@xterm/xterm`, `@xterm/addon-fit`, `@novnc/novnc` (lazy-loaded on session start)
 
 ### 1. Component State & Properties
 
 #### Inputs / Props
 
-- `computerId` (Number): The unique database ID of the computer to connect to.
-- `services` (Array): Active remote services reported by the computer's heartbeat agent (e.g. `['ssh', 'vnc', 'sync']`).
+- `cid` (Number | String, required): The unique database ID of the computer to connect to.
 
 #### Connection Credentials State
 
-- `username` (String): Standard shell user requested before launching SSH or RDP sessions. Defaults dynamically to the logged-in admin username.
+- `username` (String): Standard shell user requested before launching SSH or RDP sessions. Defaults to `'root'`.
 - `password` (String): Secure password requested before starting graphical VNC sessions.
 
 ---
@@ -37,10 +36,14 @@ Focus is requested immediately after the connection modal transitions to a visib
 ```javascript
 const onDialogShow = () => {
   nextTick(() => {
-    if (userInput.value) {
-      userInput.value.focus()
-    } else if (passwordInput.value) {
-      passwordInput.value.focus()
+    if (selectedService.value === 'ssh' || selectedService.value === 'rdp') {
+      if (usernameInput.value) {
+        usernameInput.value.focus()
+      }
+    } else if (selectedService.value === 'vnc') {
+      if (passwordInput.value) {
+        passwordInput.value.focus()
+      }
     }
   })
 }
@@ -73,11 +76,14 @@ Standard stdout streams from Linux servers use `\n` (LF) instead of `\r\n` (CRLF
 
 ```javascript
 const term = new Terminal({
+  fontFamily: 'JetBrains Mono, monospace',
+  fontSize: 14,
   cursorBlink: true,
   convertEol: true, // Converts LF (\n) to CRLF (\r\n) automatically
   theme: {
-    background: '#1e1e1e',
-    foreground: '#ffffff',
+    background: '#121214',
+    foreground: '#e4e4e7',
+    cursor: '#00cc66',
   },
 })
 ```

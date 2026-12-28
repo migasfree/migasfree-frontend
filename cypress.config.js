@@ -26,12 +26,4 @@ export default defineConfig({
       })
     },
   },
-  component: {
-    devServer: {
-      framework: 'vue',
-      bundler: 'vite',
-    },
-    specPattern: 'cypress/component/**/*.cy.{js,jsx,ts,tsx}',
-    supportFile: 'cypress/component.js',
-  },
 })

@@ -10,7 +10,6 @@ export default [
   {
     ignores: [
       'src-bex/www/*',
-      'babel.config.js',
       '.gitignore',
       'cypress/videos/*',
       'cypress/screenshots/*',
