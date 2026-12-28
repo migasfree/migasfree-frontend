@@ -17,11 +17,31 @@ const isPublicApiUrl = (url, baseURL) => {
   }
 }
 
+const isFilterPostUrl = (url, baseURL) => {
+  if (!url || typeof url !== 'string') return false
+  try {
+    const base = baseURL || window.location.origin
+    const { pathname } = new URL(url, base)
+    return pathname.endsWith('/filter/')
+  } catch {
+    return false
+  }
+}
+
+const isSafeReadRequest = (config) => {
+  const method = (config.method || 'get').toLowerCase()
+  const isFilterPost =
+    method === 'post' &&
+    isFilterPostUrl(config.url, config.baseURL || api.defaults.baseURL)
+  return ['get', 'head', 'options'].includes(method) || isFilterPost
+}
+
 const QS_OPTIONS = { arrayFormat: 'comma' }
 
 const serializeParams = (params) => stringify(params, QS_OPTIONS)
 
 const api = axios.create({
+  timeout: 30000,
   paramsSerializer: {
     serialize: serializeParams,
   },
@@ -50,12 +70,7 @@ const isRetryableError = (error) => {
   if (!config) return false
 
   // Only retry idempotent methods or read-only filter endpoints
-  const method = (config.method || 'get').toLowerCase()
-  const isFilterPost =
-    method === 'post' && config.url && config.url.includes('/filter/')
-  const isIdempotentMethod = ['get', 'head', 'options'].includes(method)
-
-  if (!isIdempotentMethod && !isFilterPost) {
+  if (!isSafeReadRequest(config)) {
     return false
   }
 
@@ -87,27 +102,36 @@ const retryRequest = async (error) => {
   }
 
   await new Promise((resolve) => setTimeout(resolve, delay))
+  if (config.signal?.aborted) {
+    return Promise.reject(error)
+  }
   return api(config)
 }
 
 export default boot(({ app, router, store }) => {
   let abortController = null
+  let isHandling401 = false
 
-  router.beforeEach(async () => {
-    // cancel any ongoing requests
+  router.beforeEach(() => {
+    // Cancel ongoing safe read requests on navigation without aborting mutations
     if (abortController) {
       abortController.abort()
-      abortController = null
     }
-
-    // set new abortController
     abortController = new AbortController()
-    api.defaults.signal = abortController.signal
   })
 
   api.interceptors.request.use(
     (config) => {
       try {
+        if (
+          abortController &&
+          !config.signal &&
+          isSafeReadRequest(config) &&
+          !config.url?.includes('/rest-auth/')
+        ) {
+          config.signal = abortController.signal
+        }
+
         const authToken = LocalStorage.getItem('auth.token')
 
         const isPublic = isPublicApiUrl(
@@ -187,39 +211,45 @@ export default boot(({ app, router, store }) => {
       if ('response' in error && 'status' in error.response) {
         switch (error.response.status) {
           case 400:
-            console.error(error.response.status, error.message)
-            /* Notify.create({
-              type: 'warning',
-              message: 'Data Not Found',
-              caption: 'Nothing to display',
-            }) */
+            if (process.env.NODE_ENV === 'development') {
+              console.error(error.response.status, error.message)
+            }
             break
 
-          // authentication error, logout the user
+          // authentication error, logout the user (deduplicated for concurrent 401s)
           case 401:
-            Notify.create({
-              type: 'warning',
-              message: gettext.$gettext('Session Expired'),
-              caption: gettext.$gettext('Please login again'),
-            })
-            useAuthStore(store).reset()
+            if (!isHandling401) {
+              isHandling401 = true
+              Notify.create({
+                type: 'warning',
+                message: gettext.$gettext('Session Expired'),
+                caption: gettext.$gettext('Please login again'),
+              })
+              useAuthStore(store).reset()
 
-            router.push({ name: 'login' })
+              Promise.resolve(router.push({ name: 'login' })).finally(() => {
+                isHandling401 = false
+              })
+            }
             break
 
-          case 404:
-            console.warn(
-              `[ 404 ] Not Found: ${error.config.baseURL || ''}${error.config.url}`,
-            )
+          case 404: {
+            const reqUrl = error.config?.url || ''
+            if (process.env.NODE_ENV === 'development') {
+              console.warn(
+                `[ 404 ] Not Found: ${error.config?.baseURL || ''}${reqUrl}`,
+              )
+            }
             // Skip global redirection for secondary actions (logs, status, relations)
             if (
-              !error.config.url.includes('/status/') &&
-              !error.config.url.includes('/logs/') &&
-              !error.config.url.includes('/relations/')
+              !reqUrl.includes('/status/') &&
+              !reqUrl.includes('/logs/') &&
+              !reqUrl.includes('/relations/')
             ) {
               router.push({ name: 'not-found' })
             }
             break
+          }
 
           case 500:
             Notify.create({
@@ -236,7 +266,9 @@ export default boot(({ app, router, store }) => {
               error.message || gettext.$gettext('An unexpected error occurred')
 
             // If the response is HTML, we avoid showing the raw content
-            const isHtml = typeof data === 'string' && data.includes('<html')
+            const isHtml =
+              typeof data === 'string' &&
+              /<\s*(!doctype\s+)?html[\s>]/i.test(data)
 
             if (isHtml) {
               caption = gettext.$gettext(
@@ -248,12 +280,14 @@ export default boot(({ app, router, store }) => {
             }
 
             console.error(`Unexpected error: ${status}`, error.message)
-            if (data) console.error('Server response:', data)
+            if (data && process.env.NODE_ENV === 'development') {
+              console.error('Server response:', data)
+            }
 
             Notify.create({
               type: 'negative',
               message: `${gettext.$gettext('Error')} ${status}`,
-              caption,
+              caption: typeof caption === 'string' ? caption : String(caption),
             })
           }
         }
