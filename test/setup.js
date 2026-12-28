@@ -37,8 +37,9 @@ vi.mock('quasar', () => ({
   format: {
     humanStorageSize: vi.fn((val) => `${val} B`),
   },
-  SessionStorage: {
+  LocalStorage: {
     getItem: vi.fn(() => null),
+    set: vi.fn(),
     setItem: vi.fn(),
     remove: vi.fn(),
   },
