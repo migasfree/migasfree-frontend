@@ -585,12 +585,8 @@ const initConsole = async () => {
     return
   }
 
-  let userParam = ''
-  if (service === 'ssh') {
-    userParam = credentials.value.username.trim()
-  } else if (service === 'vnc') {
-    userParam = credentials.value.password.trim()
-  }
+  const userParam = service === 'ssh' ? credentials.value.username.trim() : ''
+  const vncPassword = service === 'vnc' ? credentials.value.password.trim() : ''
 
   const targetService = service === 'sync' ? 'exec' : service
 
@@ -754,7 +750,9 @@ const initConsole = async () => {
         requestAnimationFrame(() => requestAnimationFrame(resolve)),
       )
 
-      rfb = new RFB(vncContainerRef.value, wsUrl)
+      rfb = new RFB(vncContainerRef.value, wsUrl, {
+        credentials: { password: vncPassword },
+      })
 
       rfb.addEventListener('connect', () => {
         isConnected.value = true
