@@ -202,7 +202,6 @@ import { useGettext } from 'vue3-gettext'
 import { useMeta, useQuasar } from 'quasar'
 
 import { useAuthStore } from 'stores/auth'
-import { useUiStore } from 'stores/ui'
 import { gettext } from 'boot/gettext'
 import { MIN_PASSWORD_LEN, MIGASFREE_MIN_YEAR } from 'config/app.conf'
 
@@ -216,7 +215,6 @@ const { inputRef: primaryInput } = useAutoFocus()
 const route = useRoute()
 const router = useRouter()
 const authStore = useAuthStore()
-const uiStore = useUiStore()
 
 useMeta({ title: $gettext('Log In') })
 
@@ -267,14 +265,21 @@ const login = async () => {
   await authStore
     .login(model)
     .then(() => {
-      if (route.query.nextUrl != null) {
-        router.push(route.query.nextUrl)
+      if (!authStore.loggedIn || !authStore.token) return
+      const nextUrl = route.query.nextUrl
+      if (
+        typeof nextUrl === 'string' &&
+        nextUrl.startsWith('/') &&
+        !nextUrl.startsWith('//') &&
+        nextUrl !== '/login'
+      ) {
+        router.push(nextUrl)
       } else {
         router.push({ name: 'home' })
       }
     })
-    .catch((error) => {
-      uiStore.notifyError(error)
+    .catch(() => {
+      // authStore.login already notified the user
     })
     .finally(() => (loading.value = false))
 }

@@ -66,7 +66,6 @@ import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useRouter } from 'vue-router'
 import { useGettext } from 'vue3-gettext'
-import { LocalStorage } from 'quasar'
 
 import { api } from 'boot/axios'
 import { useUiStore } from 'stores/ui'
@@ -135,7 +134,7 @@ const loadAlerts = async () => {
     updateData(data)
   } catch (error) {
     if (error?.response?.status === 403) {
-      LocalStorage.remove('auth.token')
+      authStore.reset?.()
       router.push({ name: 'login' })
     }
     uiStore.notifyError(error)
@@ -193,9 +192,18 @@ const resolveAlertText = (item) => {
 const WS_RECONNECT_BASE = 1000
 const WS_RECONNECT_MAX = 30000
 const wsReconnectDelay = ref(WS_RECONNECT_BASE)
+let wsReconnectTimer = null
+
+const clearReconnectTimer = () => {
+  if (wsReconnectTimer) {
+    clearTimeout(wsReconnectTimer)
+    wsReconnectTimer = null
+  }
+}
 
 const connectWS = () => {
   if (!authStore.token) return
+  clearReconnectTimer()
 
   const wsScheme = uiStore.server.startsWith('https') ? 'wss' : 'ws'
   const wsHost = uiStore.server.split('//')[1]
@@ -206,7 +214,12 @@ const connectWS = () => {
     socket.value?.send(JSON.stringify({ type: 'auth', token: authStore.token }))
   }
   socket.value.onmessage = (event) => {
-    const payload = JSON.parse(event.data)
+    let payload
+    try {
+      payload = JSON.parse(event.data)
+    } catch {
+      return
+    }
     if (payload && typeof payload === 'object' && !Array.isArray(payload)) {
       if (payload.type === 'auth_ok') return
       if (payload.type === 'auth_error') {
@@ -218,7 +231,11 @@ const connectWS = () => {
   }
   socket.value.onclose = (event) => {
     if (!loggedIn.value || event?.code === 4401) return
-    setTimeout(connectWS, wsReconnectDelay.value)
+    clearReconnectTimer()
+    wsReconnectTimer = setTimeout(() => {
+      wsReconnectTimer = null
+      connectWS()
+    }, wsReconnectDelay.value)
     wsReconnectDelay.value = Math.min(
       wsReconnectDelay.value * 2,
       WS_RECONNECT_MAX,
@@ -238,13 +255,17 @@ onMounted(async () => {
   }
 })
 
-onUnmounted(() => socket.value?.close())
+onUnmounted(() => {
+  clearReconnectTimer()
+  socket.value?.close()
+})
 
 watch(loggedIn, (val) => {
   if (val) {
     loadAlerts()
     connectWS()
   } else {
+    clearReconnectTimer()
     socket.value?.close()
     socket.value = null
   }

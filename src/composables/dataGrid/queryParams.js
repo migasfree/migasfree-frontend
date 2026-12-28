@@ -19,7 +19,7 @@ export function useQueryParams(deps) {
   }
 
   const updateParams = (newProps) => {
-    serverParams.value = _merge(serverParams, newProps)
+    _merge(serverParams, newProps)
     if (!('page' in newProps)) {
       serverParams.page = 1
       paginationOptions.setCurrentPage = 1
@@ -75,7 +75,7 @@ export function useQueryParams(deps) {
       }
 
       // Table filter handling
-      if (key in tableFilters) {
+      if (Object.prototype.hasOwnProperty.call(tableFilters, key)) {
         // Special cases that require ID search
         if (key === 'machine') {
           const item = findById(tableFilters.machine.items, value)
@@ -91,7 +91,10 @@ export function useQueryParams(deps) {
           if (item) tableFilters.user.selected = item.name
         } else {
           // Generic filters
-          if (typeof tableFilters[key] === 'object')
+          if (
+            tableFilters[key] !== null &&
+            typeof tableFilters[key] === 'object'
+          )
             tableFilters[key].selected = value
           else tableFilters[key] = value
         }
@@ -111,7 +114,7 @@ export function useQueryParams(deps) {
           tableFilters.uninstallDate.items,
           value === 'true' ? 1 : value === 'false' ? 0 : '',
         )
-        if (item) tableFilters.uninstallDate.selected = filter.name
+        if (item) tableFilters.uninstallDate.selected = item.name
       }
     })
   }
@@ -131,7 +134,9 @@ export function useQueryParams(deps) {
     //  Apply filters
     if (Object.keys(serverParams.columnFilters).length) {
       Object.entries(serverParams.columnFilters).forEach(([key, val]) => {
-        const mapper = fieldMap[key] ?? fieldMap.__default
+        const mapper = Object.prototype.hasOwnProperty.call(fieldMap, key)
+          ? fieldMap[key]
+          : fieldMap.__default
         if (typeof mapper === 'function') {
           Object.assign(ret, mapper(key, val))
         } else {

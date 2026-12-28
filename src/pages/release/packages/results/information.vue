@@ -38,7 +38,7 @@
                 <q-spinner-dots color="primary" size="3em" />
               </div>
 
-              <q-markdown :src="information" />
+              <q-markdown :src="information" no-html />
             </div>
           </div>
         </q-card-section>

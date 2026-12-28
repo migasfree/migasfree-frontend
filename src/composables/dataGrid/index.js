@@ -1,4 +1,4 @@
-import { ref, reactive, watch, onMounted } from 'vue'
+import { ref, isRef, reactive, watch, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { useGettext } from 'vue3-gettext'
 
@@ -180,12 +180,15 @@ export default function useDataGrid(
 
   // Initialization
   loadQueryParams()
-  if (Object.keys(columnParams.value).length > 0) {
-    updateParams(columnParams.value)
+  const resolvedColumnParams = isRef(columnParams)
+    ? columnParams.value
+    : columnParams
+  if (resolvedColumnParams && Object.keys(resolvedColumnParams).length > 0) {
+    updateParams(resolvedColumnParams)
   }
-  if (model === 'scopes' && !authStore.user.is_superuser) {
+  if (model.value === 'scopes' && !authStore.user?.is_superuser) {
     updateParams({
-      columnFilters: { user: authStore.user.pk },
+      columnFilters: { user: authStore.user?.id },
     })
   }
 

@@ -158,7 +158,7 @@
           </div>
         </transition>
 
-        <router-view :key="$route.fullPath + preferenceKey" />
+        <router-view :key="$route.path + preferenceKey" />
       </div>
 
       <!-- SCROLLERS -->

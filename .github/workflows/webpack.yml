@@ -16,7 +16,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [20.x, 22.x, 24.x]
+        node-version: [22.x, 24.x]
 
     steps:
       - uses: actions/checkout@v6
@@ -32,7 +32,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          yarnpkg install
+          yarnpkg install --immutable
 
       - name: Validate code
         run: |
@@ -73,11 +73,11 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: 20.x
+          node-version: 22.x
 
       - name: Install dependencies
         run: |
-          yarnpkg install
+          yarnpkg install --immutable
 
       - name: Cypress run
         uses: cypress-io/github-action@v7

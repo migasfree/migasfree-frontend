@@ -275,7 +275,7 @@ describe('Auth Store', () => {
       const error = new Error('Invalid credentials')
       mockApiPost.mockRejectedValueOnce(error)
 
-      await store.login(credentials)
+      await expect(store.login(credentials)).rejects.toThrow(error)
 
       expect(mockNotifyError).toHaveBeenCalledWith(error)
       expect(store.loggedIn).toBeFalsy()

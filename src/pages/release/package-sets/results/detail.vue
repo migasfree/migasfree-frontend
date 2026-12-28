@@ -59,7 +59,7 @@
                 v-model="projectStore.selected"
                 readonly
                 :label="$gettext('Project / Store')"
-                @update:model-value="menu.value.show()"
+                @update:model-value="menu?.show()"
               >
                 <template #append>
                   <q-icon name="mdi-menu-down" class="cursor-pointer" />

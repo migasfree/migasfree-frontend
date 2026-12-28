@@ -417,6 +417,8 @@ const vncClipboardText = ref('')
 const vncScaling = ref(true)
 
 let pollingInterval = null
+let resizeTimer = null
+let closeDialogTimer = null
 let ws = null
 let term = null
 let fitAddon = null
@@ -454,6 +456,10 @@ const fetchStatus = async () => {
   } catch (err) {
     if (err.response?.status === 403) {
       hasPermission.value = false
+      if (pollingInterval) {
+        clearInterval(pollingInterval)
+        pollingInterval = null
+      }
       return
     }
     let errMsg = $gettext('Connection error')
@@ -544,12 +550,31 @@ const getWsUrl = (cid, service, ticket, user) => {
 }
 
 // RDP Setup
+const SAFE_RDP_USER_RE = /^[a-zA-Z0-9._\\@-]+$/
+const shellQuote = (value) => `'${String(value).replace(/'/g, `'\\''`)}'`
+
 const setupRdpInfo = () => {
+  const cid = String(props.cid)
+  if (!/^\d+$/.test(cid)) {
+    $q.notify({
+      type: 'negative',
+      message: $gettext('Invalid computer identifier'),
+    })
+    return
+  }
+
+  const rawUser = credentials.value.username.trim()
+  if (rawUser && !SAFE_RDP_USER_RE.test(rawUser)) {
+    $q.notify({
+      type: 'negative',
+      message: $gettext('Invalid username characters'),
+    })
+    return
+  }
+
   const managerUrl = window.location.origin
-  const userPart = credentials.value.username.trim()
-    ? ` ${credentials.value.username.trim()}`
-    : ''
-  rdpCommand.value = `migasfree-connect -t rdp -a ${props.cid} -m ${managerUrl}${userPart}`
+  const userPart = rawUser ? ` ${shellQuote(rawUser)}` : ''
+  rdpCommand.value = `migasfree-connect -t rdp -a ${cid} -m ${shellQuote(managerUrl)}${userPart}`
   isConnected.value = true
 }
 
@@ -700,7 +725,8 @@ const initConsole = async () => {
           )
         }
 
-        setTimeout(handleResize, 200)
+        if (resizeTimer) clearTimeout(resizeTimer)
+        resizeTimer = setTimeout(handleResize, 200)
       }
 
       ws.onmessage = (event) => {
@@ -749,8 +775,10 @@ const initConsole = async () => {
         term.writeln('\r\n\x1b[1;33m✗ Connection disconnected\x1b[0m')
         isConnected.value = false
         if (service === 'ssh') {
-          setTimeout(() => {
+          if (closeDialogTimer) clearTimeout(closeDialogTimer)
+          closeDialogTimer = setTimeout(() => {
             consoleDialogOpen.value = false
+            closeDialogTimer = null
           }, 1500)
         }
       }
@@ -792,6 +820,14 @@ const initConsole = async () => {
 
 // Close Console
 const closeConsole = () => {
+  if (resizeTimer) {
+    clearTimeout(resizeTimer)
+    resizeTimer = null
+  }
+  if (closeDialogTimer) {
+    clearTimeout(closeDialogTimer)
+    closeDialogTimer = null
+  }
   if (document.fullscreenElement) {
     document.exitFullscreen()
     isFullscreen.value = false
@@ -855,7 +891,9 @@ onMounted(() => {
 onUnmounted(() => {
   if (pollingInterval) {
     clearInterval(pollingInterval)
+    pollingInterval = null
   }
+  closeConsole()
 })
 </script>
 

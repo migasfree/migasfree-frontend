@@ -131,7 +131,7 @@
                 stack-label
               >
                 <template #control>
-                  <q-markdown :src="element.description"></q-markdown>
+                  <q-markdown :src="element.description" no-html></q-markdown>
                 </template>
               </q-field>
             </div>

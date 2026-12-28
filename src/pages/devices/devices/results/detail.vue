@@ -313,7 +313,7 @@ const elementData = () => {
 
 const updateRelated = async () => {
   for (const logical of logicalDevices.value) {
-    if (!logical.capability) return
+    if (!logical.capability) continue
 
     const payload = {
       device: element.id,

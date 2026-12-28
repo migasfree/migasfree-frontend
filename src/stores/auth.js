@@ -49,15 +49,12 @@ export const useAuthStore = defineStore('auth', () => {
       setToken(data.key)
       if (token.value) {
         setLoggedIn(true)
-        await Promise.all([
-          getUser(),
-          getServerInfo(),
-          loadDomains(),
-          loadScopes(),
-        ])
+        await getUser()
+        await Promise.all([getServerInfo(), loadDomains(), loadScopes()])
       }
     } catch (error) {
       uiStore.notifyError(error)
+      throw error
     }
   }
 
@@ -73,6 +70,7 @@ export const useAuthStore = defineStore('auth', () => {
       setUser(data)
     } catch (error) {
       uiStore.notifyError(error)
+      throw error
     }
   }
 
@@ -92,10 +90,11 @@ export const useAuthStore = defineStore('auth', () => {
 
     try {
       await api.post('/rest-auth/logout/')
-      reset()
-      resetServerInfo()
     } catch (error) {
       uiStore.notifyError(error)
+    } finally {
+      reset()
+      resetServerInfo()
     }
   }
 
