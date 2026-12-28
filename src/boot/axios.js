@@ -4,6 +4,18 @@ import axios from 'axios'
 import { stringify } from 'qs'
 
 import { gettext } from 'boot/gettext'
+import { useAuthStore } from 'stores/auth'
+
+const isPublicApiUrl = (url, baseURL) => {
+  if (!url || typeof url !== 'string') return false
+  try {
+    const base = baseURL || window.location.origin
+    const { pathname } = new URL(url, base)
+    return pathname.startsWith('/api/v1/public/')
+  } catch {
+    return false
+  }
+}
 
 const api = axios.create({
   paramsSerializer: {
@@ -74,7 +86,7 @@ const retryRequest = async (error) => {
   return api(config)
 }
 
-export default boot(({ app, router }) => {
+export default boot(({ app, router, store }) => {
   let abortController = null
 
   router.beforeEach(async () => {
@@ -94,17 +106,21 @@ export default boot(({ app, router }) => {
       try {
         const authToken = LocalStorage.getItem('auth.token')
 
+        const isPublic = isPublicApiUrl(
+          config.url,
+          config.baseURL || api.defaults.baseURL,
+        )
+
         if (
           authToken &&
           typeof authToken === 'string' &&
           authToken.trim() !== '' &&
-          !config.url.includes('/api/v1/public/')
+          !isPublic
         ) {
           config.headers.Authorization = `Token ${authToken}`
         }
 
-        if (config.url.includes('/api/v1/public/'))
-          config.withCredentials = false
+        if (isPublic) config.withCredentials = false
 
         // Safe language detection
         const currentLang =
@@ -182,7 +198,7 @@ export default boot(({ app, router }) => {
               message: gettext.$gettext('Session Expired'),
               caption: gettext.$gettext('Please login again'),
             })
-            LocalStorage.remove('auth.token')
+            useAuthStore(store).reset()
 
             router.push({ name: 'login' })
             break
