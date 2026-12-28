@@ -1,5 +1,8 @@
 <template>
-  <div class="remote-access-compact row items-center gap-sm">
+  <div
+    v-if="hasPermission"
+    class="remote-access-compact row items-center gap-sm"
+  >
     <!-- Spinner during initial fetch if status is not loaded yet -->
     <q-spinner-dots
       v-if="loading && !agentData.status"
@@ -368,6 +371,7 @@ const props = defineProps({
 const { $gettext } = useGettext()
 const $q = useQuasar()
 
+const hasPermission = ref(true)
 const loading = ref(false)
 const agentData = ref({
   status: null,
@@ -437,7 +441,9 @@ const fetchStatus = async () => {
   try {
     const response = await api.get(
       `/api/v1/token/computers/${props.cid}/remote-access/`,
+      { silent: true },
     )
+    hasPermission.value = true
     agentData.value = {
       status: response.data.status,
       services: response.data.services || [],
@@ -446,6 +452,10 @@ const fetchStatus = async () => {
       name: response.data.name || '',
     }
   } catch (err) {
+    if (err.response?.status === 403) {
+      hasPermission.value = false
+      return
+    }
     let errMsg = $gettext('Connection error')
     if (err.response && err.response.data && err.response.data.error) {
       errMsg = err.response.data.error
