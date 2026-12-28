@@ -131,7 +131,9 @@ export default boot(({ app, router }) => {
 
   api.interceptors.response.use(
     (response) => {
-      console.debug('[ RESPONSE ]', response.config.url, response)
+      if (process.env.NODE_ENV === 'development') {
+        console.debug('[ RESPONSE ]', response.config.url, response)
+      }
       return response
     },
 
@@ -142,7 +144,9 @@ export default boot(({ app, router }) => {
         error.name === 'CanceledError' ||
         error.message === 'canceled'
       ) {
-        console.debug('Cancelled request:', error.message)
+        if (process.env.NODE_ENV === 'development') {
+          console.debug('Cancelled request:', error.message)
+        }
         return Promise.reject(error)
       }
 
