@@ -16,7 +16,7 @@ export default defineConfig({
         'src/components/chart/**/*.{js,vue}',
         'src/components/ui/**/*.{js,vue}',
         'src/components/MigasLink.vue',
-        'src/composables/*.js',
+        'src/composables/**/*.js',
         'src/stores/*.js',
         'src/utils/*.js',
         'src/pages/configuration/projects/results/*.vue',
@@ -31,7 +31,7 @@ export default defineConfig({
       ],
       all: true,
       thresholds: {
-        lines: 14,
+        lines: 40,
       },
     },
     pool: 'threads',

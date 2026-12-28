@@ -57,12 +57,15 @@ export const useUiStore = defineStore('ui', () => {
     const data = error?.response?.data
     if (data) {
       if (typeof data === 'string') {
-        const isHtml = data.includes('<html') || data.includes('<!DOCTYPE')
+        const isHtml = /<\s*(!doctype\s+)?html[\s>]/i.test(data)
         if (!isHtml) {
           message = data
         }
-      } else if (Object.keys(data).length) {
-        message = data[Object.keys(data)[0]]
+      } else if (typeof data === 'object' && Object.keys(data).length) {
+        const firstVal = data[Object.keys(data)[0]]
+        message = Array.isArray(firstVal)
+          ? firstVal.join(', ')
+          : String(firstVal)
       }
     }
 

@@ -8,6 +8,7 @@ import { api } from 'boot/axios'
 
 import { appIcon } from 'composables/element'
 import { useSmartRequest } from 'composables/smartRequest'
+import { fieldMappings } from 'composables/dataGrid/fieldMappings'
 
 export function useDataOperations(deps) {
   const {
@@ -131,15 +132,19 @@ export function useDataOperations(deps) {
   }
 
   const paramsToBackend = (obj) => {
+    const fieldMap = fieldMappings(model)
     const ret = {}
-    Object.entries(obj).map(([key, val]) => {
-      const lastUnderscore = key.lastIndexOf('_')
-      if (lastUnderscore > 0) {
-        const newKey = `${key.substring(0, lastUnderscore)}__${key.substring(
-          lastUnderscore + 1,
-        )}`
-        ret[newKey] = val
-      } else ret[key] = val
+    Object.entries(obj).forEach(([key, val]) => {
+      if (Object.prototype.hasOwnProperty.call(fieldMap, key)) {
+        const mapper = fieldMap[key]
+        if (typeof mapper === 'function') {
+          Object.assign(ret, mapper(key, val))
+        } else {
+          ret[mapper] = val
+        }
+      } else {
+        ret[key] = val
+      }
     })
 
     return ret
