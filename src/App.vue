@@ -31,11 +31,9 @@ if (storedTheme === 'dark') {
   $q.dark.set(window.matchMedia('(prefers-color-scheme: dark)').matches)
 }
 
-const storedLanguage =
-  LocalStorage.getItem('language') || $q.cookies.get('language')
-if (storedLanguage) {
-  gettext.current = storedLanguage
-  LocalStorage.set('language', storedLanguage)
+const storedLanguage = LocalStorage.getItem('language')
+if (!storedLanguage && $q.cookies.get('language')) {
+  LocalStorage.set('language', $q.cookies.get('language'))
 }
 
 watch(

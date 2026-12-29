@@ -13,54 +13,54 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.6\n"
 
-#: src/App.vue:49
+#: src/App.vue:67
 msgid "A new version of the application is available."
 msgstr "Hay una nueva versión de la aplicación disponible."
 
-#: src/App.vue:52
+#: src/App.vue:70
 msgid ""
 "Please refresh the page to apply the updates and ensure optimal performance."
 msgstr ""
 "Por favor, actualiza la página para aplicar los cambios y asegurar un "
 "rendimiento óptimo."
 
-#: src/App.vue:64
+#: src/App.vue:82
 msgid "Refresh"
 msgstr "Actualizar"
 
-#: src/boot/axios.js:107
+#: src/boot/axios.js:227
 msgid "Session Expired"
 msgstr "Sesión expirada"
 
-#: src/boot/axios.js:108
+#: src/boot/axios.js:228
 msgid "Please login again"
 msgstr "Inicie la sesión de nuevo, por favor"
 
-#: src/boot/axios.js:132
+#: src/boot/axios.js:259
 msgid "Internal Server Error"
 msgstr "Error interno del servidor"
 
-#: src/boot/axios.js:133
+#: src/boot/axios.js:260
 msgid "Please try again later"
 msgstr "Pruebe de nuevo más tarde, por favor"
 
-#: src/boot/axios.js:141
+#: src/boot/axios.js:268
 msgid "An unexpected error occurred"
 msgstr "Ha ocurrido un error inesperado"
 
-#: src/boot/axios.js:147
+#: src/boot/axios.js:274
 msgid "The server returned an HTML error page."
 msgstr "El servidor devolvió una página de error HTML."
 
-#: src/boot/axios.js:160 src/pages/data/errors/results/detail.vue:121
+#: src/boot/axios.js:289 src/pages/data/errors/results/detail.vue:121
 msgid "Error"
 msgstr "Error"
 
-#: src/boot/axios.js:170
+#: src/boot/axios.js:299
 msgid "Network Error"
 msgstr "Error de red"
 
-#: src/boot/axios.js:171
+#: src/boot/axios.js:300
 msgid "Unable to connect to the server. Please check your connection."
 msgstr "No se puede conectar con el servidor. Verifique la conexión."
 
@@ -114,11 +114,11 @@ msgstr "No hay datos disponibles."
 #: src/pages/data/computers/results/events.vue:533
 #: src/pages/data/computers/results/events.vue:557
 #: src/pages/data/errors/results/detail.vue:34
-#: src/pages/data/errors/results/list.vue:50
+#: src/pages/data/errors/results/list.vue:51
 #: src/pages/data/faults/results/detail.vue:34
-#: src/pages/data/faults/results/list.vue:59
-#: src/pages/data/messages/results/list.vue:87
-#: src/pages/data/migrations/results/list.vue:46
+#: src/pages/data/faults/results/list.vue:61
+#: src/pages/data/messages/results/list.vue:88
+#: src/pages/data/migrations/results/list.vue:47
 #: src/pages/data/notifications/results/list.vue:40
 #: src/pages/data/status-logs/results/list.vue:58
 msgid "Date"
@@ -150,13 +150,12 @@ msgstr "Ver datos"
 #: src/pages/configuration/formulas/results/list.vue:80
 #: src/pages/configuration/groups/results/detail.vue:39
 #: src/pages/configuration/groups/results/list.vue:64
-#: src/pages/configuration/platforms/results/detail.vue:37
 #: src/pages/configuration/platforms/results/list.vue:60
 #: src/pages/configuration/policies/results/detail.vue:27
 #: src/pages/configuration/policies/results/list.vue:48
 #: src/pages/configuration/projects/results/detail.vue:121
 #: src/pages/configuration/projects/results/detail.vue:122
-#: src/pages/configuration/projects/results/list.vue:334
+#: src/pages/configuration/projects/results/list.vue:336
 #: src/pages/configuration/schedules/results/detail.vue:41
 #: src/pages/configuration/schedules/results/list.vue:60
 #: src/pages/configuration/scopes/results/detail.vue:28
@@ -169,7 +168,7 @@ msgstr "Ver datos"
 #: src/pages/data/computers/results/hardware.vue:327
 #: src/pages/data/computers/results/hardware.vue:341
 #: src/pages/data/computers/results/hardware.vue:349
-#: src/pages/data/computers/results/list.vue:171
+#: src/pages/data/computers/results/list.vue:172
 #: src/pages/data/users/results/detail.vue:24
 #: src/pages/data/users/results/list.vue:42
 #: src/pages/devices/capabilities/results/list.vue:75
@@ -187,14 +186,13 @@ msgstr "Ver datos"
 #: src/pages/golden-images/releases/results/list.vue:74
 #: src/pages/release/applications/results/detail.vue:27
 #: src/pages/release/applications/results/list.vue:99
-#: src/pages/release/categories/results/detail.vue:37
 #: src/pages/release/categories/results/list.vue:61
-#: src/pages/release/deployments/results/list.vue:172
+#: src/pages/release/deployments/results/list.vue:174
 #: src/pages/release/package-sets/results/detail.vue:25
-#: src/pages/release/package-sets/results/list.vue:108
-#: src/pages/release/packages/results/detail.vue:248
+#: src/pages/release/package-sets/results/list.vue:110
+#: src/pages/release/packages/results/detail.vue:250
 #: src/pages/release/stores/results/detail.vue:59
-#: src/pages/release/stores/results/list.vue:70
+#: src/pages/release/stores/results/list.vue:71
 msgid "Name"
 msgstr "Nombre"
 
@@ -208,7 +206,9 @@ msgstr "Sin información"
 
 #: src/components/chart/PieDataDialog.vue:67
 #: src/components/chart/StackedBar.vue:243
-#: src/components/ui/DateRangeInput.vue:56
+#: src/components/computer/RemoteAccess.vue:79
+#: src/components/computer/RemoteAccess.vue:301
+#: src/components/ui/DateRangeInput.vue:55
 #: src/pages/data/computers/results/hardware.vue:243
 msgid "Close"
 msgstr "Cerrar"
@@ -227,11 +227,13 @@ msgstr "Selección múltiple"
 msgid "Single Selection"
 msgstr "Selección única"
 
-#: src/components/chart/StackedBar.vue:101 src/pages/Dashboard.vue:148
+#: src/components/chart/StackedBar.vue:101
+#: src/components/dashboard/SyncStats.vue:36
 msgid "Initial Month"
 msgstr "Mes inicial"
 
-#: src/components/chart/StackedBar.vue:110 src/pages/Dashboard.vue:156
+#: src/components/chart/StackedBar.vue:110
+#: src/components/dashboard/SyncStats.vue:44
 msgid "Final Month"
 msgstr "Mes final"
 
@@ -244,9 +246,10 @@ msgid "Final Day"
 msgstr "Día final"
 
 #: src/components/chart/StackedBar.vue:137
-#: src/pages/configuration/user-profiles/results/detail.vue:129
-#: src/pages/configuration/user-profiles/results/detail.vue:451
-#: src/pages/Dashboard.vue:104 src/pages/Dashboard.vue:165
+#: src/components/dashboard/EventsHistory.vue:61
+#: src/components/dashboard/SyncStats.vue:53
+#: src/pages/configuration/user-profiles/results/detail.vue:154
+#: src/pages/configuration/user-profiles/results/detail.vue:481
 msgid "Update"
 msgstr "Actualizar"
 
@@ -255,8 +258,8 @@ msgstr "Actualizar"
 msgid "Browser denied file download..."
 msgstr "Descarga de archivos denegada por el navegador..."
 
-#: src/components/computer/Devices.vue:7 src/components/ui/AppMenu.vue:388
-#: src/components/ui/AppMenu.vue:406 src/components/ui/SearchBox.vue:129
+#: src/components/computer/Devices.vue:7 src/components/ui/AppMenu.vue:387
+#: src/components/ui/AppMenu.vue:405 src/components/ui/SearchBox.vue:129
 #: src/pages/devices/capabilities/results/detail.vue:65
 #: src/pages/devices/capabilities/results/list.vue:69
 #: src/pages/devices/connections/results/detail.vue:117
@@ -265,24 +268,24 @@ msgstr "Descarga de archivos denegada por el navegador..."
 #: src/pages/devices/device-types/results/list.vue:69
 #: src/pages/devices/devices/index.vue:62
 #: src/pages/devices/devices/index.vue:75
-#: src/pages/devices/devices/replacement.vue:224
-#: src/pages/devices/devices/results/detail.vue:232
-#: src/pages/devices/devices/results/detail.vue:236
+#: src/pages/devices/devices/replacement.vue:88
+#: src/pages/devices/devices/results/detail.vue:237
+#: src/pages/devices/devices/results/detail.vue:241
 #: src/pages/devices/devices/results/list.vue:68
 #: src/pages/devices/devices/results/list.vue:71
-#: src/pages/devices/drivers/results/detail.vue:160
-#: src/pages/devices/drivers/results/list.vue:127
+#: src/pages/devices/drivers/results/detail.vue:162
+#: src/pages/devices/drivers/results/list.vue:129
 #: src/pages/devices/logical-devices/results/detail.vue:135
 #: src/pages/devices/logical-devices/results/list.vue:62
 #: src/pages/devices/manufacturers/results/detail.vue:51
 #: src/pages/devices/manufacturers/results/list.vue:54
 #: src/pages/devices/models/index.vue:72
-#: src/pages/devices/models/results/detail.vue:201
+#: src/pages/devices/models/results/detail.vue:203
 #: src/pages/devices/models/results/list.vue:54
 msgid "Devices"
 msgstr "Dispositivos"
 
-#: src/components/computer/Devices.vue:24 src/composables/element.js:256
+#: src/components/computer/Devices.vue:24 src/composables/element.js:261
 msgid "Assigned"
 msgstr "Asignado"
 
@@ -296,7 +299,7 @@ msgstr "Establecer como predeterminado"
 
 #: src/components/computer/Devices.vue:93
 msgid "Select which of the assigned devices is the primary for this computer."
-msgstr ""
+msgstr "Selecciona cuál de los dispositivos asignados es el principal para este ordenador."
 "Selecciona cuál de los dispositivos asignados es el principal para este "
 "ordenador."
 
@@ -348,12 +351,12 @@ msgstr "Grabar"
 
 #: src/components/computer/HardwareResume.vue:118
 #: src/components/computer/Identity.vue:64
-#: src/components/computer/RemoteAccess.vue:128
+#: src/components/computer/RemoteAccess.vue:138
 #: src/components/computer/Software.vue:397 src/components/ui/Header.vue:106
 #: src/components/ui/RemoveDialog.vue:14
-#: src/composables/dataGrid/dataOperations.js:87
-#: src/pages/configuration/user-profiles/results/detail.vue:452
-#: src/pages/golden-images/builds/results/detail.vue:373
+#: src/composables/dataGrid/dataOperations.js:91
+#: src/pages/configuration/user-profiles/results/detail.vue:482
+#: src/pages/golden-images/builds/results/detail.vue:375
 #: src/pages/golden-images/builds/results/list.vue:149
 #: src/pages/golden-images/builds/results/list.vue:177
 #: src/pages/golden-images/releases/results/detail.vue:300
@@ -425,7 +428,7 @@ msgstr "Editar nombre"
 #: src/components/computer/ReplacementInfo.vue:12
 #: src/pages/data/computers/results/events.vue:563
 #: src/pages/data/status-logs/results/list.vue:83
-#: src/pages/golden-images/builds/results/detail.vue:71
+#: src/pages/golden-images/builds/results/detail.vue:72
 #: src/pages/golden-images/builds/results/list.vue:276
 #: src/pages/golden-images/releases/results/detail.vue:399
 msgid "Status"
@@ -433,7 +436,7 @@ msgstr "Estado"
 
 #: src/components/computer/Identity.vue:175
 #: src/components/computer/ReplacementInfo.vue:29
-#: src/components/ui/AppMenu.vue:533 src/components/ui/SearchBox.vue:105
+#: src/components/ui/AppMenu.vue:532 src/components/ui/SearchBox.vue:105
 #: src/pages/data/computers/results/simulate.vue:115
 #: src/pages/golden-images/flavours/results/list.vue:131
 #: src/pages/release/tags/index.vue:44
@@ -502,97 +505,11 @@ msgstr "¡Copiado!"
 msgid "Google Maps"
 msgstr "Google Maps"
 
-#: src/components/computer/RemoteAccess.vue:36
-msgid "Open connection tunnel"
-msgstr "Abrir túnel de conexión"
-
-#: src/components/computer/RemoteAccess.vue:49
-msgid "Execute synchronization"
-msgstr "Ejecutar sincronización"
-
-#: src/components/computer/RemoteAccess.vue:77
-#: src/pages/configuration/user-profiles/results/detail.vue:59
-#: src/pages/configuration/user-profiles/results/list.vue:104
-msgid "Username"
-msgstr "Nombre de usuario"
-
-#: src/components/computer/RemoteAccess.vue:88
-msgid "Enter the remote user to connect with."
-msgstr "Introduce el usuario remoto con el que conectar."
-
-#: src/components/computer/RemoteAccess.vue:95
-msgid "VNC Password"
-msgstr "Contraseña VNC"
-
-#: src/components/computer/RemoteAccess.vue:107
-msgid "Enter the VNC password of the remote system."
-msgstr "Introduce la contraseña VNC del sistema remoto."
-
-#: src/components/computer/RemoteAccess.vue:115
-msgid "Are you sure you want to trigger a synchronization on this computer?"
-msgstr "¿Seguro que quieres lanzar una sincronización en este ordenador?"
-
-#: src/components/computer/RemoteAccess.vue:156
-#: src/components/computer/ReplacementInfo.vue:7
-#: src/components/computer/Software.vue:361
-#: src/pages/data/computers/replacement.vue:46
-#: src/pages/data/computers/replacement.vue:148
-#: src/pages/data/computers/results/detail.vue:267
-#: src/pages/data/computers/softwareCompare.vue:16
-#: src/pages/data/computers/softwareCompare.vue:67
-#: src/pages/data/errors/results/detail.vue:52
-#: src/pages/data/errors/results/list.vue:70
-#: src/pages/data/faults/results/detail.vue:67
-#: src/pages/data/faults/results/list.vue:79
-#: src/pages/data/messages/results/list.vue:103
-#: src/pages/data/migrations/results/list.vue:62
-#: src/pages/data/packages-history/results/list.vue:96
-#: src/pages/data/status-logs/results/list.vue:74
-#: src/pages/data/syncs/results/list.vue:115
-msgid "Computer"
-msgstr "Ordenador"
-
-#: src/components/computer/RemoteAccess.vue:170
-msgid "Send Ctrl+Alt+Del"
-msgstr "Enviar Ctrl+Alt+Supr"
-
-#: src/components/computer/RemoteAccess.vue:178
-msgid "Send Windows Key"
-msgstr "Enviar Tecla Windows"
-
-#: src/components/computer/RemoteAccess.vue:191
-msgid "Disable Scaling"
-msgstr "Deshabilitar escalado"
-
-#: src/components/computer/RemoteAccess.vue:192
-msgid "Enable Scaling"
-msgstr "Habilitar escalado"
-
-#: src/components/computer/RemoteAccess.vue:197
-msgid "VNC Controls"
-msgstr "Controles VNC"
-
-#: src/components/computer/RemoteAccess.vue:220
-msgid "Send text to remote"
-msgstr "Enviar texto al remoto"
-
-#: src/components/computer/RemoteAccess.vue:239
-msgid "Sync Clipboard"
-msgstr "Sincronizar portapapeles"
-
-#: src/components/computer/RemoteAccess.vue:254
-msgid "CONNECTED"
-msgstr "CONECTADO"
-
-#: src/components/computer/RemoteAccess.vue:254
-msgid "CONNECTING..."
-msgstr "CONECTANDO..."
-
-#: src/components/computer/RemoteAccess.vue:304
+#: src/components/computer/remote-access/RdpInstructions.vue:11
 msgid "Remote RDP Connection"
 msgstr "Conexión remota RDP"
 
-#: src/components/computer/RemoteAccess.vue:308
+#: src/components/computer/remote-access/RdpInstructions.vue:15
 msgid ""
 "To connect via RDP, copy and run the following command in your local system "
 "terminal:"
@@ -600,11 +517,12 @@ msgstr ""
 "Para conectarte vía RDP, copia y ejecuta el siguiente comando en la terminal "
 "de tu sistema local:"
 
-#: src/components/computer/RemoteAccess.vue:326
+#: src/components/computer/remote-access/RdpInstructions.vue:31
+#: src/components/computer/remote-access/RdpInstructions.vue:34
 msgid "Copy command"
 msgstr "Copiar comando"
 
-#: src/components/computer/RemoteAccess.vue:333
+#: src/components/computer/remote-access/RdpInstructions.vue:41
 msgid ""
 "Make sure you have \"migasfree-connect\" utility installed on your local "
 "machine."
@@ -612,61 +530,181 @@ msgstr ""
 "Asegúrate de tener la utilidad \"migasfree-connect\" instalada en tu máquina "
 "local."
 
-#: src/components/computer/RemoteAccess.vue:430
-msgid "Online"
-msgstr "En línea"
+#: src/components/computer/remote-access/RdpInstructions.vue:87
+msgid "Invalid computer identifier"
+msgstr "Identificador de ordenador no válido"
 
-#: src/components/computer/RemoteAccess.vue:431
-msgid "Offline"
-msgstr "Desconectado"
+#: src/components/computer/remote-access/RdpInstructions.vue:97
+msgid "Invalid username characters"
+msgstr "Caracteres de nombre de usuario no válidos"
 
-#: src/components/computer/RemoteAccess.vue:432 src/composables/element.js:260
-msgid "Unknown"
-msgstr "Desconocido"
-
-#: src/components/computer/RemoteAccess.vue:449
-msgid "Connection error"
-msgstr "Error de conexión"
-
-#: src/components/computer/RemoteAccess.vue:487
-msgid "SSH Connection"
-msgstr "Conexión SSH"
-
-#: src/components/computer/RemoteAccess.vue:488
-msgid "RDP Connection"
-msgstr "Conexión RDP"
-
-#: src/components/computer/RemoteAccess.vue:489
-msgid "VNC Connection"
-msgstr "Conexión VNC"
-
-#: src/components/computer/RemoteAccess.vue:490
-msgid "Trigger Synchronization"
-msgstr "Lanzar Sincronización"
-
-#: src/components/computer/RemoteAccess.vue:491
-msgid "Remote Connection"
-msgstr "Conexión Remota"
-
-#: src/components/computer/RemoteAccess.vue:495
-#: src/components/computer/RemoteAccess.vue:498
-msgid "Connect"
-msgstr "Conectar"
-
-#: src/components/computer/RemoteAccess.vue:497
-msgid "Synchronize"
-msgstr "Sincronizar"
-
-#: src/components/computer/RemoteAccess.vue:552
+#: src/components/computer/remote-access/RdpInstructions.vue:116
 msgid "Command copied to clipboard"
 msgstr "Comando copiado al portapapeles"
 
-#: src/components/computer/RemoteAccess.vue:775
+#: src/components/computer/RemoteAccess.vue:39
+msgid "Open connection tunnel"
+msgstr "Abrir túnel de conexión"
+
+#: src/components/computer/RemoteAccess.vue:52
+msgid "Execute synchronization"
+msgstr "Ejecutar sincronización"
+
+#: src/components/computer/RemoteAccess.vue:87
+#: src/pages/configuration/user-profiles/results/detail.vue:59
+#: src/pages/configuration/user-profiles/results/list.vue:104
+msgid "Username"
+msgstr "Nombre de usuario"
+
+#: src/components/computer/RemoteAccess.vue:94
+msgid "e.g. root"
+msgstr "p. ej. root"
+
+#: src/components/computer/RemoteAccess.vue:98
+msgid "Enter the remote user to connect with."
+msgstr "Introduce el usuario remoto con el que conectar."
+
+#: src/components/computer/RemoteAccess.vue:105
+msgid "VNC Password"
+msgstr "Contraseña VNC"
+
+#: src/components/computer/RemoteAccess.vue:113 src/pages/Login.vue:66
+#: src/pages/Login.vue:67
+msgid "Password"
+msgstr "Contraseña"
+
+#: src/components/computer/RemoteAccess.vue:117
+msgid "Enter the VNC password of the remote system."
+msgstr "Introduce la contraseña VNC del sistema remoto."
+
+#: src/components/computer/RemoteAccess.vue:125
+msgid "Are you sure you want to trigger a synchronization on this computer?"
+msgstr "¿Seguro que quieres lanzar una sincronización en este ordenador?"
+
+#: src/components/computer/RemoteAccess.vue:170
+msgid "Remote Access"
+msgstr "Acceso remoto"
+
+#: src/components/computer/RemoteAccess.vue:173
+#: src/components/computer/ReplacementInfo.vue:7
+#: src/components/computer/Software.vue:361
+#: src/pages/data/computers/replacement.vue:13
+#: src/pages/data/computers/results/detail.vue:267
+#: src/pages/data/computers/softwareCompare.vue:16
+#: src/pages/data/computers/softwareCompare.vue:67
+#: src/pages/data/errors/results/detail.vue:52
+#: src/pages/data/errors/results/list.vue:71
+#: src/pages/data/faults/results/detail.vue:67
+#: src/pages/data/faults/results/list.vue:81
+#: src/pages/data/messages/results/list.vue:104
+#: src/pages/data/migrations/results/list.vue:63
+#: src/pages/data/packages-history/results/list.vue:96
+#: src/pages/data/status-logs/results/list.vue:74
+#: src/pages/data/syncs/results/list.vue:116
+msgid "Computer"
+msgstr "Ordenador"
+
+#: src/components/computer/RemoteAccess.vue:185
+#: src/components/computer/RemoteAccess.vue:221
+msgid "VNC Controls"
+msgstr "Controles VNC"
+
+#: src/components/computer/RemoteAccess.vue:194
+msgid "Send Ctrl+Alt+Del"
+msgstr "Enviar Ctrl+Alt+Supr"
+
+#: src/components/computer/RemoteAccess.vue:202
+msgid "Send Windows Key"
+msgstr "Enviar Tecla Windows"
+
+#: src/components/computer/RemoteAccess.vue:215
+msgid "Disable Scaling"
+msgstr "Deshabilitar escalado"
+
+#: src/components/computer/RemoteAccess.vue:216
+msgid "Enable Scaling"
+msgstr "Habilitar escalado"
+
+#: src/components/computer/RemoteAccess.vue:231
+#: src/components/computer/RemoteAccess.vue:264
+msgid "Sync Clipboard"
+msgstr "Sincronizar portapapeles"
+
+#: src/components/computer/RemoteAccess.vue:245
+msgid "Send text to remote"
+msgstr "Enviar texto al remoto"
+
+#: src/components/computer/RemoteAccess.vue:257
+msgid "Send"
+msgstr "Enviar"
+
+#: src/components/computer/RemoteAccess.vue:279
+msgid "CONNECTED"
+msgstr "CONECTADO"
+
+#: src/components/computer/RemoteAccess.vue:279
+msgid "CONNECTING..."
+msgstr "CONECTANDO..."
+
+#: src/components/computer/RemoteAccess.vue:291
+msgid "Exit fullscreen"
+msgstr "Salir de pantalla completa"
+
+#: src/components/computer/RemoteAccess.vue:292
+msgid "Fullscreen"
+msgstr "Pantalla completa"
+
+#: src/components/computer/RemoteAccess.vue:421
+msgid "Online"
+msgstr "En línea"
+
+#: src/components/computer/RemoteAccess.vue:422
+msgid "Offline"
+msgstr "Desconectado"
+
+#: src/components/computer/RemoteAccess.vue:423 src/composables/element.js:265
+msgid "Unknown"
+msgstr "Desconocido"
+
+#: src/components/computer/RemoteAccess.vue:451
+msgid "Connection error"
+msgstr "Error de conexión"
+
+#: src/components/computer/RemoteAccess.vue:489
+msgid "SSH Connection"
+msgstr "Conexión SSH"
+
+#: src/components/computer/RemoteAccess.vue:490
+msgid "RDP Connection"
+msgstr "Conexión RDP"
+
+#: src/components/computer/RemoteAccess.vue:491
+msgid "VNC Connection"
+msgstr "Conexión VNC"
+
+#: src/components/computer/RemoteAccess.vue:492
+msgid "Trigger Synchronization"
+msgstr "Lanzar Sincronización"
+
+#: src/components/computer/RemoteAccess.vue:493
+msgid "Remote Connection"
+msgstr "Conexión Remota"
+
+#: src/components/computer/RemoteAccess.vue:497
+#: src/components/computer/RemoteAccess.vue:500
+msgid "Connect"
+msgstr "Conectar"
+
+#: src/components/computer/RemoteAccess.vue:499
+msgid "Synchronize"
+msgstr "Sincronizar"
+
+#: src/components/computer/RemoteAccess.vue:587
 msgid "Failed to initialize connection"
 msgstr "Fallo al inicializar la conexión"
 
 #: src/components/computer/ReplacementInfo.vue:51
-#: src/components/ui/AppMenu.vue:310
+#: src/components/ui/AppMenu.vue:309
 #: src/pages/data/computers/results/simulate.vue:374
 #: src/pages/devices/devices/results/detail.vue:114
 #: src/pages/devices/logical-devices/results/detail.vue:139
@@ -725,12 +763,12 @@ msgstr "Copiar"
 #: src/components/ui/RemoveDialog.vue:21
 #: src/components/ui/TableRowActions.vue:77
 #: src/components/ui/TableRowActions.vue:79
-#: src/composables/dataGrid/dataOperations.js:82
+#: src/composables/dataGrid/dataOperations.js:86
 #: src/pages/configuration/policies/results/detail.vue:119
 #: src/pages/configuration/schedules/results/detail.vue:70
 #: src/pages/devices/devices/results/detail.vue:133
 #: src/pages/devices/models/results/detail.vue:94
-#: src/pages/golden-images/builds/results/detail.vue:191
+#: src/pages/golden-images/builds/results/detail.vue:192
 #: src/pages/golden-images/builds/results/list.vue:105
 #: src/pages/golden-images/builds/results/list.vue:144
 #: src/pages/golden-images/releases/results/detail.vue:198
@@ -756,7 +794,7 @@ msgstr "Histórico"
 msgid "Load history"
 msgstr "Cargar histórico"
 
-#: src/components/computer/Software.vue:353 src/components/ui/AppMenu.vue:512
+#: src/components/computer/Software.vue:353 src/components/ui/AppMenu.vue:511
 #: src/pages/data/computers/softwareCompare.vue:156
 msgid "Software Compare"
 msgstr "Comparar software"
@@ -767,32 +805,32 @@ msgid "System"
 msgstr "Sistema"
 
 #: src/components/computer/Telemetry.vue:31
-#: src/pages/configuration/platforms/results/detail.vue:62
+#: src/pages/configuration/platforms/results/detail.vue:35
 #: src/pages/configuration/projects/results/detail.vue:108
-#: src/pages/configuration/projects/results/list.vue:348
+#: src/pages/configuration/projects/results/list.vue:350
 #: src/pages/data/computers/results/simulate.vue:76
 msgid "Platform"
 msgstr "Plataforma"
 
 #: src/components/computer/Telemetry.vue:49
 #: src/components/deployment/Info.vue:36 src/components/deployment/Info.vue:37
-#: src/pages/configuration/projects/results/detail.vue:196
+#: src/pages/configuration/projects/results/detail.vue:198
 #: src/pages/data/computers/results/events.vue:419
 #: src/pages/data/computers/results/events.vue:455
 #: src/pages/data/computers/results/events.vue:497
 #: src/pages/data/computers/results/events.vue:543
-#: src/pages/data/computers/results/list.vue:189
+#: src/pages/data/computers/results/list.vue:190
 #: src/pages/data/computers/results/simulate.vue:86
 #: src/pages/data/errors/results/detail.vue:68
-#: src/pages/data/errors/results/list.vue:83
+#: src/pages/data/errors/results/list.vue:84
 #: src/pages/data/faults/results/detail.vue:83
-#: src/pages/data/faults/results/list.vue:92
-#: src/pages/data/messages/results/list.vue:111
-#: src/pages/data/migrations/results/list.vue:75
+#: src/pages/data/faults/results/list.vue:94
+#: src/pages/data/messages/results/list.vue:112
+#: src/pages/data/migrations/results/list.vue:76
 #: src/pages/data/packages-history/results/list.vue:122
-#: src/pages/data/syncs/results/list.vue:128
+#: src/pages/data/syncs/results/list.vue:129
 #: src/pages/devices/drivers/results/detail.vue:68
-#: src/pages/devices/drivers/results/list.vue:161
+#: src/pages/devices/drivers/results/list.vue:163
 #: src/pages/devices/models/results/detail.vue:104
 #: src/pages/golden-images/configs/results/detail.vue:28
 #: src/pages/golden-images/configs/results/detail.vue:40
@@ -800,13 +838,13 @@ msgstr "Plataforma"
 #: src/pages/golden-images/flavours/results/list.vue:18
 #: src/pages/golden-images/releases/results/list.vue:18
 #: src/pages/release/applications/results/detail.vue:169
-#: src/pages/release/deployments/results/list.vue:186
+#: src/pages/release/deployments/results/list.vue:188
 #: src/pages/release/package-sets/results/detail.vue:44
-#: src/pages/release/package-sets/results/list.vue:122
+#: src/pages/release/package-sets/results/list.vue:124
 #: src/pages/release/packages/results/detail.vue:65
-#: src/pages/release/packages/results/list.vue:105
+#: src/pages/release/packages/results/list.vue:107
 #: src/pages/release/stores/results/detail.vue:46
-#: src/pages/release/stores/results/list.vue:80
+#: src/pages/release/stores/results/list.vue:81
 msgid "Project"
 msgstr "Proyecto"
 
@@ -822,12 +860,12 @@ msgstr "IP reenviada"
 msgid "Diagnostics"
 msgstr "Diagnóstico"
 
-#: src/components/computer/Telemetry.vue:151 src/components/ui/AppMenu.vue:544
+#: src/components/computer/Telemetry.vue:151 src/components/ui/AppMenu.vue:543
 #: src/pages/data/computers/results/events.vue:88
 #: src/pages/data/computers/results/events.vue:440
 #: src/pages/data/errors/index.vue:72
 #: src/pages/data/errors/results/detail.vue:144
-#: src/pages/data/errors/results/list.vue:40
+#: src/pages/data/errors/results/list.vue:41
 msgid "Errors"
 msgstr "Errores"
 
@@ -843,12 +881,12 @@ msgstr "Sin comprobar"
 msgid "Total"
 msgstr "Total"
 
-#: src/components/computer/Telemetry.vue:217 src/components/ui/AppMenu.vue:549
+#: src/components/computer/Telemetry.vue:217 src/components/ui/AppMenu.vue:548
 #: src/pages/data/computers/results/events.vue:102
 #: src/pages/data/computers/results/events.vue:476
 #: src/pages/data/faults/index.vue:72
 #: src/pages/data/faults/results/detail.vue:159
-#: src/pages/data/faults/results/list.vue:49
+#: src/pages/data/faults/results/list.vue:51
 msgid "Faults"
 msgstr "Fallas"
 
@@ -864,7 +902,7 @@ msgstr "Usuario de la sincronización"
 msgid "Synchronization Attributes"
 msgstr "Atributos de la sincronización"
 
-#: src/components/computer/Telemetry.vue:383 src/components/ui/AppMenu.vue:528
+#: src/components/computer/Telemetry.vue:383 src/components/ui/AppMenu.vue:527
 #: src/components/ui/SearchBox.vue:99
 #: src/pages/configuration/attribute-sets/results/detail.vue:54
 #: src/pages/configuration/domains/results/detail.vue:97
@@ -881,20 +919,59 @@ msgstr "Atributos de la sincronización"
 msgid "Attributes"
 msgstr "Atributos"
 
-#: src/components/computer/Telemetry.vue:391 src/components/ui/AppMenu.vue:354
+#: src/components/computer/Telemetry.vue:391 src/components/ui/AppMenu.vue:353
 #: src/pages/configuration/attribute-sets/results/detail.vue:171
 #: src/pages/configuration/attribute-sets/results/list.vue:42
 #: src/pages/data/computers/results/simulate.vue:123
 msgid "Attribute Sets"
 msgstr "Conjuntos de atributos"
 
-#: src/components/computer/Telemetry.vue:399 src/components/ui/AppMenu.vue:375
+#: src/components/computer/Telemetry.vue:399 src/components/ui/AppMenu.vue:374
 #: src/pages/configuration/domains/results/detail.vue:226
 #: src/pages/configuration/domains/results/list.vue:83
-#: src/pages/configuration/user-profiles/results/detail.vue:218
+#: src/pages/configuration/user-profiles/results/detail.vue:243
 #: src/pages/data/computers/results/simulate.vue:131
 msgid "Domains"
 msgstr "Dominios"
+
+#: src/components/dashboard/ComputerStats.vue:43
+#: src/pages/data/computers/index.vue:30
+msgid "Productive Computers"
+msgstr "Ordenadores productivos"
+
+#: src/components/dashboard/ComputerStats.vue:44
+#: src/components/ui/Alerts.vue:170 src/pages/data/errors/index.vue:43
+msgid "Unchecked Errors"
+msgstr "Errores sin comprobar"
+
+#: src/components/dashboard/ComputerStats.vue:45
+#: src/components/ui/Alerts.vue:169 src/pages/data/faults/index.vue:43
+msgid "Unchecked Faults"
+msgstr "Fallas sin comprobar"
+
+#: src/components/dashboard/EventsHistory.vue:12
+msgid "History of events in the last %{ number } hours"
+msgstr "Histórico de sucesos en las últimas %{ number } horas"
+
+#: src/components/dashboard/EventsHistory.vue:41
+msgid "Last Hours"
+msgstr "Últimas horas"
+
+#: src/components/dashboard/EventsHistory.vue:45
+msgid "Must be positive"
+msgstr "Debe ser positivo"
+
+#: src/components/dashboard/EventsHistory.vue:46
+msgid "Max 720 hours (30 days)"
+msgstr "Máximo 720 horas (30 días)"
+
+#: src/components/dashboard/SyncStats.vue:81
+msgid "Synchronized single computers / day"
+msgstr "Ordenadores únicos sincronizados / día"
+
+#: src/components/dashboard/SyncStats.vue:82
+msgid "Synchronized single computers / month"
+msgstr "Ordenadores únicos sincronizados / mes"
 
 #: src/components/DateDiff.vue:40
 msgid "Updating..."
@@ -983,12 +1060,13 @@ msgstr "General"
 #: src/pages/configuration/policies/results/detail.vue:39
 #: src/pages/configuration/singularities/results/detail.vue:35
 #: src/pages/configuration/stamps/results/detail.vue:89
-#: src/pages/configuration/user-profiles/results/detail.vue:153
+#: src/pages/configuration/user-profiles/results/detail.vue:178
 #: src/pages/golden-images/flavours/results/detail.vue:73
 msgid "Enabled?"
 msgstr "¿Habilitado?"
 
 #: src/components/deployment/Info.vue:25 src/components/deployment/Info.vue:43
+#: src/components/ui/CodeSection.vue:14
 #: src/components/ui/CopyProjectDialog.vue:48
 #: src/components/ui/CopyProjectDialog.vue:140
 #: src/components/ui/DetailViewTemplate.vue:28
@@ -999,9 +1077,7 @@ msgstr "¿Habilitado?"
 #: src/pages/configuration/formulas/results/detail.vue:45
 #: src/pages/configuration/formulas/results/detail.vue:57
 #: src/pages/configuration/formulas/results/detail.vue:85
-#: src/pages/configuration/formulas/results/detail.vue:112
 #: src/pages/configuration/groups/results/detail.vue:41
-#: src/pages/configuration/platforms/results/detail.vue:39
 #: src/pages/configuration/policies/results/detail.vue:29
 #: src/pages/configuration/policies/results/detail.vue:131
 #: src/pages/configuration/projects/results/detail.vue:114
@@ -1019,13 +1095,12 @@ msgstr "¿Habilitado?"
 #: src/pages/configuration/singularities/results/detail.vue:26
 #: src/pages/configuration/singularities/results/detail.vue:51
 #: src/pages/configuration/singularities/results/detail.vue:61
-#: src/pages/configuration/singularities/results/detail.vue:101
 #: src/pages/configuration/stamps/results/detail.vue:40
 #: src/pages/configuration/stamps/results/detail.vue:52
 #: src/pages/configuration/stamps/results/detail.vue:80
-#: src/pages/configuration/user-profiles/results/changePassword.vue:187
 #: src/pages/configuration/user-profiles/results/changePassword.vue:201
-#: src/pages/configuration/user-profiles/results/changePassword.vue:212
+#: src/pages/configuration/user-profiles/results/changePassword.vue:214
+#: src/pages/configuration/user-profiles/results/changePassword.vue:225
 #: src/pages/configuration/user-profiles/results/detail.vue:62
 #: src/pages/devices/connections/results/detail.vue:41
 #: src/pages/devices/connections/results/detail.vue:55
@@ -1061,7 +1136,6 @@ msgstr "¿Habilitado?"
 #: src/pages/release/applications/results/detail.vue:57
 #: src/pages/release/applications/results/detail.vue:70
 #: src/pages/release/applications/results/detail.vue:173
-#: src/pages/release/categories/results/detail.vue:39
 #: src/pages/release/package-sets/results/detail.vue:27
 #: src/pages/release/stores/results/detail.vue:52
 #: src/pages/release/stores/results/detail.vue:61
@@ -1071,7 +1145,7 @@ msgid "* Required"
 msgstr "* Obligatorio"
 
 #: src/components/deployment/Info.vue:40
-#: src/pages/configuration/platforms/results/detail.vue:26
+#: src/pages/configuration/platforms/results/detail.vue:20
 #: src/pages/configuration/platforms/results/list.vue:24
 #: src/pages/devices/drivers/results/detail.vue:71
 #: src/pages/release/stores/results/detail.vue:49
@@ -1084,8 +1158,8 @@ msgstr "Editable por administradores del dominio"
 
 #: src/components/deployment/Info.vue:56
 #: src/pages/configuration/scopes/results/detail.vue:47
-#: src/pages/configuration/user-profiles/results/detail.vue:223
-#: src/pages/configuration/user-profiles/results/detail.vue:275
+#: src/pages/configuration/user-profiles/results/detail.vue:248
+#: src/pages/configuration/user-profiles/results/detail.vue:300
 msgid "Add Domain"
 msgstr "Añadir dominio"
 
@@ -1095,10 +1169,9 @@ msgstr "El qué (paquetes)"
 
 #: src/components/deployment/Packages.vue:13
 #: src/components/deployment/Packages.vue:14
-#: src/pages/data/computers/replacement.vue:36
+#: src/components/ui/ReplacementView.vue:32
 #: src/pages/data/computers/softwareCompare.vue:11
-#: src/pages/devices/devices/replacement.vue:36
-#: src/pages/release/deployments/results/list.vue:208
+#: src/pages/release/deployments/results/list.vue:210
 msgid "Source"
 msgstr "Origen"
 
@@ -1141,14 +1214,14 @@ msgid "Frozen?"
 msgstr "¿Congelado?"
 
 #: src/components/deployment/Packages.vue:196
-#: src/pages/release/deployments/results/list.vue:215
-#: src/pages/release/deployments/results/list.vue:294
+#: src/pages/release/deployments/results/list.vue:217
+#: src/pages/release/deployments/results/list.vue:295
 msgid "Internal"
 msgstr "Interno"
 
 #: src/components/deployment/Packages.vue:200
-#: src/pages/release/deployments/results/list.vue:216
-#: src/pages/release/deployments/results/list.vue:295
+#: src/pages/release/deployments/results/list.vue:218
+#: src/pages/release/deployments/results/list.vue:296
 msgid "External"
 msgstr "Externo"
 
@@ -1158,8 +1231,8 @@ msgstr "Cuándo (calendario)"
 
 #: src/components/deployment/Schedule.vue:19
 #: src/pages/data/computers/results/events.vue:393
-#: src/pages/data/syncs/results/list.vue:82
-#: src/pages/release/deployments/results/list.vue:234
+#: src/pages/data/syncs/results/list.vue:83
+#: src/pages/release/deployments/results/list.vue:236
 msgid "Start Date"
 msgstr "Fecha de inicio"
 
@@ -1167,7 +1240,7 @@ msgstr "Fecha de inicio"
 #: src/components/deployment/Timeline.vue:28
 #: src/components/deployment/Timeline.vue:46
 #: src/pages/configuration/schedules/results/detail.vue:140
-#: src/pages/release/deployments/results/list.vue:242
+#: src/pages/release/deployments/results/list.vue:244
 msgid "Schedule"
 msgstr "Calendario"
 
@@ -1218,7 +1291,7 @@ msgstr "Ordenadores con errores"
 msgid "Pending"
 msgstr "Pendiente"
 
-#: src/components/deployment/Timeline.vue:133 src/components/ui/AppMenu.vue:502
+#: src/components/deployment/Timeline.vue:133 src/components/ui/AppMenu.vue:501
 #: src/components/ui/SearchBox.vue:93
 #: src/pages/data/attributes/results/list.vue:89
 #: src/pages/data/computers/index.vue:79
@@ -1226,7 +1299,7 @@ msgstr "Pendiente"
 #: src/pages/data/computers/results/events.vue:347
 #: src/pages/data/computers/results/hardware.vue:294
 #: src/pages/data/computers/results/label.vue:161
-#: src/pages/data/computers/results/list.vue:161
+#: src/pages/data/computers/results/list.vue:162
 #: src/pages/data/computers/results/simulate.vue:455
 #: src/pages/devices/devices/results/list.vue:132
 #: src/pages/release/tags/results/detail.vue:65
@@ -1235,8 +1308,7 @@ msgid "Computers"
 msgstr "Ordenadores"
 
 #: src/components/device/ReplacementInfo.vue:14
-#: src/pages/devices/devices/replacement.vue:45
-#: src/pages/devices/devices/replacement.vue:142
+#: src/pages/devices/devices/replacement.vue:13
 #: src/pages/devices/devices/results/detail.vue:207
 #: src/pages/devices/logical-devices/results/detail.vue:25
 #: src/pages/devices/logical-devices/results/list.vue:77
@@ -1263,41 +1335,31 @@ msgstr "No se han encontrado relaciones"
 msgid "Alerts"
 msgstr "Alertas"
 
-#: src/components/ui/Alerts.vue:168
+#: src/components/ui/Alerts.vue:167
 msgid "Orphan Packages"
 msgstr "Paquetes huérfanos"
 
-#: src/components/ui/Alerts.vue:169
+#: src/components/ui/Alerts.vue:168
 msgid "Unchecked Notifications"
 msgstr "Notificaciones sin comprobar"
 
-#: src/components/ui/Alerts.vue:170 src/pages/Dashboard.vue:213
-#: src/pages/data/faults/index.vue:43
-msgid "Unchecked Faults"
-msgstr "Fallas sin comprobar"
-
-#: src/components/ui/Alerts.vue:171 src/pages/Dashboard.vue:212
-#: src/pages/data/errors/index.vue:43
-msgid "Unchecked Errors"
-msgstr "Errores sin comprobar"
-
-#: src/components/ui/Alerts.vue:178
+#: src/components/ui/Alerts.vue:177
 msgid "Generating Repositories"
 msgstr "Generando repositorios"
 
-#: src/components/ui/Alerts.vue:179
+#: src/components/ui/Alerts.vue:178
 msgid "Active schedule Deployments"
 msgstr "Despliegues con calendario activo"
 
-#: src/components/ui/Alerts.vue:181
+#: src/components/ui/Alerts.vue:180
 msgid "Finished schedule Deployments"
 msgstr "Despliegues con calendario finalizado"
 
-#: src/components/ui/Alerts.vue:186
+#: src/components/ui/Alerts.vue:185
 msgid "Synchronizing Computers Now"
 msgstr "Ordenadores sincronizándose"
 
-#: src/components/ui/Alerts.vue:187
+#: src/components/ui/Alerts.vue:186
 msgid "Delayed Computers"
 msgstr "Ordenadores retrasados"
 
@@ -1329,230 +1391,230 @@ msgstr "Información de la API"
 msgid "migasfree documentation"
 msgstr "documentación de migasfree"
 
-#: src/components/ui/AppMenu.vue:299
+#: src/components/ui/AppMenu.vue:298
 #: src/pages/devices/connections/results/detail.vue:121
 #: src/pages/devices/connections/results/list.vue:57
 #: src/pages/devices/models/results/detail.vue:60
 msgid "Connections"
 msgstr "Conexiones"
 
-#: src/components/ui/AppMenu.vue:305
+#: src/components/ui/AppMenu.vue:304
 #: src/pages/devices/device-types/results/detail.vue:69
 #: src/pages/devices/device-types/results/list.vue:65
 msgid "Device Types"
 msgstr "Tipos de dispositivos"
 
-#: src/components/ui/AppMenu.vue:315
-#: src/pages/devices/drivers/results/detail.vue:164
-#: src/pages/devices/drivers/results/list.vue:123
+#: src/components/ui/AppMenu.vue:314
+#: src/pages/devices/drivers/results/detail.vue:166
+#: src/pages/devices/drivers/results/list.vue:125
 #: src/pages/devices/models/results/detail.vue:82
 msgid "Drivers"
 msgstr "Controladores"
 
-#: src/components/ui/AppMenu.vue:325
+#: src/components/ui/AppMenu.vue:324
 #: src/pages/configuration/attribute-sets/results/detail.vue:167
 #: src/pages/configuration/attribute-sets/results/list.vue:46
 #: src/pages/configuration/domains/results/detail.vue:222
 #: src/pages/configuration/domains/results/list.vue:87
 #: src/pages/configuration/fault-definitions/results/detail.vue:183
 #: src/pages/configuration/fault-definitions/results/list.vue:44
-#: src/pages/configuration/formulas/results/detail.vue:201
+#: src/pages/configuration/formulas/results/detail.vue:150
 #: src/pages/configuration/formulas/results/list.vue:74
 #: src/pages/configuration/groups/results/detail.vue:119
 #: src/pages/configuration/groups/results/list.vue:58
-#: src/pages/configuration/platforms/results/detail.vue:82
+#: src/pages/configuration/platforms/results/detail.vue:50
 #: src/pages/configuration/platforms/results/list.vue:54
-#: src/pages/configuration/projects/results/detail.vue:218
-#: src/pages/configuration/projects/results/list.vue:328
-#: src/pages/configuration/scopes/results/detail.vue:141
+#: src/pages/configuration/projects/results/detail.vue:220
+#: src/pages/configuration/projects/results/list.vue:330
+#: src/pages/configuration/scopes/results/detail.vue:143
 #: src/pages/configuration/scopes/results/list.vue:50
-#: src/pages/configuration/singularities/results/detail.vue:199
+#: src/pages/configuration/singularities/results/detail.vue:148
 #: src/pages/configuration/singularities/results/list.vue:44
 #: src/pages/configuration/stamps/results/detail.vue:140
 #: src/pages/configuration/stamps/results/list.vue:69
-#: src/pages/configuration/user-profiles/results/changePassword.vue:148
-#: src/pages/configuration/user-profiles/results/detail.vue:353
+#: src/pages/configuration/user-profiles/results/changePassword.vue:162
+#: src/pages/configuration/user-profiles/results/detail.vue:380
 #: src/pages/configuration/user-profiles/results/list.vue:98
-#: src/pages/golden-images/configs/results/detail.vue:218
+#: src/pages/golden-images/configs/results/detail.vue:219
 #: src/pages/golden-images/flavours/results/detail.vue:34
 #: src/pages/golden-images/releases/results/detail.vue:34
 msgid "Configuration"
 msgstr "Configuración"
 
-#: src/components/ui/AppMenu.vue:328
-#: src/pages/configuration/platforms/results/detail.vue:86
+#: src/components/ui/AppMenu.vue:327
+#: src/pages/configuration/platforms/results/detail.vue:54
 #: src/pages/configuration/platforms/results/list.vue:50
 msgid "Platforms"
 msgstr "Plataformas"
 
-#: src/components/ui/AppMenu.vue:333
-#: src/pages/configuration/projects/results/detail.vue:222
-#: src/pages/configuration/projects/results/list.vue:324
+#: src/components/ui/AppMenu.vue:332
+#: src/pages/configuration/projects/results/detail.vue:224
+#: src/pages/configuration/projects/results/list.vue:326
 #: src/pages/release/applications/results/detail.vue:142
 msgid "Projects"
 msgstr "Proyectos"
 
-#: src/components/ui/AppMenu.vue:339
-#: src/pages/configuration/formulas/results/detail.vue:205
+#: src/components/ui/AppMenu.vue:338
+#: src/pages/configuration/formulas/results/detail.vue:154
 #: src/pages/configuration/formulas/results/list.vue:70
 msgid "Formulas"
 msgstr "Fórmulas"
 
-#: src/components/ui/AppMenu.vue:344
-#: src/pages/configuration/singularities/results/detail.vue:203
+#: src/components/ui/AppMenu.vue:343
+#: src/pages/configuration/singularities/results/detail.vue:152
 #: src/pages/configuration/singularities/results/list.vue:40
 msgid "Singularities"
 msgstr "Singularidades"
 
-#: src/components/ui/AppMenu.vue:349
+#: src/components/ui/AppMenu.vue:348
 #: src/pages/configuration/stamps/results/detail.vue:144
 #: src/pages/configuration/stamps/results/list.vue:65
 msgid "Stamps"
 msgstr "Categorías de etiquetas"
 
-#: src/components/ui/AppMenu.vue:359
+#: src/components/ui/AppMenu.vue:358
 #: src/pages/configuration/fault-definitions/results/detail.vue:187
 #: src/pages/configuration/fault-definitions/results/list.vue:40
 #: src/pages/data/computers/results/simulate.vue:164
 msgid "Fault Definitions"
 msgstr "Definiciones de fallas"
 
-#: src/components/ui/AppMenu.vue:365
+#: src/components/ui/AppMenu.vue:364
 #: src/pages/configuration/fault-definitions/results/detail.vue:99
 #: src/pages/configuration/fault-definitions/results/detail.vue:106
-#: src/pages/configuration/user-profiles/results/changePassword.vue:152
-#: src/pages/configuration/user-profiles/results/detail.vue:357
+#: src/pages/configuration/user-profiles/results/changePassword.vue:166
+#: src/pages/configuration/user-profiles/results/detail.vue:384
 #: src/pages/configuration/user-profiles/results/list.vue:94
 msgid "User Profiles"
 msgstr "Perfiles de usuario"
 
-#: src/components/ui/AppMenu.vue:370
+#: src/components/ui/AppMenu.vue:369
 #: src/pages/configuration/groups/results/detail.vue:123
 #: src/pages/configuration/groups/results/list.vue:54
-#: src/pages/configuration/user-profiles/results/detail.vue:204
+#: src/pages/configuration/user-profiles/results/detail.vue:229
 msgid "Groups"
 msgstr "Grupos"
 
-#: src/components/ui/AppMenu.vue:380
-#: src/pages/configuration/scopes/results/detail.vue:145
+#: src/components/ui/AppMenu.vue:379
+#: src/pages/configuration/scopes/results/detail.vue:147
 #: src/pages/configuration/scopes/results/list.vue:46
 msgid "Scopes"
 msgstr "Ámbitos"
 
-#: src/components/ui/AppMenu.vue:391
+#: src/components/ui/AppMenu.vue:390
 #: src/pages/devices/manufacturers/results/detail.vue:55
 #: src/pages/devices/manufacturers/results/list.vue:50
 msgid "Manufacturers"
 msgstr "Fabricantes"
 
-#: src/components/ui/AppMenu.vue:396 src/pages/devices/models/index.vue:59
+#: src/components/ui/AppMenu.vue:395 src/pages/devices/models/index.vue:59
 #: src/pages/devices/models/index.vue:116
-#: src/pages/devices/models/results/detail.vue:205
+#: src/pages/devices/models/results/detail.vue:207
 #: src/pages/devices/models/results/list.vue:50
 msgid "Models"
 msgstr "Modelos"
 
-#: src/components/ui/AppMenu.vue:401
+#: src/components/ui/AppMenu.vue:400
 #: src/pages/data/computers/results/hardware.vue:196
 #: src/pages/devices/capabilities/results/detail.vue:69
 #: src/pages/devices/capabilities/results/list.vue:65
 msgid "Capabilities"
 msgstr "Prestaciones"
 
-#: src/components/ui/AppMenu.vue:412
-#: src/pages/devices/devices/replacement.vue:214
+#: src/components/ui/AppMenu.vue:411
+#: src/pages/devices/devices/replacement.vue:78
 msgid "Devices Replacement"
 msgstr "Reemplazo de dispositivos"
 
-#: src/components/ui/AppMenu.vue:420
+#: src/components/ui/AppMenu.vue:419
 #: src/pages/configuration/policies/results/detail.vue:248
 #: src/pages/configuration/policies/results/list.vue:42
 #: src/pages/configuration/schedules/results/detail.vue:163
 #: src/pages/configuration/schedules/results/list.vue:54
-#: src/pages/golden-images/builds/results/detail.vue:115
+#: src/pages/golden-images/builds/results/detail.vue:116
 #: src/pages/golden-images/releases/results/detail.vue:282
 #: src/pages/release/applications/index.vue:109
-#: src/pages/release/applications/results/detail.vue:256
+#: src/pages/release/applications/results/detail.vue:258
 #: src/pages/release/applications/results/list.vue:93
-#: src/pages/release/categories/results/detail.vue:80
+#: src/pages/release/categories/results/detail.vue:50
 #: src/pages/release/categories/results/list.vue:55
 #: src/pages/release/deployments/index.vue:146
-#: src/pages/release/deployments/results/detail.vue:139
-#: src/pages/release/deployments/results/list.vue:166
-#: src/pages/release/package-sets/results/detail.vue:182
-#: src/pages/release/package-sets/results/list.vue:102
+#: src/pages/release/deployments/results/detail.vue:141
+#: src/pages/release/deployments/results/list.vue:168
+#: src/pages/release/package-sets/results/detail.vue:184
+#: src/pages/release/package-sets/results/list.vue:104
 #: src/pages/release/packages/index.vue:57
-#: src/pages/release/packages/results/detail.vue:178
-#: src/pages/release/packages/results/information.vue:86
-#: src/pages/release/packages/results/list.vue:85
+#: src/pages/release/packages/results/detail.vue:180
+#: src/pages/release/packages/results/information.vue:87
+#: src/pages/release/packages/results/list.vue:87
 #: src/pages/release/stores/index.vue:57
-#: src/pages/release/stores/results/detail.vue:111
-#: src/pages/release/stores/results/list.vue:64
+#: src/pages/release/stores/results/detail.vue:112
+#: src/pages/release/stores/results/list.vue:65
 msgid "Release"
 msgstr "Liberación"
 
-#: src/components/ui/AppMenu.vue:423 src/components/ui/SearchBox.vue:111
+#: src/components/ui/AppMenu.vue:422 src/components/ui/SearchBox.vue:111
 #: src/pages/data/computers/results/simulate.vue:172
 #: src/pages/release/deployments/index.vue:115
-#: src/pages/release/deployments/results/detail.vue:143
-#: src/pages/release/deployments/results/list.vue:162
+#: src/pages/release/deployments/results/detail.vue:145
+#: src/pages/release/deployments/results/list.vue:164
 msgid "Deployments"
 msgstr "Despliegues"
 
-#: src/components/ui/AppMenu.vue:428
+#: src/components/ui/AppMenu.vue:427
 #: src/pages/configuration/schedules/results/detail.vue:167
 #: src/pages/configuration/schedules/results/list.vue:50
 msgid "Schedules"
 msgstr "Calendarios"
 
-#: src/components/ui/AppMenu.vue:434 src/pages/release/stores/index.vue:44
-#: src/pages/release/stores/results/detail.vue:115
-#: src/pages/release/stores/results/list.vue:60
+#: src/components/ui/AppMenu.vue:433 src/pages/release/stores/index.vue:44
+#: src/pages/release/stores/results/detail.vue:116
+#: src/pages/release/stores/results/list.vue:61
 msgid "Stores"
 msgstr "Almacenes"
 
-#: src/components/ui/AppMenu.vue:439 src/components/ui/SearchBox.vue:117
+#: src/components/ui/AppMenu.vue:438 src/components/ui/SearchBox.vue:117
 #: src/pages/release/package-sets/results/detail.vue:90
 #: src/pages/release/packages/index.vue:44
-#: src/pages/release/packages/results/detail.vue:182
-#: src/pages/release/packages/results/information.vue:90
-#: src/pages/release/packages/results/list.vue:81
+#: src/pages/release/packages/results/detail.vue:184
+#: src/pages/release/packages/results/information.vue:91
+#: src/pages/release/packages/results/list.vue:83
 msgid "Packages"
 msgstr "Paquetes"
 
-#: src/components/ui/AppMenu.vue:444
-#: src/pages/release/package-sets/results/detail.vue:186
-#: src/pages/release/package-sets/results/list.vue:98
+#: src/components/ui/AppMenu.vue:443
+#: src/pages/release/package-sets/results/detail.vue:188
+#: src/pages/release/package-sets/results/list.vue:100
 msgid "Package Sets"
 msgstr "Conjuntos de paquetes"
 
-#: src/components/ui/AppMenu.vue:450 src/components/ui/SearchBox.vue:123
+#: src/components/ui/AppMenu.vue:449 src/components/ui/SearchBox.vue:123
 #: src/pages/configuration/policies/results/detail.vue:138
 #: src/pages/release/applications/index.vue:97
 #: src/pages/release/applications/index.vue:173
-#: src/pages/release/applications/results/detail.vue:260
+#: src/pages/release/applications/results/detail.vue:262
 #: src/pages/release/applications/results/list.vue:89
 msgid "Applications"
 msgstr "Aplicaciones"
 
-#: src/components/ui/AppMenu.vue:455
-#: src/pages/release/categories/results/detail.vue:84
+#: src/components/ui/AppMenu.vue:454
+#: src/pages/release/categories/results/detail.vue:54
 #: src/pages/release/categories/results/list.vue:51
 msgid "Application Categories"
 msgstr "Categorías de aplicaciones"
 
-#: src/components/ui/AppMenu.vue:460
+#: src/components/ui/AppMenu.vue:459
 #: src/pages/configuration/policies/results/detail.vue:252
 #: src/pages/configuration/policies/results/list.vue:38
 msgid "Policies"
 msgstr "Políticas"
 
-#: src/components/ui/AppMenu.vue:470
+#: src/components/ui/AppMenu.vue:469
 #: src/pages/golden-images/builds/index.vue:147
-#: src/pages/golden-images/builds/results/detail.vue:399
+#: src/pages/golden-images/builds/results/detail.vue:401
 #: src/pages/golden-images/builds/results/list.vue:265
 #: src/pages/golden-images/configs/index.vue:58
-#: src/pages/golden-images/configs/results/detail.vue:253
+#: src/pages/golden-images/configs/results/detail.vue:254
 #: src/pages/golden-images/configs/results/list.vue:82
 #: src/pages/golden-images/flavours/index.vue:58
 #: src/pages/golden-images/flavours/results/detail.vue:304
@@ -1562,16 +1624,16 @@ msgstr "Políticas"
 msgid "Golden Images"
 msgstr "Imágenes Maestras"
 
-#: src/components/ui/AppMenu.vue:473
+#: src/components/ui/AppMenu.vue:472
 #: src/pages/data/computers/results/hardware.vue:224
 #: src/pages/golden-images/configs/index.vue:45
-#: src/pages/golden-images/configs/results/detail.vue:257
+#: src/pages/golden-images/configs/results/detail.vue:258
 #: src/pages/golden-images/configs/results/list.vue:78
 #: src/pages/golden-images/configs/results/list.vue:79
 msgid "Configurations"
 msgstr "Configuraciones"
 
-#: src/components/ui/AppMenu.vue:478
+#: src/components/ui/AppMenu.vue:477
 #: src/pages/golden-images/flavours/index.vue:45
 #: src/pages/golden-images/flavours/results/detail.vue:308
 #: src/pages/golden-images/flavours/results/list.vue:96
@@ -1579,48 +1641,48 @@ msgstr "Configuraciones"
 msgid "Flavours"
 msgstr "Sabores"
 
-#: src/components/ui/AppMenu.vue:483
+#: src/components/ui/AppMenu.vue:482
 #: src/pages/golden-images/releases/results/detail.vue:387
 #: src/pages/golden-images/releases/results/list.vue:64
 #: src/pages/golden-images/releases/results/list.vue:65
 msgid "Releases"
 msgstr "Liberaciones"
 
-#: src/components/ui/AppMenu.vue:489
+#: src/components/ui/AppMenu.vue:488
 #: src/pages/golden-images/builds/index.vue:134
-#: src/pages/golden-images/builds/results/detail.vue:403
+#: src/pages/golden-images/builds/results/detail.vue:405
 #: src/pages/golden-images/builds/results/list.vue:261
 #: src/pages/golden-images/builds/results/list.vue:262
 msgid "Builds"
 msgstr "Compilaciones"
 
-#: src/components/ui/AppMenu.vue:499 src/pages/data/attributes/index.vue:51
+#: src/components/ui/AppMenu.vue:498 src/pages/data/attributes/index.vue:51
 #: src/pages/data/attributes/results/detail.vue:176
 #: src/pages/data/attributes/results/list.vue:55
 #: src/pages/data/computers/index.vue:91
-#: src/pages/data/computers/replacement.vue:235
+#: src/pages/data/computers/replacement.vue:94
 #: src/pages/data/computers/results/detail.vue:320
 #: src/pages/data/computers/results/events.vue:343
 #: src/pages/data/computers/results/hardware.vue:290
 #: src/pages/data/computers/results/label.vue:157
-#: src/pages/data/computers/results/list.vue:165
+#: src/pages/data/computers/results/list.vue:166
 #: src/pages/data/computers/results/simulate.vue:451
 #: src/pages/data/computers/softwareCompare.vue:166
 #: src/pages/data/errors/index.vue:84
 #: src/pages/data/errors/results/detail.vue:140
-#: src/pages/data/errors/results/list.vue:44 src/pages/data/faults/index.vue:84
+#: src/pages/data/errors/results/list.vue:45 src/pages/data/faults/index.vue:84
 #: src/pages/data/faults/results/detail.vue:155
-#: src/pages/data/faults/results/list.vue:53
-#: src/pages/data/messages/results/list.vue:81
+#: src/pages/data/faults/results/list.vue:55
+#: src/pages/data/messages/results/list.vue:82
 #: src/pages/data/migrations/index.vue:74
-#: src/pages/data/migrations/results/list.vue:40
+#: src/pages/data/migrations/results/list.vue:41
 #: src/pages/data/notifications/index.vue:51
 #: src/pages/data/notifications/results/list.vue:34
 #: src/pages/data/packages-history/index.vue:51
 #: src/pages/data/packages-history/results/list.vue:78
 #: src/pages/data/status-logs/index.vue:63
 #: src/pages/data/status-logs/results/list.vue:52
-#: src/pages/data/syncs/index.vue:74 src/pages/data/syncs/results/list.vue:76
+#: src/pages/data/syncs/index.vue:74 src/pages/data/syncs/results/list.vue:77
 #: src/pages/data/users/results/detail.vue:72
 #: src/pages/data/users/results/list.vue:36 src/pages/release/tags/index.vue:57
 #: src/pages/release/tags/results/detail.vue:219
@@ -1628,30 +1690,30 @@ msgstr "Compilaciones"
 msgid "Data"
 msgstr "Datos"
 
-#: src/components/ui/AppMenu.vue:507
-#: src/pages/data/computers/replacement.vue:225
+#: src/components/ui/AppMenu.vue:506
+#: src/pages/data/computers/replacement.vue:84
 msgid "Computers Replacement"
 msgstr "Reemplazo de ordenadores"
 
-#: src/components/ui/AppMenu.vue:517
+#: src/components/ui/AppMenu.vue:516
 #: src/pages/data/packages-history/index.vue:39
 #: src/pages/data/packages-history/results/list.vue:74
 msgid "Packages History"
 msgstr "Histórico de paquetes"
 
-#: src/components/ui/AppMenu.vue:522 src/pages/data/users/results/detail.vue:76
+#: src/components/ui/AppMenu.vue:521 src/pages/data/users/results/detail.vue:76
 #: src/pages/data/users/results/list.vue:32
 msgid "Users"
 msgstr "Usuarios"
 
-#: src/components/ui/AppMenu.vue:539
+#: src/components/ui/AppMenu.vue:538
 #: src/pages/data/computers/results/events.vue:73
 #: src/pages/data/computers/results/events.vue:381
 #: src/pages/data/syncs/index.vue:62
 msgid "Synchronizations"
 msgstr "Sincronizaciones"
 
-#: src/components/ui/AppMenu.vue:554
+#: src/components/ui/AppMenu.vue:553
 #: src/pages/data/computers/results/events.vue:116
 #: src/pages/data/computers/results/events.vue:552
 #: src/pages/data/status-logs/index.vue:51
@@ -1659,23 +1721,60 @@ msgstr "Sincronizaciones"
 msgid "Status Logs"
 msgstr "Registros de estado"
 
-#: src/components/ui/AppMenu.vue:559
+#: src/components/ui/AppMenu.vue:558
 #: src/pages/data/computers/results/events.vue:130
 #: src/pages/data/computers/results/events.vue:528
 #: src/pages/data/migrations/index.vue:62
-#: src/pages/data/migrations/results/list.vue:36
+#: src/pages/data/migrations/results/list.vue:37
 msgid "Migrations"
 msgstr "Migraciones"
 
-#: src/components/ui/AppMenu.vue:565
-#: src/pages/data/messages/results/list.vue:77
+#: src/components/ui/AppMenu.vue:566
+#: src/pages/data/messages/results/list.vue:78
 msgid "Messages"
 msgstr "Mensajes"
 
-#: src/components/ui/AppMenu.vue:570 src/pages/data/notifications/index.vue:39
+#: src/components/ui/AppMenu.vue:573 src/pages/data/notifications/index.vue:39
 #: src/pages/data/notifications/results/list.vue:30
 msgid "Notifications"
 msgstr "Notificaciones"
+
+#: src/components/ui/CodeSection.vue:3
+#: src/pages/configuration/fault-definitions/results/detail.vue:52
+msgid "Code"
+msgstr "Código"
+
+#: src/components/ui/CodeSection.vue:9
+#: src/pages/configuration/fault-definitions/results/detail.vue:58
+#: src/pages/configuration/fault-definitions/results/list.vue:73
+#: src/pages/configuration/formulas/results/list.vue:121
+msgid "Language"
+msgstr "Lenguaje"
+
+#: src/components/ui/CodeSection.vue:31
+msgid ""
+"This code will execute in the client computer, and it must put in the "
+"standard output the value of the attribute correspondent to this property."
+msgstr ""
+"Este código se ejecutará en el ordenador cliente, y debe mostrar en la "
+"salida estándar el valor del atributo correspondiente a esta propiedad."
+
+#: src/components/ui/CodeSection.vue:38
+msgid ""
+"The format of this value is 'name~description', where 'description' is "
+"optional."
+msgstr ""
+"El formato de este valor es 'nombre~descripción', donde 'descripción' es "
+"opcional.El formato de este valor es 'nombre~descripción', donde "
+"'descripción' es opcional."
+
+#: src/components/ui/CodeSection.vue:45
+msgid "Example of code:"
+msgstr "Ejemplo de código:"
+
+#: src/components/ui/CodeSection.vue:53
+msgid "# Create an attribute with the name of computer from bash"
+msgstr "# Crear un atributo con el nombre del equipo desde bash"
 
 #: src/components/ui/CopyProjectDialog.vue:34
 msgid "Source Project"
@@ -1708,18 +1807,18 @@ msgstr "Omitido (ya existía en el destino): %{names}"
 
 #: src/components/ui/CopyProjectDialog.vue:414
 msgid "All selected items already existed in the destination project."
-msgstr ""
+msgstr "Todos los elementos seleccionados ya existían en el proyecto de destino."
 "Todos los elementos seleccionados ya existían en el proyecto de destino."
 
 #: src/components/ui/CopyProjectDialog.vue:423
 msgid "Failed to copy %{count} items. Errors: %{errors}"
 msgstr "No se pudieron copiar %{count} elementos. Errores: %{errors}"
 
-#: src/components/ui/DateRangeInput.vue:28 src/composables/dataGrid/index.js:66
+#: src/components/ui/DateRangeInput.vue:27 src/composables/dataGrid/index.js:66
 msgid "Clear"
 msgstr "Limpiar"
 
-#: src/components/ui/DateRangeInput.vue:63
+#: src/components/ui/DateRangeInput.vue:62
 msgid "Select range"
 msgstr "Seleccionar rango"
 
@@ -1742,7 +1841,7 @@ msgstr[1] "%{ count } elementos"
 
 #: src/components/ui/Header.vue:30 src/components/ui/Header.vue:33
 #: src/components/ui/ItemDetail.vue:33 src/components/ui/ItemDetail.vue:37
-#: src/composables/detail.js:101 src/composables/detail.js:118
+#: src/composables/detail.js:103 src/composables/detail.js:120
 msgid "Add"
 msgstr "Añadir"
 
@@ -1769,11 +1868,25 @@ msgstr[0] "%{ number } línea detectada"
 msgstr[1] "%{ number } líneas detectadas"
 
 #: src/components/ui/RemoveDialog.vue:54
-#: src/composables/dataGrid/dataOperations.js:67
+#: src/composables/dataGrid/dataOperations.js:71
 #: src/pages/golden-images/builds/results/list.vue:141
 #: src/pages/golden-images/releases/results/detail.vue:292
 msgid "Are you sure you want to remove this item?"
 msgstr "¿Está seguro que quiere borrar este elemento?"
+
+#: src/components/ui/ReplacementView.vue:91
+#: src/components/ui/ReplacementView.vue:99
+msgid "Replace"
+msgstr "Reemplazar"
+
+#: src/components/ui/ReplacementView.vue:99
+msgid "Working..."
+msgstr "Trabajando..."
+
+#: src/components/ui/ReplacementView.vue:114
+#: src/pages/data/computers/softwareCompare.vue:62
+msgid "Target"
+msgstr "Destino"
 
 #: src/components/ui/SelectAttributes.vue:64
 msgid "Paste"
@@ -1813,7 +1926,7 @@ msgstr "Exportar elementos seleccionados"
 msgid "Delete selected items"
 msgstr "Eliminar elementos seleccionados"
 
-#: src/components/ui/TableFiltersPanel.vue:6
+#: src/components/ui/TableFiltersPanel.vue:5
 msgid "More Filters"
 msgstr "Más filtros"
 
@@ -1833,72 +1946,72 @@ msgstr "Por arquitectura"
 msgid "By Serial Number"
 msgstr "Por número de serie"
 
-#: src/components/ui/TableFiltersPanel.vue:80
+#: src/components/ui/TableFiltersPanel.vue:81
 msgid "By MAC Address"
 msgstr "Por dirección MAC"
 
-#: src/components/ui/TableFiltersPanel.vue:100
+#: src/components/ui/TableFiltersPanel.vue:102
 msgid "By UUID"
 msgstr "Por UUID"
 
-#: src/components/ui/TableFiltersPanel.vue:120
+#: src/components/ui/TableFiltersPanel.vue:123
 msgid "By Software Inventory"
 msgstr "Por inventario de software"
 
-#: src/components/ui/TableFiltersPanel.vue:134
+#: src/components/ui/TableFiltersPanel.vue:135
 msgid "By Status"
 msgstr "Por estado"
 
-#: src/components/ui/TableFiltersPanel.vue:148
+#: src/components/ui/TableFiltersPanel.vue:150
 msgid "By Machine"
 msgstr "Por máquina"
 
-#: src/components/ui/TableFiltersPanel.vue:162
+#: src/components/ui/TableFiltersPanel.vue:165
 msgid "By Assignment"
 msgstr "Por asignación"
 
-#: src/components/ui/TableFiltersPanel.vue:175
+#: src/components/ui/TableFiltersPanel.vue:178
 msgid "By Start Date (range)"
 msgstr "Por fecha de inicio (rango)"
 
-#: src/components/ui/TableFiltersPanel.vue:190
+#: src/components/ui/TableFiltersPanel.vue:196
 msgid "By End Date (range)"
 msgstr "Por fecha de finalización (rango)"
 
-#: src/components/ui/TableFiltersPanel.vue:191
+#: src/components/ui/TableFiltersPanel.vue:197
 msgid "By Subscribed Date (range)"
 msgstr "Por fecha de alta (rango)"
 
-#: src/components/ui/TableFiltersPanel.vue:204
+#: src/components/ui/TableFiltersPanel.vue:213
 msgid "By Schedule"
 msgstr "Por calendario"
 
-#: src/components/ui/TableFiltersPanel.vue:216
+#: src/components/ui/TableFiltersPanel.vue:225
 msgid "By Model"
 msgstr "Por modelo"
 
-#: src/components/ui/TableFiltersPanel.vue:229
+#: src/components/ui/TableFiltersPanel.vue:238
 msgid "By Install Date (range)"
 msgstr "Por fecha de instalación (rango)"
 
-#: src/components/ui/TableFiltersPanel.vue:242
+#: src/components/ui/TableFiltersPanel.vue:254
 msgid "By Uninstall Date (range)"
 msgstr "Por fecha de desinstalación (rango)"
 
-#: src/components/ui/TableFiltersPanel.vue:254
+#: src/components/ui/TableFiltersPanel.vue:269
 msgid "By Uninstall Date"
 msgstr "Por fecha de desinstalación"
 
-#: src/components/ui/TableFiltersPanel.vue:269
+#: src/components/ui/TableFiltersPanel.vue:282
 msgid "By Last Sync Date (range)"
 msgstr "Por fecha fin de sincronización (rango)"
 
-#: src/components/ui/TableFiltersPanel.vue:281
+#: src/components/ui/TableFiltersPanel.vue:297
 msgid "By last sync date"
 msgstr "Por fecha fin de sincronización"
 
-#: src/components/ui/TableFiltersPanel.vue:293
-#: src/components/ui/TableFiltersPanel.vue:315
+#: src/components/ui/TableFiltersPanel.vue:309
+#: src/components/ui/TableFiltersPanel.vue:332
 msgid "Reset all filters"
 msgstr "Eliminar todos los filtros"
 
@@ -1906,22 +2019,22 @@ msgstr "Eliminar todos los filtros"
 msgid "Results per page"
 msgstr "Resultados por página"
 
-#: src/components/ui/TablePagination.vue:129 src/composables/detail.js:83
+#: src/components/ui/TablePagination.vue:129 src/composables/detail.js:85
 #: src/composables/listConfig.js:53
 #: src/pages/data/computers/results/events.vue:352
 #: src/pages/data/computers/results/hardware.vue:299
 #: src/pages/data/computers/results/label.vue:166
 #: src/pages/data/computers/results/simulate.vue:460
-#: src/pages/golden-images/builds/results/detail.vue:408
-#: src/pages/release/packages/results/information.vue:95
+#: src/pages/golden-images/builds/results/detail.vue:410
+#: src/pages/release/packages/results/information.vue:96
 msgid "Results"
 msgstr "Resultados"
 
-#: src/components/ui/TableResults.vue:53 src/composables/chart/options.js:19
+#: src/components/ui/TableResults.vue:54 src/composables/chart/options.js:19
 msgid "Loading data..."
 msgstr "Cargando datos..."
 
-#: src/components/ui/TableResults.vue:185
+#: src/components/ui/TableResults.vue:186
 msgid "There are no results"
 msgstr "No hay resultados"
 
@@ -1978,15 +2091,15 @@ msgstr "Claro"
 msgid "Dark"
 msgstr "Oscuro"
 
-#: src/components/ui/ToggleThemeMode.vue:92
+#: src/components/ui/ToggleThemeMode.vue:93
 msgid "Theme: Light"
 msgstr "Tema: Claro"
 
-#: src/components/ui/ToggleThemeMode.vue:93
+#: src/components/ui/ToggleThemeMode.vue:94
 msgid "Theme: Dark"
 msgstr "Tema: Oscuro"
 
-#: src/components/ui/ToggleThemeMode.vue:94
+#: src/components/ui/ToggleThemeMode.vue:95
 msgid "Theme: System"
 msgstr "Tema: Sistema"
 
@@ -1997,10 +2110,10 @@ msgstr "Menú de cuenta de usuario"
 #: src/components/ui/UserAccount.vue:29
 #: src/pages/configuration/scopes/results/detail.vue:57
 #: src/pages/data/computers/results/events.vue:409
-#: src/pages/data/computers/results/list.vue:203
+#: src/pages/data/computers/results/list.vue:204
 #: src/pages/data/computers/results/simulate.vue:96
-#: src/pages/data/messages/results/list.vue:124
-#: src/pages/data/syncs/results/list.vue:94
+#: src/pages/data/messages/results/list.vue:125
+#: src/pages/data/syncs/results/list.vue:95
 #: src/pages/data/users/results/detail.vue:53 src/pages/Login.vue:48
 #: src/pages/Login.vue:49
 msgid "User"
@@ -2015,7 +2128,7 @@ msgid "Organization"
 msgstr "Organización"
 
 #: src/components/ui/UserAccount.vue:73
-#: src/pages/configuration/user-profiles/results/detail.vue:263
+#: src/pages/configuration/user-profiles/results/detail.vue:288
 msgid "Preferences"
 msgstr "Preferencias"
 
@@ -2033,8 +2146,8 @@ msgid "Change Scope"
 msgstr "Cambiar ámbito"
 
 #: src/components/ui/UserAccount.vue:144
-#: src/pages/configuration/user-profiles/results/changePassword.vue:93
-#: src/pages/configuration/user-profiles/results/changePassword.vue:131
+#: src/pages/configuration/user-profiles/results/changePassword.vue:107
+#: src/pages/configuration/user-profiles/results/changePassword.vue:145
 #: src/pages/configuration/user-profiles/results/detail.vue:35
 #: src/pages/configuration/user-profiles/results/detail.vue:44
 #: src/pages/configuration/user-profiles/results/list.vue:24
@@ -2045,8 +2158,8 @@ msgstr "Cambiar contraseña"
 msgid "Logout"
 msgstr "Terminar sesión"
 
-#: src/components/ui/UserAccount.vue:194 src/components/ui/UserAccount.vue:198
-#: src/components/ui/UserAccount.vue:268 src/components/ui/UserAccount.vue:279
+#: src/components/ui/UserAccount.vue:193 src/components/ui/UserAccount.vue:197
+#: src/components/ui/UserAccount.vue:266 src/components/ui/UserAccount.vue:277
 #: src/composables/dataGrid/filters.js:7
 #: src/composables/dataGrid/tableHandlers.js:154
 #: src/pages/configuration/attribute-sets/results/list.vue:66
@@ -2057,9 +2170,9 @@ msgstr "Terminar sesión"
 #: src/pages/configuration/formulas/results/list.vue:125
 #: src/pages/configuration/policies/results/list.vue:62
 #: src/pages/configuration/policies/results/list.vue:75
-#: src/pages/configuration/projects/results/list.vue:353
-#: src/pages/configuration/projects/results/list.vue:362
-#: src/pages/configuration/projects/results/list.vue:371
+#: src/pages/configuration/projects/results/list.vue:355
+#: src/pages/configuration/projects/results/list.vue:364
+#: src/pages/configuration/projects/results/list.vue:373
 #: src/pages/configuration/singularities/results/list.vue:64
 #: src/pages/configuration/singularities/results/list.vue:77
 #: src/pages/configuration/stamps/results/list.vue:98
@@ -2067,49 +2180,49 @@ msgstr "Terminar sesión"
 #: src/pages/configuration/user-profiles/results/list.vue:136
 #: src/pages/data/attributes/results/list.vue:84
 #: src/pages/data/attributes/results/list.vue:95
-#: src/pages/data/computers/results/list.vue:194
-#: src/pages/data/errors/results/list.vue:87
-#: src/pages/data/errors/results/list.vue:96
-#: src/pages/data/faults/results/list.vue:96
-#: src/pages/data/faults/results/list.vue:105
-#: src/pages/data/faults/results/list.vue:122
-#: src/pages/data/messages/results/list.vue:115
-#: src/pages/data/migrations/results/list.vue:79
+#: src/pages/data/computers/results/list.vue:195
+#: src/pages/data/errors/results/list.vue:88
+#: src/pages/data/errors/results/list.vue:97
+#: src/pages/data/faults/results/list.vue:98
+#: src/pages/data/faults/results/list.vue:107
+#: src/pages/data/faults/results/list.vue:124
+#: src/pages/data/messages/results/list.vue:116
+#: src/pages/data/migrations/results/list.vue:80
 #: src/pages/data/notifications/results/list.vue:48
 #: src/pages/data/packages-history/results/list.vue:127
 #: src/pages/data/status-logs/results/list.vue:88
-#: src/pages/data/syncs/results/list.vue:98
-#: src/pages/data/syncs/results/list.vue:132
-#: src/pages/data/syncs/results/list.vue:141
+#: src/pages/data/syncs/results/list.vue:99
+#: src/pages/data/syncs/results/list.vue:133
+#: src/pages/data/syncs/results/list.vue:142
 #: src/pages/devices/connections/results/list.vue:86
 #: src/pages/devices/devices/results/list.vue:99
 #: src/pages/devices/devices/results/list.vue:113
 #: src/pages/devices/devices/results/list.vue:127
-#: src/pages/devices/drivers/results/list.vue:152
-#: src/pages/devices/drivers/results/list.vue:166
-#: src/pages/devices/drivers/results/list.vue:180
+#: src/pages/devices/drivers/results/list.vue:154
+#: src/pages/devices/drivers/results/list.vue:168
+#: src/pages/devices/drivers/results/list.vue:182
 #: src/pages/devices/logical-devices/results/list.vue:96
 #: src/pages/devices/models/results/list.vue:79
 #: src/pages/devices/models/results/list.vue:92
 #: src/pages/release/applications/results/list.vue:113
 #: src/pages/release/applications/results/list.vue:126
 #: src/pages/release/applications/results/list.vue:139
-#: src/pages/release/deployments/results/list.vue:190
-#: src/pages/release/deployments/results/list.vue:203
-#: src/pages/release/deployments/results/list.vue:212
-#: src/pages/release/deployments/results/list.vue:225
-#: src/pages/release/deployments/results/list.vue:246
-#: src/pages/release/package-sets/results/list.vue:126
-#: src/pages/release/package-sets/results/list.vue:140
-#: src/pages/release/packages/results/list.vue:109
-#: src/pages/release/packages/results/list.vue:123
-#: src/pages/release/stores/results/list.vue:84
-#: src/pages/release/tags/results/list.vue:92 src/stores/auth.js:18
-#: src/stores/auth.js:26 src/stores/auth.js:211 src/stores/auth.js:226
+#: src/pages/release/deployments/results/list.vue:192
+#: src/pages/release/deployments/results/list.vue:205
+#: src/pages/release/deployments/results/list.vue:214
+#: src/pages/release/deployments/results/list.vue:227
+#: src/pages/release/deployments/results/list.vue:248
+#: src/pages/release/package-sets/results/list.vue:128
+#: src/pages/release/package-sets/results/list.vue:142
+#: src/pages/release/packages/results/list.vue:111
+#: src/pages/release/packages/results/list.vue:125
+#: src/pages/release/stores/results/list.vue:85
+#: src/pages/release/tags/results/list.vue:92 src/stores/auth.js:19
+#: src/stores/auth.js:27 src/stores/auth.js:207 src/stores/auth.js:222
 msgid "All"
 msgstr "Todos"
 
-#: src/components/ui/UserAccount.vue:238
+#: src/components/ui/UserAccount.vue:236
 msgid "Preferences changed!"
 msgstr "¡Las preferencias han cambiado!"
 
@@ -2125,21 +2238,21 @@ msgstr "Función de devolución de llamada inválida"
 msgid "This browser does not implement clipboard reading"
 msgstr "Este navegador no implementa la lectura del portapapeles"
 
-#: src/composables/dataGrid/dataOperations.js:58
+#: src/composables/dataGrid/dataOperations.js:62
 #: src/pages/golden-images/builds/results/list.vue:155
 #: src/pages/golden-images/releases/results/detail.vue:306
 msgid "Item deleted!"
 msgstr "¡Elemento borrado!"
 
-#: src/composables/dataGrid/dataOperations.js:72
+#: src/composables/dataGrid/dataOperations.js:76
 msgid "Are you sure you want to remove all these items?"
 msgstr "¿Está seguro que quiere borrar todos estos elementos?"
 
-#: src/composables/dataGrid/dataOperations.js:161
+#: src/composables/dataGrid/dataOperations.js:168
 msgid "Changed item check value!"
 msgstr "¡Cambiado el valor de comprobado!"
 
-#: src/composables/dataGrid/dataOperations.js:187
+#: src/composables/dataGrid/dataOperations.js:191
 msgid "Changed item enable value!"
 msgstr "¡Cambiado el valor de habilitado!"
 
@@ -2384,55 +2497,55 @@ msgstr "días"
 msgid "Time"
 msgstr "Hora"
 
-#: src/composables/detail.js:155
+#: src/composables/detail.js:158
 msgid "Data has been changed!"
 msgstr "¡Los datos han sido cambiados!"
 
-#: src/composables/detail.js:156
-#: src/pages/configuration/projects/results/detail.vue:355
-#: src/pages/configuration/projects/results/detail.vue:380
+#: src/composables/detail.js:159
+#: src/pages/configuration/projects/results/detail.vue:361
+#: src/pages/configuration/projects/results/detail.vue:386
 msgid "Data has been added!"
 msgstr "¡Los datos han sido añadidos!"
 
-#: src/composables/element.js:257
+#: src/composables/element.js:262
 msgid "Available"
 msgstr "Disponible"
 
-#: src/composables/element.js:258
+#: src/composables/element.js:263
 msgid "In repair"
 msgstr "En reparación"
 
-#: src/composables/element.js:259
+#: src/composables/element.js:264
 msgid "Reserved"
 msgstr "Reservado"
 
-#: src/composables/element.js:261
+#: src/composables/element.js:266
 msgid "Unsubscribed"
 msgstr "De baja"
 
-#: src/composables/element.js:262
-#: src/pages/golden-images/builds/results/detail.vue:650
+#: src/composables/element.js:267
+#: src/pages/golden-images/builds/results/detail.vue:659
 #: src/pages/golden-images/builds/results/list.vue:250
 #: src/pages/golden-images/releases/results/detail.vue:538
 msgid "Queued"
 msgstr "En cola"
 
-#: src/composables/element.js:263
-#: src/pages/golden-images/builds/results/detail.vue:651
+#: src/composables/element.js:268
+#: src/pages/golden-images/builds/results/detail.vue:660
 #: src/pages/golden-images/builds/results/list.vue:251
 #: src/pages/golden-images/releases/results/detail.vue:539
 msgid "Running"
 msgstr "En ejecución"
 
-#: src/composables/element.js:264 src/pages/golden-images/builds/index.vue:66
-#: src/pages/golden-images/builds/results/detail.vue:653
+#: src/composables/element.js:269 src/pages/golden-images/builds/index.vue:66
+#: src/pages/golden-images/builds/results/detail.vue:662
 #: src/pages/golden-images/builds/results/list.vue:252
 #: src/pages/golden-images/releases/results/detail.vue:540
 msgid "Completed"
 msgstr "Completado"
 
-#: src/composables/element.js:265
-#: src/pages/golden-images/builds/results/detail.vue:654
+#: src/composables/element.js:270
+#: src/pages/golden-images/builds/results/detail.vue:663
 #: src/pages/golden-images/builds/results/list.vue:253
 #: src/pages/golden-images/builds/results/list.vue:254
 #: src/pages/golden-images/releases/results/detail.vue:541
@@ -2444,21 +2557,21 @@ msgstr "Fallido"
 #: src/pages/configuration/attribute-sets/results/detail.vue:162
 #: src/pages/configuration/domains/results/detail.vue:217
 #: src/pages/configuration/fault-definitions/results/detail.vue:178
-#: src/pages/configuration/formulas/results/detail.vue:196
+#: src/pages/configuration/formulas/results/detail.vue:145
 #: src/pages/configuration/groups/results/detail.vue:114
-#: src/pages/configuration/platforms/results/detail.vue:77
+#: src/pages/configuration/platforms/results/detail.vue:45
 #: src/pages/configuration/policies/results/detail.vue:243
-#: src/pages/configuration/projects/results/detail.vue:213
+#: src/pages/configuration/projects/results/detail.vue:215
 #: src/pages/configuration/schedules/results/detail.vue:158
-#: src/pages/configuration/scopes/results/detail.vue:136
-#: src/pages/configuration/singularities/results/detail.vue:194
+#: src/pages/configuration/scopes/results/detail.vue:138
+#: src/pages/configuration/singularities/results/detail.vue:143
 #: src/pages/configuration/stamps/results/detail.vue:135
-#: src/pages/configuration/user-profiles/results/changePassword.vue:143
-#: src/pages/configuration/user-profiles/results/detail.vue:348
-#: src/pages/Dashboard.vue:201 src/pages/data/attributes/index.vue:46
+#: src/pages/configuration/user-profiles/results/changePassword.vue:157
+#: src/pages/configuration/user-profiles/results/detail.vue:375
+#: src/pages/Dashboard.vue:33 src/pages/data/attributes/index.vue:46
 #: src/pages/data/attributes/results/detail.vue:171
 #: src/pages/data/computers/index.vue:86
-#: src/pages/data/computers/replacement.vue:230
+#: src/pages/data/computers/replacement.vue:89
 #: src/pages/data/computers/results/detail.vue:315
 #: src/pages/data/computers/results/events.vue:338
 #: src/pages/data/computers/results/hardware.vue:285
@@ -2478,31 +2591,31 @@ msgstr "Fallido"
 #: src/pages/devices/connections/results/detail.vue:112
 #: src/pages/devices/device-types/results/detail.vue:60
 #: src/pages/devices/devices/index.vue:70
-#: src/pages/devices/devices/replacement.vue:219
-#: src/pages/devices/devices/results/detail.vue:227
-#: src/pages/devices/drivers/results/detail.vue:155
+#: src/pages/devices/devices/replacement.vue:83
+#: src/pages/devices/devices/results/detail.vue:232
+#: src/pages/devices/drivers/results/detail.vue:157
 #: src/pages/devices/logical-devices/results/detail.vue:130
 #: src/pages/devices/manufacturers/results/detail.vue:46
 #: src/pages/devices/models/index.vue:67
-#: src/pages/devices/models/results/detail.vue:196
+#: src/pages/devices/models/results/detail.vue:198
 #: src/pages/golden-images/builds/index.vue:142
-#: src/pages/golden-images/builds/results/detail.vue:394
+#: src/pages/golden-images/builds/results/detail.vue:396
 #: src/pages/golden-images/configs/index.vue:53
-#: src/pages/golden-images/configs/results/detail.vue:248
+#: src/pages/golden-images/configs/results/detail.vue:249
 #: src/pages/golden-images/flavours/index.vue:53
 #: src/pages/golden-images/flavours/results/detail.vue:299
 #: src/pages/golden-images/releases/results/detail.vue:378
 #: src/pages/release/applications/index.vue:104
-#: src/pages/release/applications/results/detail.vue:251
-#: src/pages/release/categories/results/detail.vue:75
+#: src/pages/release/applications/results/detail.vue:253
+#: src/pages/release/categories/results/detail.vue:45
 #: src/pages/release/deployments/index.vue:141
-#: src/pages/release/deployments/results/detail.vue:134
-#: src/pages/release/package-sets/results/detail.vue:177
+#: src/pages/release/deployments/results/detail.vue:136
+#: src/pages/release/package-sets/results/detail.vue:179
 #: src/pages/release/packages/index.vue:52
-#: src/pages/release/packages/results/detail.vue:173
-#: src/pages/release/packages/results/information.vue:81
+#: src/pages/release/packages/results/detail.vue:175
+#: src/pages/release/packages/results/information.vue:82
 #: src/pages/release/stores/index.vue:52
-#: src/pages/release/stores/results/detail.vue:106
+#: src/pages/release/stores/results/detail.vue:107
 #: src/pages/release/tags/index.vue:52
 #: src/pages/release/tags/results/detail.vue:214
 msgid "Dashboard"
@@ -2516,35 +2629,35 @@ msgstr "Menú"
 msgid "Toggle Menu"
 msgstr "Alternar menú"
 
-#: src/layouts/MainLayout.vue:76 src/pages/Login.vue:99 src/pages/Login.vue:104
-#: src/pages/Login.vue:221
+#: src/layouts/MainLayout.vue:77 src/pages/Login.vue:99 src/pages/Login.vue:104
+#: src/pages/Login.vue:220
 msgid "Log In"
 msgstr "Iniciar sesión"
 
-#: src/layouts/MainLayout.vue:123
+#: src/layouts/MainLayout.vue:124
 msgid "You have established a domain or a scope in the preferences"
 msgstr "Tienes establecido un dominio o un ámbito en las preferencias"
 
-#: src/layouts/MainLayout.vue:140
+#: src/layouts/MainLayout.vue:141
 #: src/pages/configuration/domains/results/detail.vue:194
 #: src/pages/configuration/scopes/results/detail.vue:43
 #: src/pages/configuration/scopes/results/list.vue:70
-#: src/pages/configuration/user-profiles/results/detail.vue:271
-#: src/pages/release/deployments/results/list.vue:199
+#: src/pages/configuration/user-profiles/results/detail.vue:296
+#: src/pages/release/deployments/results/list.vue:201
 msgid "Domain"
 msgstr "Dominio"
 
-#: src/layouts/MainLayout.vue:154
-#: src/pages/configuration/scopes/results/detail.vue:116
-#: src/pages/configuration/user-profiles/results/detail.vue:283
+#: src/layouts/MainLayout.vue:155
+#: src/pages/configuration/scopes/results/detail.vue:118
+#: src/pages/configuration/user-profiles/results/detail.vue:308
 msgid "Scope"
 msgstr "Ámbito"
 
-#: src/layouts/MainLayout.vue:175
+#: src/layouts/MainLayout.vue:176
 msgid "Scroll to top"
 msgstr "Desplazar arriba"
 
-#: src/layouts/MainLayout.vue:191
+#: src/layouts/MainLayout.vue:192
 msgid "Scroll to bottom"
 msgstr "Desplazar abajo"
 
@@ -2558,12 +2671,12 @@ msgstr "Desplazar abajo"
 #: src/pages/data/computers/results/events.vue:467
 #: src/pages/data/computers/results/hardware.vue:333
 #: src/pages/data/errors/results/detail.vue:85
-#: src/pages/data/errors/results/list.vue:105
+#: src/pages/data/errors/results/list.vue:106
 #: src/pages/golden-images/flavours/results/detail.vue:84
 #: src/pages/golden-images/releases/results/list.vue:94
 #: src/pages/release/applications/results/detail.vue:122
 #: src/pages/release/package-sets/results/detail.vue:122
-#: src/pages/release/package-sets/results/list.vue:145
+#: src/pages/release/package-sets/results/list.vue:147
 #: src/pages/release/tags/results/detail.vue:56
 #: src/pages/release/tags/results/list.vue:79
 msgid "Description"
@@ -2632,7 +2745,7 @@ msgstr "Lista de Conjuntos de atributos"
 #: src/pages/configuration/groups/results/list.vue:69
 #: src/pages/configuration/platforms/results/list.vue:65
 #: src/pages/configuration/policies/results/list.vue:53
-#: src/pages/configuration/projects/results/list.vue:339
+#: src/pages/configuration/projects/results/list.vue:341
 #: src/pages/configuration/schedules/results/list.vue:65
 #: src/pages/configuration/scopes/results/list.vue:61
 #: src/pages/configuration/scopes/results/list.vue:80
@@ -2644,27 +2757,27 @@ msgstr "Lista de Conjuntos de atributos"
 #: src/pages/configuration/user-profiles/results/list.vue:127
 #: src/pages/data/attributes/results/list.vue:66
 #: src/pages/data/attributes/results/list.vue:75
-#: src/pages/data/computers/results/list.vue:176
-#: src/pages/data/computers/results/list.vue:208
-#: src/pages/data/computers/results/list.vue:226
-#: src/pages/data/errors/results/list.vue:74
-#: src/pages/data/errors/results/list.vue:109
-#: src/pages/data/faults/results/list.vue:83
-#: src/pages/data/faults/results/list.vue:131
-#: src/pages/data/migrations/results/list.vue:66
+#: src/pages/data/computers/results/list.vue:177
+#: src/pages/data/computers/results/list.vue:209
+#: src/pages/data/computers/results/list.vue:227
+#: src/pages/data/errors/results/list.vue:75
+#: src/pages/data/errors/results/list.vue:110
+#: src/pages/data/faults/results/list.vue:85
+#: src/pages/data/faults/results/list.vue:133
+#: src/pages/data/migrations/results/list.vue:67
 #: src/pages/data/notifications/results/list.vue:61
 #: src/pages/data/packages-history/results/list.vue:100
 #: src/pages/data/packages-history/results/list.vue:113
 #: src/pages/data/status-logs/results/list.vue:78
-#: src/pages/data/syncs/results/list.vue:119
-#: src/pages/data/syncs/results/list.vue:154
+#: src/pages/data/syncs/results/list.vue:120
+#: src/pages/data/syncs/results/list.vue:155
 #: src/pages/data/users/results/list.vue:46
 #: src/pages/data/users/results/list.vue:55
 #: src/pages/devices/capabilities/results/list.vue:80
 #: src/pages/devices/connections/results/list.vue:72
 #: src/pages/devices/device-types/results/list.vue:80
 #: src/pages/devices/devices/results/list.vue:81
-#: src/pages/devices/drivers/results/list.vue:138
+#: src/pages/devices/drivers/results/list.vue:140
 #: src/pages/devices/logical-devices/results/list.vue:82
 #: src/pages/devices/manufacturers/results/list.vue:65
 #: src/pages/devices/models/results/list.vue:65
@@ -2672,10 +2785,10 @@ msgstr "Lista de Conjuntos de atributos"
 #: src/pages/golden-images/releases/results/list.vue:79
 #: src/pages/release/applications/results/list.vue:104
 #: src/pages/release/categories/results/list.vue:66
-#: src/pages/release/deployments/results/list.vue:177
-#: src/pages/release/package-sets/results/list.vue:113
-#: src/pages/release/packages/results/list.vue:96
-#: src/pages/release/stores/results/list.vue:75
+#: src/pages/release/deployments/results/list.vue:179
+#: src/pages/release/package-sets/results/list.vue:115
+#: src/pages/release/packages/results/list.vue:98
+#: src/pages/release/stores/results/list.vue:76
 #: src/pages/release/tags/results/list.vue:74
 #: src/pages/release/tags/results/list.vue:83
 #: src/pages/release/tags/results/list.vue:103
@@ -2691,7 +2804,7 @@ msgstr "Filtrar"
 #: src/pages/configuration/user-profiles/results/list.vue:132
 #: src/pages/data/computers/results/hardware.vue:95
 #: src/pages/golden-images/flavours/results/list.vue:126
-#: src/pages/release/deployments/results/list.vue:221
+#: src/pages/release/deployments/results/list.vue:223
 msgid "Enabled"
 msgstr "Habilitado"
 
@@ -2700,16 +2813,16 @@ msgstr "Habilitado"
 #: src/pages/configuration/formulas/results/list.vue:106
 #: src/pages/configuration/policies/results/list.vue:65
 #: src/pages/configuration/policies/results/list.vue:78
-#: src/pages/configuration/projects/results/list.vue:374
+#: src/pages/configuration/projects/results/list.vue:376
 #: src/pages/configuration/singularities/results/list.vue:67
 #: src/pages/configuration/stamps/results/list.vue:101
 #: src/pages/configuration/user-profiles/results/list.vue:139
 #: src/pages/data/computers/results/simulate.vue:396
-#: src/pages/data/errors/results/list.vue:99
-#: src/pages/data/faults/results/list.vue:108
+#: src/pages/data/errors/results/list.vue:100
+#: src/pages/data/faults/results/list.vue:110
 #: src/pages/data/notifications/results/list.vue:51
-#: src/pages/data/syncs/results/list.vue:144
-#: src/pages/release/deployments/results/list.vue:228
+#: src/pages/data/syncs/results/list.vue:145
+#: src/pages/release/deployments/results/list.vue:230
 msgid "Yes"
 msgstr "Sí"
 
@@ -2718,23 +2831,23 @@ msgstr "Sí"
 #: src/pages/configuration/formulas/results/list.vue:107
 #: src/pages/configuration/policies/results/list.vue:66
 #: src/pages/configuration/policies/results/list.vue:79
-#: src/pages/configuration/projects/results/list.vue:375
+#: src/pages/configuration/projects/results/list.vue:377
 #: src/pages/configuration/singularities/results/list.vue:68
 #: src/pages/configuration/stamps/results/list.vue:102
 #: src/pages/configuration/user-profiles/results/list.vue:140
 #: src/pages/data/computers/results/simulate.vue:397
-#: src/pages/data/errors/results/list.vue:100
-#: src/pages/data/faults/results/list.vue:109
+#: src/pages/data/errors/results/list.vue:101
+#: src/pages/data/faults/results/list.vue:111
 #: src/pages/data/notifications/results/list.vue:52
-#: src/pages/data/syncs/results/list.vue:145
-#: src/pages/release/deployments/results/list.vue:229
+#: src/pages/data/syncs/results/list.vue:146
+#: src/pages/release/deployments/results/list.vue:231
 msgid "No"
 msgstr "No"
 
 #: src/pages/configuration/domains/results/detail.vue:31
 #: src/pages/configuration/domains/results/list.vue:25
 #: src/pages/configuration/user-profiles/results/detail.vue:29
-#: src/pages/configuration/user-profiles/results/detail.vue:287
+#: src/pages/configuration/user-profiles/results/detail.vue:312
 #: src/pages/configuration/user-profiles/results/list.vue:40
 msgid "Add Scope"
 msgstr "Añadir ámbito"
@@ -2774,24 +2887,10 @@ msgstr "Administradores del dominio"
 msgid "Domains List"
 msgstr "Lista de Dominios"
 
-#: src/pages/configuration/fault-definitions/results/detail.vue:52
-#: src/pages/configuration/formulas/results/detail.vue:101
-#: src/pages/configuration/singularities/results/detail.vue:90
-msgid "Code"
-msgstr "Código"
-
-#: src/pages/configuration/fault-definitions/results/detail.vue:58
-#: src/pages/configuration/fault-definitions/results/list.vue:73
-#: src/pages/configuration/formulas/results/detail.vue:107
-#: src/pages/configuration/formulas/results/list.vue:121
-#: src/pages/configuration/singularities/results/detail.vue:96
-msgid "Language"
-msgstr "Lenguaje"
-
 #: src/pages/configuration/fault-definitions/results/detail.vue:153
 #: src/pages/data/computers/results/events.vue:513
 #: src/pages/data/faults/results/detail.vue:52
-#: src/pages/data/faults/results/list.vue:118
+#: src/pages/data/faults/results/list.vue:120
 msgid "Fault Definition"
 msgstr "Definición de falla"
 
@@ -2824,36 +2923,7 @@ msgstr "Usa, como máximo, %{n} caracteres"
 msgid "Kind"
 msgstr "Clase"
 
-#: src/pages/configuration/formulas/results/detail.vue:124
-#: src/pages/configuration/singularities/results/detail.vue:113
-msgid ""
-"This code will execute in the client computer, and it must put in the "
-"standard output the value of the attribute correspondent to this property."
-msgstr ""
-"Este código se ejecutará en el ordenador cliente, y debe mostrar en la "
-"salida estándar el valor del atributo correspondiente a esta propiedad."
-
-#: src/pages/configuration/formulas/results/detail.vue:131
-#: src/pages/configuration/singularities/results/detail.vue:120
-msgid ""
-"The format of this value is 'name~description', where 'description' is "
-"optional."
-msgstr ""
-"El formato de este valor es 'nombre~descripción', donde 'descripción' es "
-"opcional.El formato de este valor es 'nombre~descripción', donde "
-"'descripción' es opcional."
-
-#: src/pages/configuration/formulas/results/detail.vue:138
-#: src/pages/configuration/singularities/results/detail.vue:127
-msgid "Example of code:"
-msgstr "Ejemplo de código:"
-
-#: src/pages/configuration/formulas/results/detail.vue:146
-#: src/pages/configuration/singularities/results/detail.vue:135
-msgid "# Create an attribute with the name of computer from bash"
-msgstr "# Crear un atributo con el nombre del equipo desde bash"
-
-#: src/pages/configuration/formulas/results/detail.vue:181
+#: src/pages/configuration/formulas/results/detail.vue:130
 #: src/pages/configuration/singularities/results/detail.vue:45
 #: src/pages/configuration/singularities/results/list.vue:73
 #: src/pages/data/attributes/results/detail.vue:27
@@ -2883,7 +2953,7 @@ msgstr "Listado de plataformas"
 
 #: src/pages/configuration/policies/results/detail.vue:43
 msgid "If you uncheck this field, the policy is disabled for all computers."
-msgstr ""
+msgstr "Si desmarcas esta casilla, la política se desactiva para todos los ordenadores."
 "Si desmarcas esta casilla, la política se deshabilitará para todos los "
 "ordenadores."
 
@@ -2974,17 +3044,17 @@ msgstr "¿Auto registrar ordenadores?"
 
 #: src/pages/configuration/projects/results/detail.vue:148
 #: src/pages/configuration/projects/results/detail.vue:149
-#: src/pages/configuration/projects/results/list.vue:358
+#: src/pages/configuration/projects/results/list.vue:360
 msgid "Package Management System"
 msgstr "Sistema de gestión de paquetes"
 
 #: src/pages/configuration/projects/results/detail.vue:165
 #: src/pages/configuration/projects/results/detail.vue:166
-#: src/pages/release/packages/results/detail.vue:256
+#: src/pages/release/packages/results/detail.vue:258
 msgid "Architecture"
 msgstr "Arquitectura"
 
-#: src/pages/configuration/projects/results/detail.vue:392
+#: src/pages/configuration/projects/results/detail.vue:398
 msgid "Project successfully exported to local template!"
 msgstr "¡Proyecto exportado a plantilla local con éxito!"
 
@@ -3016,23 +3086,23 @@ msgstr "No hay plantillas disponibles para este origen"
 msgid "Project Name"
 msgstr "Nombre del proyecto"
 
-#: src/pages/configuration/projects/results/list.vue:236
+#: src/pages/configuration/projects/results/list.vue:238
 msgid "Local Catalog"
 msgstr "Catálogo Local"
 
-#: src/pages/configuration/projects/results/list.vue:241
+#: src/pages/configuration/projects/results/list.vue:243
 msgid "Remote Catalog"
 msgstr "Catálogo Remoto"
 
-#: src/pages/configuration/projects/results/list.vue:305
+#: src/pages/configuration/projects/results/list.vue:307
 msgid "Project created from template successfully!"
 msgstr "¡Proyecto creado desde plantilla con éxito!"
 
-#: src/pages/configuration/projects/results/list.vue:325
+#: src/pages/configuration/projects/results/list.vue:327
 msgid "Projects List"
 msgstr "Lista de proyectos"
 
-#: src/pages/configuration/projects/results/list.vue:367
+#: src/pages/configuration/projects/results/list.vue:369
 msgid "Auto register computers"
 msgstr "Auto registrar ordenadores"
 
@@ -3067,7 +3137,7 @@ msgid "Scopes List"
 msgstr "Lista de Ámbitos"
 
 #: src/pages/configuration/scopes/results/list.vue:75
-#: src/pages/configuration/user-profiles/results/detail.vue:321
+#: src/pages/configuration/user-profiles/results/detail.vue:348
 msgid "User Profile"
 msgstr "Perfil de usuario/a"
 
@@ -3075,7 +3145,7 @@ msgstr "Perfil de usuario/a"
 msgid "Add Formula"
 msgstr "Añadir fórmula"
 
-#: src/pages/configuration/singularities/results/detail.vue:173
+#: src/pages/configuration/singularities/results/detail.vue:122
 msgid "Singularity"
 msgstr "Singularidad"
 
@@ -3102,31 +3172,35 @@ msgstr "Lista de Categorías de etiquetas"
 msgid "Current Password"
 msgstr "Contraseña actual"
 
-#: src/pages/configuration/user-profiles/results/changePassword.vue:50
-msgid "New Password"
-msgstr "Nueva contraseña"
-
-#: src/pages/configuration/user-profiles/results/changePassword.vue:61
-#: src/pages/configuration/user-profiles/results/changePassword.vue:83
+#: src/pages/configuration/user-profiles/results/changePassword.vue:38
+#: src/pages/configuration/user-profiles/results/changePassword.vue:42
+#: src/pages/configuration/user-profiles/results/changePassword.vue:66
+#: src/pages/configuration/user-profiles/results/changePassword.vue:70
+#: src/pages/configuration/user-profiles/results/changePassword.vue:92
+#: src/pages/configuration/user-profiles/results/changePassword.vue:96
 msgid "Show / hide password"
 msgstr "Mostrar / ocultar contraseña"
 
-#: src/pages/configuration/user-profiles/results/changePassword.vue:72
+#: src/pages/configuration/user-profiles/results/changePassword.vue:55
+msgid "New Password"
+msgstr "Nueva contraseña"
+
+#: src/pages/configuration/user-profiles/results/changePassword.vue:81
 msgid "Password Confirmation"
 msgstr "Confirmación de la contraseña"
 
-#: src/pages/configuration/user-profiles/results/changePassword.vue:190
 #: src/pages/configuration/user-profiles/results/changePassword.vue:204
-#: src/pages/configuration/user-profiles/results/changePassword.vue:215
+#: src/pages/configuration/user-profiles/results/changePassword.vue:217
+#: src/pages/configuration/user-profiles/results/changePassword.vue:228
 #: src/pages/Login.vue:75
 msgid "Please use minimum %{n} characters"
 msgstr "Usa, como mínimo, %{n} caracteres"
 
-#: src/pages/configuration/user-profiles/results/changePassword.vue:195
+#: src/pages/configuration/user-profiles/results/changePassword.vue:208
 msgid "The passwords are different"
 msgstr "Las contraseñas son diferentes"
 
-#: src/pages/configuration/user-profiles/results/changePassword.vue:257
+#: src/pages/configuration/user-profiles/results/changePassword.vue:270
 msgid "Password changed!"
 msgstr "¡Contraseña cambiada!"
 
@@ -3138,33 +3212,49 @@ msgstr "Sólo letras, dígitos y @/./+/-/_"
 msgid "Email"
 msgstr "Correo electrónico"
 
-#: src/pages/configuration/user-profiles/results/detail.vue:87
+#: src/pages/configuration/user-profiles/results/detail.vue:89
 #: src/pages/configuration/user-profiles/results/list.vue:114
 msgid "First Name"
 msgstr "Nombre"
 
-#: src/pages/configuration/user-profiles/results/detail.vue:94
+#: src/pages/configuration/user-profiles/results/detail.vue:96
 #: src/pages/configuration/user-profiles/results/list.vue:123
 msgid "Last Name"
 msgstr "Apellidos"
 
-#: src/pages/configuration/user-profiles/results/detail.vue:103
+#: src/pages/configuration/user-profiles/results/detail.vue:105
 msgid "Joined Date"
 msgstr "Fecha de entrada"
 
-#: src/pages/configuration/user-profiles/results/detail.vue:112
+#: src/pages/configuration/user-profiles/results/detail.vue:114
 msgid "Last Login"
 msgstr "Última entrada"
 
-#: src/pages/configuration/user-profiles/results/detail.vue:122
+#: src/pages/configuration/user-profiles/results/detail.vue:124
 msgid "Token"
 msgstr "Token"
 
-#: src/pages/configuration/user-profiles/results/detail.vue:145
+#: src/pages/configuration/user-profiles/results/detail.vue:140
+msgid "Hide token"
+msgstr "Ocultar token"
+
+#: src/pages/configuration/user-profiles/results/detail.vue:140
+msgid "Show token"
+msgstr "Mostrar token"
+
+#: src/pages/configuration/user-profiles/results/detail.vue:146
+msgid "Hide"
+msgstr "Ocultar"
+
+#: src/pages/configuration/user-profiles/results/detail.vue:146
+msgid "Show"
+msgstr "Mostrar"
+
+#: src/pages/configuration/user-profiles/results/detail.vue:170
 msgid "Authorizations"
 msgstr "Autorizaciones"
 
-#: src/pages/configuration/user-profiles/results/detail.vue:157
+#: src/pages/configuration/user-profiles/results/detail.vue:182
 msgid ""
 "Indicates whether the user should be treated as active. Uncheck this option "
 "instead of deleting the account."
@@ -3172,11 +3262,11 @@ msgstr ""
 "Indica si el usuario debe ser tratado como activo. Desmarca esta opción en "
 "lugar de borrar la cuenta."
 
-#: src/pages/configuration/user-profiles/results/detail.vue:170
+#: src/pages/configuration/user-profiles/results/detail.vue:195
 msgid "Is Super User?"
 msgstr "¿Es superusuario?"
 
-#: src/pages/configuration/user-profiles/results/detail.vue:174
+#: src/pages/configuration/user-profiles/results/detail.vue:199
 msgid ""
 "Indicates that this user has all permissions without explicitly assigning "
 "them."
@@ -3184,31 +3274,31 @@ msgstr ""
 "Indica que este usuario tiene todos los permisos sin asignárselos "
 "explícitamente."
 
-#: src/pages/configuration/user-profiles/results/detail.vue:187
+#: src/pages/configuration/user-profiles/results/detail.vue:212
 msgid "Is Staff?"
 msgstr "¿Es del personal?"
 
-#: src/pages/configuration/user-profiles/results/detail.vue:191
+#: src/pages/configuration/user-profiles/results/detail.vue:216
 msgid "Indicates whether the user can enter this administration site."
 msgstr "Indica si el usuario puede entrar en este sitio de administración."
 
-#: src/pages/configuration/user-profiles/results/detail.vue:209
+#: src/pages/configuration/user-profiles/results/detail.vue:234
 msgid "Add Group"
 msgstr "Añadir grupo"
 
-#: src/pages/configuration/user-profiles/results/detail.vue:232
+#: src/pages/configuration/user-profiles/results/detail.vue:257
 msgid "User Permissions"
 msgstr "Permisos de usuario/a"
 
-#: src/pages/configuration/user-profiles/results/detail.vue:369
+#: src/pages/configuration/user-profiles/results/detail.vue:396
 msgid "Invalid email"
 msgstr "Correo electrónico inválido"
 
-#: src/pages/configuration/user-profiles/results/detail.vue:449
+#: src/pages/configuration/user-profiles/results/detail.vue:479
 msgid "Confirm"
 msgstr "Confirmar"
 
-#: src/pages/configuration/user-profiles/results/detail.vue:450
+#: src/pages/configuration/user-profiles/results/detail.vue:480
 msgid "Would you like to update token?"
 msgstr "¿Desea actualizar el token?"
 
@@ -3219,34 +3309,6 @@ msgstr "Lista de Perfiles de usuario"
 #: src/pages/configuration/user-profiles/results/list.vue:149
 msgid "Domain Preference"
 msgstr "Preferencia de dominio"
-
-#: src/pages/Dashboard.vue:53
-msgid "History of events in the last %{ number } hours"
-msgstr "Histórico de sucesos en las últimas %{ number } horas"
-
-#: src/pages/Dashboard.vue:83
-msgid "Last Hours"
-msgstr "Últimas horas"
-
-#: src/pages/Dashboard.vue:87
-msgid "Must be positive"
-msgstr "Debe ser positivo"
-
-#: src/pages/Dashboard.vue:89
-msgid "Max 720 hours (30 days)"
-msgstr "Máximo 720 horas (30 días)"
-
-#: src/pages/Dashboard.vue:211 src/pages/data/computers/index.vue:30
-msgid "Productive Computers"
-msgstr "Ordenadores productivos"
-
-#: src/pages/Dashboard.vue:214
-msgid "Synchronized single computers / day"
-msgstr "Ordenadores únicos sincronizados / día"
-
-#: src/pages/Dashboard.vue:216
-msgid "Synchronized single computers / month"
-msgstr "Ordenadores únicos sincronizados / mes"
 
 #: src/pages/data/attributes/index.vue:12
 msgid "Attributes / Formula"
@@ -3277,35 +3339,18 @@ msgstr "Nuevos ordenadores / mes"
 msgid "Physical computers entering the system per year"
 msgstr "Ordenadores físicos que entran al sistema por año"
 
-#: src/pages/data/computers/replacement.vue:15
+#: src/pages/data/computers/replacement.vue:8
 msgid "This procedure changes status, tags and devices between two computers."
-msgstr ""
+msgstr "Este procedimiento intercambia el estado, las etiquetas y los dispositivos entre dos ordenadores."
 "Este procedimiento intercambia el estado, las etiquetas y los dispositivos "
 "entre dos ordenadores."
 
-#: src/pages/data/computers/replacement.vue:91
-#: src/pages/data/computers/replacement.vue:193
+#: src/pages/data/computers/replacement.vue:14
 msgid "No computer selected"
 msgstr "Ningún ordenador seleccionado"
 
-#: src/pages/data/computers/replacement.vue:124
-#: src/pages/devices/devices/replacement.vue:119
-msgid "Working..."
-msgstr "Trabajando..."
-
-#: src/pages/data/computers/replacement.vue:124
-#: src/pages/devices/devices/replacement.vue:119
-msgid "Replace"
-msgstr "Reemplazar"
-
-#: src/pages/data/computers/replacement.vue:139
-#: src/pages/data/computers/softwareCompare.vue:62
-#: src/pages/devices/devices/replacement.vue:134
-msgid "Target"
-msgstr "Destino"
-
-#: src/pages/data/computers/replacement.vue:305
-#: src/pages/devices/devices/replacement.vue:277
+#: src/pages/data/computers/replacement.vue:164
+#: src/pages/devices/devices/replacement.vue:141
 msgid "Replacement done!"
 msgstr "¡Reemplazo realizado!"
 
@@ -3353,31 +3398,31 @@ msgid "Change event type"
 msgstr "Cambiar tipo de suceso"
 
 #: src/pages/data/computers/results/events.vue:399
-#: src/pages/data/syncs/results/list.vue:86
+#: src/pages/data/syncs/results/list.vue:87
 msgid "End Date"
 msgstr "Fecha de finalización"
 
 #: src/pages/data/computers/results/events.vue:425
-#: src/pages/data/syncs/results/list.vue:137
+#: src/pages/data/syncs/results/list.vue:138
 msgid "PMS Status Ok"
 msgstr "Estado del PMS"
 
 #: src/pages/data/computers/results/events.vue:431
-#: src/pages/data/syncs/results/list.vue:150
+#: src/pages/data/syncs/results/list.vue:151
 msgid "Consumer"
 msgstr "Consumidor"
 
 #: src/pages/data/computers/results/events.vue:461
 #: src/pages/data/computers/results/events.vue:503
-#: src/pages/data/errors/results/list.vue:92
-#: src/pages/data/faults/results/list.vue:101
+#: src/pages/data/errors/results/list.vue:93
+#: src/pages/data/faults/results/list.vue:103
 #: src/pages/data/notifications/results/list.vue:44
 msgid "Checked"
 msgstr "Comprobado"
 
 #: src/pages/data/computers/results/events.vue:519
 #: src/pages/data/faults/results/detail.vue:100
-#: src/pages/data/faults/results/list.vue:127
+#: src/pages/data/faults/results/list.vue:129
 msgid "Result"
 msgstr "Resultado"
 
@@ -3404,12 +3449,12 @@ msgid "Vendor"
 msgstr "Vendedor"
 
 #: src/pages/data/computers/results/hardware.vue:110
-#: src/pages/data/computers/results/list.vue:221
+#: src/pages/data/computers/results/list.vue:222
 msgid "Product"
 msgstr "Producto"
 
 #: src/pages/data/computers/results/hardware.vue:115
-#: src/pages/release/packages/results/detail.vue:252
+#: src/pages/release/packages/results/detail.vue:254
 msgid "Version"
 msgstr "Versión"
 
@@ -3468,11 +3513,11 @@ msgstr "UUID"
 msgid "Label size optimized for 80x50mm thermal printers."
 msgstr "Tamaño de la etiqueta optimizado para impresoras térmicas de 80x50mm."
 
-#: src/pages/data/computers/results/list.vue:162
+#: src/pages/data/computers/results/list.vue:163
 msgid "Computers List"
 msgstr "Lista de Ordenadores"
 
-#: src/pages/data/computers/results/list.vue:213
+#: src/pages/data/computers/results/list.vue:214
 msgid "Sync end Date"
 msgstr "Fecha fin de sincronización"
 
@@ -3534,13 +3579,13 @@ msgid "Checked?"
 msgstr "¿Comprobado?"
 
 #: src/pages/data/errors/results/detail.vue:43
-#: src/pages/data/errors/results/list.vue:54
+#: src/pages/data/errors/results/list.vue:55
 #: src/pages/data/faults/results/detail.vue:43
-#: src/pages/data/faults/results/list.vue:63
+#: src/pages/data/faults/results/list.vue:65
 msgid "Synchronization"
 msgstr "Sincronización"
 
-#: src/pages/data/errors/results/list.vue:41
+#: src/pages/data/errors/results/list.vue:42
 msgid "Errors List"
 msgstr "Lista de Errores"
 
@@ -3560,7 +3605,7 @@ msgstr "Fallas / Definiciones de fallas"
 msgid "Fault"
 msgstr "Falla"
 
-#: src/pages/data/faults/results/list.vue:50
+#: src/pages/data/faults/results/list.vue:52
 msgid "Faults List"
 msgstr "Lista de Fallas"
 
@@ -3576,11 +3621,11 @@ msgstr "Refrescar lista automáticamente"
 msgid "Refresh in %{n}s"
 msgstr "Refrescar en %{n}s"
 
-#: src/pages/data/messages/results/list.vue:78
+#: src/pages/data/messages/results/list.vue:79
 msgid "Messages List"
 msgstr "Lista de Mensajes"
 
-#: src/pages/data/messages/results/list.vue:128
+#: src/pages/data/messages/results/list.vue:129
 #: src/pages/data/notifications/results/list.vue:57
 msgid "Message"
 msgstr "Mensaje"
@@ -3597,7 +3642,7 @@ msgstr "Migraciones / Día"
 msgid "Migrations / Project"
 msgstr "Migraciones / Proyecto"
 
-#: src/pages/data/migrations/results/list.vue:37
+#: src/pages/data/migrations/results/list.vue:38
 msgid "Migrations List"
 msgstr "Lista de Migraciones"
 
@@ -3618,8 +3663,8 @@ msgid "Packages History List"
 msgstr "Lista de Histórico de paquetes"
 
 #: src/pages/data/packages-history/results/list.vue:109
-#: src/pages/release/packages/results/detail.vue:156
-#: src/pages/release/packages/results/list.vue:91
+#: src/pages/release/packages/results/detail.vue:158
+#: src/pages/release/packages/results/list.vue:93
 msgid "Package"
 msgstr "Paquete"
 
@@ -3663,11 +3708,11 @@ msgstr "Aceptar"
 msgid "Incorrect"
 msgstr "Incorrecto"
 
-#: src/pages/data/syncs/results/list.vue:72
+#: src/pages/data/syncs/results/list.vue:73
 msgid "Syncs"
 msgstr "Sincronizaciones"
 
-#: src/pages/data/syncs/results/list.vue:73
+#: src/pages/data/syncs/results/list.vue:74
 msgid "Syncs List"
 msgstr "Lista de Sincronizaciones"
 
@@ -3688,7 +3733,7 @@ msgstr "Añadir dispositivo lógico"
 #: src/pages/devices/capabilities/results/detail.vue:50
 #: src/pages/devices/devices/results/detail.vue:143
 #: src/pages/devices/drivers/results/detail.vue:82
-#: src/pages/devices/drivers/results/list.vue:175
+#: src/pages/devices/drivers/results/list.vue:177
 #: src/pages/devices/logical-devices/results/detail.vue:58
 #: src/pages/devices/logical-devices/results/list.vue:91
 #: src/pages/devices/models/results/detail.vue:116
@@ -3760,14 +3805,13 @@ msgstr "Dispositivos / Modelo"
 msgid "Devices / Manufacturer"
 msgstr "Dispositivos / Fabricante"
 
-#: src/pages/devices/devices/replacement.vue:15
+#: src/pages/devices/devices/replacement.vue:8
 msgid "This procedure switches assigned computers between two devices."
-msgstr ""
+msgstr "Este procedimiento intercambia los ordenadores asignados entre dos dispositivos."
 "Este procedimiento intercambia los ordenadores asignados entre dos "
 "dispositivos."
 
-#: src/pages/devices/devices/replacement.vue:86
-#: src/pages/devices/devices/replacement.vue:183
+#: src/pages/devices/devices/replacement.vue:14
 msgid "No device selected"
 msgstr "Ningún dispositivo seleccionado"
 
@@ -3779,8 +3823,8 @@ msgstr "Disponible para los atributos"
 #: src/pages/devices/devices/results/detail.vue:46
 #: src/pages/devices/devices/results/list.vue:94
 #: src/pages/devices/drivers/results/detail.vue:33
-#: src/pages/devices/drivers/results/list.vue:147
-#: src/pages/devices/models/results/detail.vue:173
+#: src/pages/devices/drivers/results/list.vue:149
+#: src/pages/devices/models/results/detail.vue:175
 msgid "Model"
 msgstr "Modelo"
 
@@ -3814,8 +3858,8 @@ msgstr "Fabricante"
 msgid "Add Capability"
 msgstr "Añadir prestación"
 
-#: src/pages/devices/drivers/results/detail.vue:130
-#: src/pages/devices/drivers/results/list.vue:133
+#: src/pages/devices/drivers/results/detail.vue:132
+#: src/pages/devices/drivers/results/list.vue:135
 msgid "Driver"
 msgstr "Controlador"
 
@@ -3831,11 +3875,11 @@ msgstr "Copiar controladores al proyecto"
 msgid "Drivers to Copy"
 msgstr "Controladores para copiar"
 
-#: src/pages/devices/drivers/results/list.vue:74
+#: src/pages/devices/drivers/results/list.vue:76
 msgid "Unnamed"
 msgstr "Sin nombre"
 
-#: src/pages/devices/drivers/results/list.vue:124
+#: src/pages/devices/drivers/results/list.vue:126
 msgid "Drivers List"
 msgstr "Lista de Controladores"
 
@@ -3932,15 +3976,15 @@ msgid "Builds / Status"
 msgstr "Compilaciones / Estado"
 
 #: src/pages/golden-images/builds/results/detail.vue:6
-#: src/pages/golden-images/builds/results/detail.vue:430
 #: src/pages/golden-images/builds/results/detail.vue:432
+#: src/pages/golden-images/builds/results/detail.vue:434
 #: src/pages/golden-images/builds/results/list.vue:271
 #: src/pages/golden-images/releases/results/detail.vue:398
 msgid "Build"
 msgstr "Compilación"
 
 #: src/pages/golden-images/builds/results/detail.vue:27
-#: src/pages/golden-images/builds/results/detail.vue:369
+#: src/pages/golden-images/builds/results/detail.vue:371
 #: src/pages/golden-images/builds/results/list.vue:82
 #: src/pages/golden-images/builds/results/list.vue:173
 #: src/pages/golden-images/releases/results/detail.vue:156
@@ -3949,7 +3993,7 @@ msgid "Publish"
 msgstr "Publicar"
 
 #: src/pages/golden-images/builds/results/detail.vue:36
-#: src/pages/golden-images/builds/results/detail.vue:369
+#: src/pages/golden-images/builds/results/detail.vue:371
 #: src/pages/golden-images/builds/results/list.vue:94
 #: src/pages/golden-images/builds/results/list.vue:173
 #: src/pages/golden-images/releases/results/detail.vue:170
@@ -3957,109 +4001,109 @@ msgstr "Publicar"
 msgid "Unpublish"
 msgstr "Despublicar"
 
-#: src/pages/golden-images/builds/results/detail.vue:47
+#: src/pages/golden-images/builds/results/detail.vue:48
 #: src/pages/golden-images/builds/results/list.vue:59
 msgid "Download Image"
 msgstr "Descargar Imagen"
 
-#: src/pages/golden-images/builds/results/detail.vue:50
+#: src/pages/golden-images/builds/results/detail.vue:51
 #: src/pages/golden-images/builds/results/list.vue:70
 msgid "Download Logs"
 msgstr "Descargar Registros (Logs)"
 
-#: src/pages/golden-images/builds/results/detail.vue:66
+#: src/pages/golden-images/builds/results/detail.vue:67
 msgid "Metrics"
 msgstr "Métricas"
 
-#: src/pages/golden-images/builds/results/detail.vue:91
+#: src/pages/golden-images/builds/results/detail.vue:92
 msgid "Progress"
 msgstr "Progreso"
 
-#: src/pages/golden-images/builds/results/detail.vue:132
+#: src/pages/golden-images/builds/results/detail.vue:133
 #: src/pages/golden-images/flavours/results/detail.vue:264
 msgid "Flavour"
 msgstr "Sabor"
 
-#: src/pages/golden-images/builds/results/detail.vue:149
+#: src/pages/golden-images/builds/results/detail.vue:150
 msgid "Task ID"
 msgstr "ID de la Tarea"
 
-#: src/pages/golden-images/builds/results/detail.vue:157
+#: src/pages/golden-images/builds/results/detail.vue:158
 #: src/pages/golden-images/builds/results/list.vue:281
 #: src/pages/golden-images/releases/results/detail.vue:402
 msgid "Started At"
 msgstr "Iniciado en"
 
-#: src/pages/golden-images/builds/results/detail.vue:164
+#: src/pages/golden-images/builds/results/detail.vue:165
 #: src/pages/golden-images/builds/results/list.vue:286
 msgid "Finished At"
 msgstr "Finalizado en"
 
-#: src/pages/golden-images/builds/results/detail.vue:171
+#: src/pages/golden-images/builds/results/detail.vue:172
 msgid "Image Size"
 msgstr "Tamaño de la Imagen"
 
-#: src/pages/golden-images/builds/results/detail.vue:208
+#: src/pages/golden-images/builds/results/detail.vue:209
 msgid "mgi_builder.log"
 msgstr "mgi_builder.log"
 
-#: src/pages/golden-images/builds/results/detail.vue:219
+#: src/pages/golden-images/builds/results/detail.vue:220
 msgid "Filter logs..."
 msgstr "Filtrar registros..."
 
-#: src/pages/golden-images/builds/results/detail.vue:234
+#: src/pages/golden-images/builds/results/detail.vue:235
 msgid "Auto-scroll"
 msgstr "Desplazamiento automático"
 
-#: src/pages/golden-images/builds/results/detail.vue:259
+#: src/pages/golden-images/builds/results/detail.vue:260
 msgid "No matching log entries found."
 msgstr "No se encontraron registros coincidentes."
 
-#: src/pages/golden-images/builds/results/detail.vue:267
+#: src/pages/golden-images/builds/results/detail.vue:268
 msgid "Waiting for build engine log pipeline..."
 msgstr "Esperando canal de registros del motor de compilación..."
 
-#: src/pages/golden-images/builds/results/detail.vue:322
+#: src/pages/golden-images/builds/results/detail.vue:324
 msgid "Compilation Detail"
 msgstr "Detalles de la Compilación"
 
-#: src/pages/golden-images/builds/results/detail.vue:352
+#: src/pages/golden-images/builds/results/detail.vue:354
 msgid "Build deleted successfully."
 msgstr "Compilación borrada con éxito."
 
-#: src/pages/golden-images/builds/results/detail.vue:362
+#: src/pages/golden-images/builds/results/detail.vue:364
 #: src/pages/golden-images/builds/results/list.vue:166
 #: src/pages/golden-images/releases/results/detail.vue:321
 msgid "Are you sure you want to publish this build image?"
 msgstr "¿Está seguro que quiere borrar este elemento?"
 
-#: src/pages/golden-images/builds/results/detail.vue:363
+#: src/pages/golden-images/builds/results/detail.vue:365
 #: src/pages/golden-images/builds/results/list.vue:167
 #: src/pages/golden-images/releases/results/detail.vue:322
 msgid "Are you sure you want to unpublish this build image?"
 msgstr "¿Está seguro que quiere borrar este elemento?"
 
-#: src/pages/golden-images/builds/results/detail.vue:382
+#: src/pages/golden-images/builds/results/detail.vue:384
 #: src/pages/golden-images/builds/results/list.vue:186
 #: src/pages/golden-images/releases/results/detail.vue:341
 msgid "Build published successfully!"
 msgstr "¡Compilación iniciada con éxito!"
 
-#: src/pages/golden-images/builds/results/detail.vue:383
+#: src/pages/golden-images/builds/results/detail.vue:385
 #: src/pages/golden-images/builds/results/list.vue:187
 #: src/pages/golden-images/releases/results/detail.vue:342
 msgid "Build unpublished successfully!"
 msgstr "¡Compilación iniciada con éxito!"
 
-#: src/pages/golden-images/builds/results/detail.vue:652
+#: src/pages/golden-images/builds/results/detail.vue:661
 msgid "Building"
 msgstr "Compilaciones (Builds)"
 
-#: src/pages/golden-images/builds/results/detail.vue:655
+#: src/pages/golden-images/builds/results/detail.vue:664
 msgid "Cancelled"
 msgstr "Cancelar"
 
-#: src/pages/golden-images/builds/results/detail.vue:656
+#: src/pages/golden-images/builds/results/detail.vue:665
 msgid "Fetching"
 msgstr "Obteniendo"
 
@@ -4133,27 +4177,27 @@ msgstr "Plantilla Autounattend (XML)"
 msgid "SetupComplete Script"
 msgstr "Script SetupComplete"
 
-#: src/pages/golden-images/configs/results/detail.vue:266
+#: src/pages/golden-images/configs/results/detail.vue:267
 msgid "Docker (Linux)"
 msgstr "Docker (Linux)"
 
-#: src/pages/golden-images/configs/results/detail.vue:267
+#: src/pages/golden-images/configs/results/detail.vue:268
 msgid "QEMU Unattended (Windows)"
 msgstr "QEMU Unattended (Windows)"
 
-#: src/pages/golden-images/configs/results/detail.vue:268
+#: src/pages/golden-images/configs/results/detail.vue:269
 msgid "QEMU Preseed/Kickstart (Linux)"
 msgstr "QEMU Preseed/Kickstart (Linux)"
 
-#: src/pages/golden-images/configs/results/detail.vue:272
+#: src/pages/golden-images/configs/results/detail.vue:273
 msgid "RAW (.raw)"
 msgstr "RAW (.raw)"
 
-#: src/pages/golden-images/configs/results/detail.vue:273
+#: src/pages/golden-images/configs/results/detail.vue:274
 msgid "WIM (.wim)"
 msgstr "WIM (.wim)"
 
-#: src/pages/golden-images/configs/results/detail.vue:274
+#: src/pages/golden-images/configs/results/detail.vue:275
 msgid "SquashFS (.squashfs)"
 msgstr "SquashFS (.squashfs)"
 
@@ -4233,7 +4277,7 @@ msgstr "Construcciones de imágenes"
 
 #: src/pages/golden-images/releases/results/detail.vue:84
 msgid "Manage, monitor, and launch new build tasks for this release version."
-msgstr ""
+msgstr "Gestiona, monitoriza y lanza nuevas tareas de compilación para esta versión."
 "Gestiona, monitoriza y lanza nuevas tareas de compilación para esta versión."
 
 #: src/pages/golden-images/releases/results/detail.vue:100
@@ -4263,10 +4307,6 @@ msgstr "Creado el"
 #: src/pages/Login.vue:24
 msgid "Log in"
 msgstr "Iniciar sesión"
-
-#: src/pages/Login.vue:66 src/pages/Login.vue:67
-msgid "Password"
-msgstr "Contraseña"
 
 #: src/pages/Login.vue:100 src/pages/Login.vue:105
 msgid "Please enter your credentials"
@@ -4338,11 +4378,11 @@ msgstr "Previsualización de Descripción"
 msgid "Add other Project"
 msgstr "Añadir otro proyecto"
 
-#: src/pages/release/applications/results/detail.vue:223
+#: src/pages/release/applications/results/detail.vue:225
 msgid "Application"
 msgstr "Aplicación"
 
-#: src/pages/release/applications/results/detail.vue:418
+#: src/pages/release/applications/results/detail.vue:417
 msgid "%{n} file(s) did not pass validation constraints"
 msgstr "%{n} archivo(s) no pasan la validación de requisitos"
 
@@ -4350,12 +4390,12 @@ msgstr "%{n} archivo(s) no pasan la validación de requisitos"
 msgid "Applications List"
 msgstr "Lista de Aplicaciones"
 
-#: src/pages/release/categories/results/detail.vue:26
+#: src/pages/release/categories/results/detail.vue:20
 #: src/pages/release/categories/results/list.vue:25
 msgid "Add Application"
 msgstr "Añadir aplicación"
 
-#: src/pages/release/categories/results/detail.vue:60
+#: src/pages/release/categories/results/detail.vue:35
 msgid "Application Category"
 msgstr "Categoría de aplicaciones"
 
@@ -4408,11 +4448,11 @@ msgstr ""
 msgid "Regenerate Metadata"
 msgstr "Regenerar metadatos"
 
-#: src/pages/release/deployments/results/detail.vue:105
+#: src/pages/release/deployments/results/detail.vue:107
 msgid "Deployment"
 msgstr "Despliegue"
 
-#: src/pages/release/deployments/results/detail.vue:203
+#: src/pages/release/deployments/results/detail.vue:205
 msgid "Made"
 msgstr "Realizados"
 
@@ -4424,7 +4464,7 @@ msgstr "Autoreinicio"
 msgid "Frozen"
 msgstr "Congelado"
 
-#: src/pages/release/deployments/results/list.vue:163
+#: src/pages/release/deployments/results/list.vue:165
 msgid "Deployments List"
 msgstr "Lista de Despliegues"
 
@@ -4435,10 +4475,10 @@ msgid "Project / Store"
 msgstr "Proyecto / Almacén"
 
 #: src/pages/release/package-sets/results/detail.vue:52
-#: src/pages/release/package-sets/results/list.vue:135
+#: src/pages/release/package-sets/results/list.vue:137
 #: src/pages/release/packages/results/detail.vue:89
-#: src/pages/release/packages/results/list.vue:118
-#: src/pages/release/stores/results/detail.vue:89
+#: src/pages/release/packages/results/list.vue:120
+#: src/pages/release/stores/results/detail.vue:90
 msgid "Store"
 msgstr "Almacén"
 
@@ -4446,7 +4486,7 @@ msgstr "Almacén"
 msgid "Add more Packages"
 msgstr "Añadir más paquetes"
 
-#: src/pages/release/package-sets/results/detail.vue:151
+#: src/pages/release/package-sets/results/detail.vue:153
 msgid "Package Set"
 msgstr "Conjunto de paquetes"
 
@@ -4462,7 +4502,7 @@ msgstr "Copiar conjuntos de paquetes al proyecto"
 msgid "Package Sets to Copy"
 msgstr "Conjuntos de paquetes para copiar"
 
-#: src/pages/release/package-sets/results/list.vue:99
+#: src/pages/release/package-sets/results/list.vue:101
 msgid "Package Sets List"
 msgstr "Lista de Conjuntos de paquetes"
 
@@ -4472,7 +4512,7 @@ msgstr "Paquetes / Almacén"
 
 #: src/pages/release/packages/results/detail.vue:30
 #: src/pages/release/packages/results/detail.vue:39
-#: src/pages/release/packages/results/information.vue:66
+#: src/pages/release/packages/results/information.vue:67
 #: src/pages/release/packages/results/list.vue:26
 msgid "Package Information"
 msgstr "Información del paquete"
@@ -4489,7 +4529,7 @@ msgstr "Descargar"
 msgid "Select one file"
 msgstr "Selecciona un fichero"
 
-#: src/pages/release/packages/results/list.vue:82
+#: src/pages/release/packages/results/list.vue:84
 msgid "Packages List"
 msgstr "Lista de Paquetes"
 
@@ -4503,7 +4543,7 @@ msgstr "Almacenes / Proyecto"
 msgid "Add Package"
 msgstr "Añadir paquete"
 
-#: src/pages/release/stores/results/list.vue:61
+#: src/pages/release/stores/results/list.vue:62
 msgid "Stores List"
 msgstr "Lista de Almacenes"
 
@@ -4528,6 +4568,30 @@ msgstr "Etiqueta"
 msgid "Tags List"
 msgstr "Lista de Etiquetas"
 
-#: src/stores/auth.js:71
+#: src/stores/auth.js:69
 msgid "Invalid credentials"
 msgstr "Las credenciales no son válidas"
+
+#: src/stores/ui.js:40
+msgid "UnAuthorized"
+msgstr "No autorizado"
+
+#: src/stores/ui.js:43
+msgid "Forbidden"
+msgstr "Prohibido"
+
+#: src/stores/ui.js:46
+msgid "API Route is Missing or Undefined"
+msgstr "La ruta de la API no existe o no está definida"
+
+#: src/stores/ui.js:49
+msgid "API Route Method Not Allowed"
+msgstr "Método no permitido en la ruta de la API"
+
+#: src/stores/ui.js:52
+msgid "Validation Error"
+msgstr "Error de validación"
+
+#: src/stores/ui.js:55
+msgid "Server Error"
+msgstr "Error del servidor"

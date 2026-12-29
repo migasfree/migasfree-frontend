@@ -203,7 +203,7 @@ import { useGettext } from 'vue3-gettext'
 import { useMeta, useQuasar } from 'quasar'
 
 import { useAuthStore } from 'stores/auth'
-import { gettext } from 'boot/gettext'
+import { gettext, setLanguage } from 'boot/gettext'
 import { MIN_PASSWORD_LEN, MIGASFREE_MIN_YEAR } from 'config/app.conf'
 
 import ToggleThemeMode from 'components/ui/ToggleThemeMode.vue'
@@ -285,9 +285,9 @@ const login = async () => {
     .finally(() => (loading.value = false))
 }
 
-const changeAppLanguage = (key) => {
+const changeAppLanguage = async (key) => {
   if (gettext.current !== key) {
-    gettext.current = key
+    await setLanguage(key)
     LocalStorage.set('language', key)
   }
 }

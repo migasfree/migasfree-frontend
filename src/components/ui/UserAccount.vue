@@ -222,7 +222,6 @@ const logout = async () => {
 
 const changeAppLanguage = (val) => {
   if (gettext.current !== val) {
-    gettext.current = val
     LocalStorage.set('language', val)
     window.location.reload()
   }
