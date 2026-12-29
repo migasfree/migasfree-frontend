@@ -4,6 +4,9 @@ import SyncStats from 'src/components/dashboard/SyncStats.vue'
 import { createTestingPinia } from '@pinia/testing'
 
 const mocks = vi.hoisted(() => ({
+  references: {
+    getProjects: vi.fn().mockResolvedValue([{ id: 1, name: 'Project Alpha' }]),
+  },
   smartRequest: {
     smartRequest: vi.fn((url) => {
       if (url.includes('/projects')) {
@@ -27,6 +30,10 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('composables/smartRequest', () => ({
   useSmartRequest: () => mocks.smartRequest,
+}))
+
+vi.mock('stores/references', () => ({
+  useReferencesStore: () => mocks.references,
 }))
 
 vi.mock('composables/element', () => ({
@@ -71,9 +78,7 @@ describe('SyncStats.vue', () => {
     wrapper = createWrapper()
     await flushPromises()
 
-    expect(mocks.smartRequest.smartRequest).toHaveBeenCalledWith(
-      '/api/v1/token/projects',
-    )
+    expect(mocks.references.getProjects).toHaveBeenCalled()
     expect(mocks.smartRequest.smartRequest).toHaveBeenCalledWith(
       '/api/v1/token/stats/syncs/monthly/',
       expect.anything(),

@@ -65,6 +65,7 @@
 import { ref, reactive, onMounted, nextTick } from 'vue'
 import { useGettext } from 'vue3-gettext'
 import { useUiStore } from 'stores/ui'
+import { useReferencesStore } from 'stores/references'
 import { useSmartRequest } from 'composables/smartRequest'
 import StackedBarChart from 'components/chart/StackedBar'
 import MonthInput from 'components/ui/MonthInput'
@@ -74,6 +75,7 @@ defineEmits(['get-link'])
 
 const { $gettext } = useGettext()
 const uiStore = useUiStore()
+const referencesStore = useReferencesStore()
 const { smartRequest } = useSmartRequest()
 
 const dailySyncsTitle = $gettext('Synchronized single computers / day')
@@ -88,8 +90,7 @@ const monthlySyncsContainer = ref(null)
 
 const loadProjects = async () => {
   try {
-    const response = await smartRequest('/api/v1/token/projects')
-    projects.value = response.data.results
+    projects.value = await referencesStore.getProjects()
     await loadMonthlySyncs()
   } catch (error) {
     uiStore.notifyError(error)

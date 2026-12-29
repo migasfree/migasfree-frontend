@@ -206,6 +206,7 @@ import { useMeta } from 'quasar'
 
 import { api } from 'boot/axios'
 import { useUiStore } from 'stores/ui'
+import { useReferencesStore } from 'stores/references'
 
 import EntitySelect from 'components/ui/EntitySelect'
 import ItemDetail from 'components/ui/ItemDetail'
@@ -216,6 +217,7 @@ import { appIcon, modelIcon } from 'composables/element'
 import useAutoFocus from 'composables/autoFocus'
 
 const uiStore = useUiStore()
+const referencesStore = useReferencesStore()
 const route = useRoute()
 const { $gettext, interpolate } = useGettext()
 const { inputRef: primaryInput } = useAutoFocus()
@@ -278,22 +280,19 @@ const iconPath = computed(() => `${element.icon}?rand=${rand.value}`)
 
 const loadRelated = async () => {
   try {
-    const [
-      { data: levelsData },
-      { data: categoriesData },
-      { data: projectsData },
-    ] = await Promise.all([
-      api.get('/api/v1/token/catalog/apps/levels/'),
-      api.get('/api/v1/token/catalog/categories/'),
-      api.get('/api/v1/token/projects/'),
-    ])
+    const [{ data: levelsData }, { data: categoriesData }, projectsList] =
+      await Promise.all([
+        api.get('/api/v1/token/catalog/apps/levels/'),
+        api.get('/api/v1/token/catalog/categories/'),
+        referencesStore.getProjects(),
+      ])
 
     levels.value = Object.entries(levelsData).map(([id, name]) => ({
       id,
       name,
     }))
     categories.value = categoriesData.results
-    projects.value = projectsData.results
+    projects.value = projectsList
 
     if (route.query.category)
       element.category =

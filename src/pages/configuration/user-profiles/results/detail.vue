@@ -327,6 +327,7 @@ import { useMeta, useQuasar } from 'quasar'
 
 import { api } from 'boot/axios'
 import { useUiStore } from 'stores/ui'
+import { useReferencesStore } from 'stores/references'
 
 import CopyToClipboard from 'components/ui/CopyToClipboard'
 import DateView from 'components/ui/DateView'
@@ -342,6 +343,7 @@ const { inputRef: primaryInput } = useAutoFocus()
 const $q = useQuasar()
 const route = useRoute()
 const uiStore = useUiStore()
+const referencesStore = useReferencesStore()
 
 const title = ref($gettext('User Profile'))
 const windowTitle = ref(title.value)
@@ -396,16 +398,16 @@ const isValidEmail = (val) => {
 
 const loadRelated = async () => {
   try {
-    const [{ data: groupsData }, { data: domainsData }, { data: scopesData }] =
+    const [{ data: groupsData }, domainsList, { data: scopesData }] =
       await Promise.all([
         api.get('/api/v1/token/accounts/groups/'),
-        api.get('/api/v1/token/domains/'),
+        referencesStore.getDomains(),
         api.get('/api/v1/token/scopes/'),
       ])
 
     groups.value = groupsData.results.map(({ id, name }) => ({ id, name }))
 
-    domains.value = domainsData.results.map(({ id, name }) => ({
+    domains.value = domainsList.map(({ id, name }) => ({
       id,
       name,
     }))

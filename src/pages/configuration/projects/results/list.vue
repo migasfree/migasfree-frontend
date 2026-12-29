@@ -201,6 +201,7 @@ import { useListConfig } from 'composables/listConfig'
 
 import { api } from 'boot/axios'
 import { useUiStore } from 'stores/ui'
+import { useReferencesStore } from 'stores/references'
 
 import Breadcrumbs from 'components/ui/Breadcrumbs'
 import TableResults from 'components/ui/TableResults'
@@ -212,6 +213,7 @@ import { useFilterHelper } from 'composables/filterHelper'
 
 const { $gettext } = useGettext()
 const uiStore = useUiStore()
+const referencesStore = useReferencesStore()
 
 const tableResultsRef = ref(null)
 const showTemplateModal = ref(false)
@@ -383,14 +385,14 @@ const { setFilterItems } = useFilterHelper(columns)
 
 const loadFilters = async () => {
   try {
-    const [platformsResponse, pmsResponse] = await Promise.all([
-      api.get('/api/v1/token/platforms/'),
+    const [platformsList, pmsResponse] = await Promise.all([
+      referencesStore.getPlatforms(),
       api.get('/api/v1/public/pms/'),
     ])
 
     setFilterItems(
       'platform.name',
-      platformsResponse.data.results.map(({ id, name }) => ({
+      platformsList.map(({ id, name }) => ({
         value: id,
         text: name,
       })),

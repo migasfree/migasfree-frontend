@@ -183,6 +183,7 @@ import { useMeta } from 'quasar'
 
 import { api } from 'boot/axios'
 import { useUiStore } from 'stores/ui'
+import { useReferencesStore } from 'stores/references'
 
 import EntitySelect from 'components/ui/EntitySelect'
 import ItemDetail from 'components/ui/ItemDetail'
@@ -190,6 +191,7 @@ import ItemDetail from 'components/ui/ItemDetail'
 import { appIcon, modelIcon } from 'composables/element'
 
 const uiStore = useUiStore()
+const referencesStore = useReferencesStore()
 const route = useRoute()
 const { $gettext } = useGettext()
 
@@ -278,9 +280,9 @@ const elementData = () => {
 
 const loadRelated = async () => {
   try {
-    const [platformResponse, pmsResponse, storeReponse, deploymentResponse] =
+    const [platformsList, pmsResponse, storeReponse, deploymentResponse] =
       await Promise.all([
-        api.get('/api/v1/token/platforms/'),
+        referencesStore.getPlatforms(),
         api.get('/api/v1/public/pms/'),
         api.get('/api/v1/token/stores/', {
           params: { project__id: element.id },
@@ -290,7 +292,7 @@ const loadRelated = async () => {
         }),
       ])
 
-    platforms.value = platformResponse.data.results
+    platforms.value = platformsList
     storeCount.value = storeReponse.data.count
     deploymentCount.value = deploymentResponse.data.count
 

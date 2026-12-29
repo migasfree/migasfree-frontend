@@ -7,6 +7,9 @@ const mocks = vi.hoisted(() => ({
   router: { push: vi.fn() },
   route: { query: {}, fullPath: '/projects/detail' },
   api: { get: vi.fn(), post: vi.fn() },
+  references: {
+    getPlatforms: vi.fn().mockResolvedValue([{ id: 1, name: 'Platform 1' }]),
+  },
   elementComposables: {
     appIcon: () => 'icon-app',
     modelIcon: () => 'icon-model',
@@ -20,6 +23,10 @@ vi.mock('vue-router', () => ({
 
 vi.mock('boot/axios', () => ({
   api: mocks.api,
+}))
+
+vi.mock('stores/references', () => ({
+  useReferencesStore: () => mocks.references,
 }))
 
 vi.mock('composables/element', () => mocks.elementComposables)
@@ -62,9 +69,6 @@ describe('ProjectDetail.vue', () => {
 
   it('loads related data on mount (via ItemDetail event)', async () => {
     mocks.api.get.mockResolvedValueOnce({
-      data: { results: [{ id: 1, name: 'Platform 1' }] },
-    })
-    mocks.api.get.mockResolvedValueOnce({
       data: { 1: { module: 'apt', architectures: ['amd64'] } },
     })
     mocks.api.get.mockResolvedValueOnce({ data: { count: 0 } })
@@ -75,7 +79,8 @@ describe('ProjectDetail.vue', () => {
     await wrapper.findComponent({ name: 'ItemDetail' }).vm.$emit('load-related')
     await flushPromises()
 
-    expect(mocks.api.get).toHaveBeenCalledTimes(4)
+    expect(mocks.references.getPlatforms).toHaveBeenCalledTimes(1)
+    expect(mocks.api.get).toHaveBeenCalledTimes(3)
     expect(wrapper.vm.platforms).toHaveLength(1)
     expect(wrapper.vm.pms).toHaveLength(1)
   })

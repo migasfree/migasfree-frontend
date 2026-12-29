@@ -136,6 +136,7 @@ import { useMeta } from 'quasar'
 
 import { api } from 'boot/axios'
 import { useUiStore } from 'stores/ui'
+import { useReferencesStore } from 'stores/references'
 
 import EntitySelect from 'components/ui/EntitySelect'
 import ItemDetail from 'components/ui/ItemDetail'
@@ -145,6 +146,7 @@ import { appIcon, modelIcon } from 'composables/element'
 import useAutoFocus from 'composables/autoFocus'
 
 const uiStore = useUiStore()
+const referencesStore = useReferencesStore()
 const { $gettext } = useGettext()
 const { inputRef: primaryInput } = useAutoFocus()
 
@@ -255,8 +257,7 @@ const loadPackages = async () => {
 
 const loadRelated = async () => {
   try {
-    const { data } = await api.get('/api/v1/token/projects/')
-    const projects = data.results
+    const projects = await referencesStore.getProjects()
 
     projectStore.items = Object.values(projects).map(({ id, name }) => ({
       id,

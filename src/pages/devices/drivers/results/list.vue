@@ -55,6 +55,7 @@ import { useListConfig } from 'composables/listConfig'
 import { api } from 'boot/axios'
 import { useUiStore } from 'stores/ui'
 import { useAuthStore } from 'stores/auth'
+import { useReferencesStore } from 'stores/references'
 
 import Breadcrumbs from 'components/ui/Breadcrumbs'
 import TableResults from 'components/ui/TableResults'
@@ -67,6 +68,7 @@ import { useFilterHelper } from 'composables/filterHelper'
 const { $gettext } = useGettext()
 const uiStore = useUiStore()
 const authStore = useAuthStore()
+const referencesStore = useReferencesStore()
 
 const isSuperUser = computed(() => authStore.user?.is_superuser)
 
@@ -188,10 +190,10 @@ const { setFilterItems } = useFilterHelper(columns)
 
 const loadFilters = async () => {
   try {
-    const [modelsResponse, projectsResponse, capabilitiesResponse] =
+    const [modelsResponse, projectsList, capabilitiesResponse] =
       await Promise.all([
         api.get('/api/v1/token/devices/models/'),
-        api.get('/api/v1/token/projects/'),
+        referencesStore.getProjects(),
         api.get('/api/v1/token/devices/capabilities/'),
       ])
 
@@ -205,7 +207,7 @@ const loadFilters = async () => {
 
     setFilterItems(
       'project.name',
-      projectsResponse.data.results.map(({ id, name }) => ({
+      projectsList.map(({ id, name }) => ({
         value: id,
         text: name,
       })),

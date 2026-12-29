@@ -112,6 +112,7 @@ import { useMeta } from 'quasar'
 
 import { api } from 'boot/axios'
 import { useUiStore } from 'stores/ui'
+import { useReferencesStore } from 'stores/references'
 
 import EntitySelect from 'components/ui/EntitySelect'
 import FilteredMultiSelect from 'components/ui/FilteredMultiSelect'
@@ -126,6 +127,7 @@ const { $gettext } = useGettext()
 const { inputRef: primaryInput } = useAutoFocus()
 const route = useRoute()
 const uiStore = useUiStore()
+const referencesStore = useReferencesStore()
 
 const title = ref($gettext('Driver'))
 const windowTitle = ref(title.value)
@@ -178,13 +180,13 @@ const isValid = computed(() => {
 
 const loadRelated = async () => {
   try {
-    const [capabilitiesResponse, projectsResponse] = await Promise.all([
+    const [capabilitiesResponse, projectsList] = await Promise.all([
       api.get('/api/v1/token/devices/capabilities/'),
-      api.get('/api/v1/token/projects/'),
+      referencesStore.getProjects(),
     ])
 
     capabilities.value = capabilitiesResponse.data.results
-    projects.value = projectsResponse.data.results
+    projects.value = projectsList
 
     if (Array.isArray(element?.packages_to_install)) {
       element.packages_to_install = element.packages_to_install.join('\n')

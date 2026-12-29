@@ -57,6 +57,7 @@ import { useListConfig } from 'composables/listConfig'
 
 import { api } from 'boot/axios'
 import { useUiStore } from 'stores/ui'
+import { useReferencesStore } from 'stores/references'
 
 import Breadcrumbs from 'components/ui/Breadcrumbs'
 import TableResults from 'components/ui/TableResults'
@@ -66,6 +67,7 @@ import { appIcon } from 'composables/element'
 import { useFilterHelper } from 'composables/filterHelper'
 
 const uiStore = useUiStore()
+const referencesStore = useReferencesStore()
 const { $gettext } = useGettext()
 
 const routes = {
@@ -135,14 +137,14 @@ const { setFilterItems } = useFilterHelper(columns)
 
 const loadFilters = async () => {
   try {
-    const [projectsResponse, storesResponse] = await Promise.all([
-      api.get('/api/v1/token/projects/'),
+    const [projectsList, storesResponse] = await Promise.all([
+      referencesStore.getProjects(),
       api.get('/api/v1/token/stores/'),
     ])
 
     setFilterItems(
       'project.name',
-      projectsResponse.data.results.map(({ id, name }) => ({
+      projectsList.map(({ id, name }) => ({
         value: id,
         text: name,
       })),

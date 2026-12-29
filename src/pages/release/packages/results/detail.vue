@@ -144,6 +144,7 @@ import { useGettext } from 'vue3-gettext'
 import { useMeta } from 'quasar'
 import { api } from 'boot/axios'
 import { useUiStore } from 'stores/ui'
+import { useReferencesStore } from 'stores/references'
 import ItemDetail from 'components/ui/ItemDetail'
 import MigasLink from 'components/MigasLink'
 import SelectTree from 'components/ui/SelectTree'
@@ -151,6 +152,7 @@ import { appIcon, modelIcon } from 'composables/element'
 
 const route = useRoute()
 const uiStore = useUiStore()
+const referencesStore = useReferencesStore()
 const { $gettext } = useGettext()
 
 const title = ref($gettext('Package'))
@@ -264,8 +266,7 @@ const setRelated = () => {
 
 const loadRelated = async () => {
   try {
-    const { data } = await api.get('/api/v1/token/projects/')
-    const projects = data.results
+    const projects = await referencesStore.getProjects()
 
     projectStore.items = Object.values(projects).map((item) => ({
       id: item.id,

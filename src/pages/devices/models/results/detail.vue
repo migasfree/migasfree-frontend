@@ -159,6 +159,7 @@ import { useMeta } from 'quasar'
 
 import { api } from 'boot/axios'
 import { useUiStore } from 'stores/ui'
+import { useReferencesStore } from 'stores/references'
 
 import EntitySelect from 'components/ui/EntitySelect'
 import ItemDetail from 'components/ui/ItemDetail'
@@ -169,6 +170,7 @@ import { appIcon, modelIcon } from 'composables/element'
 const { $gettext } = useGettext()
 const route = useRoute()
 const uiStore = useUiStore()
+const referencesStore = useReferencesStore()
 
 const title = ref($gettext('Model'))
 const windowTitle = ref(title.value)
@@ -231,7 +233,14 @@ const loadRelated = async () => {
     fetchAndAssign('/api/v1/token/devices/types/', deviceTypes),
     fetchAndAssign('/api/v1/token/devices/manufacturers/', manufacturers),
     fetchAndAssign('/api/v1/token/devices/connections/', connections),
-    fetchAndAssign('/api/v1/token/projects/', projects),
+    referencesStore
+      .getProjects()
+      .then((items) => {
+        projects.value = items
+      })
+      .catch((error) => {
+        uiStore.notifyError(error)
+      }),
     fetchAndAssign('/api/v1/token/devices/capabilities/', capabilities),
   ])
 

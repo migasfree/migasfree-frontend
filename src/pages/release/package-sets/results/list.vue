@@ -51,6 +51,7 @@ import { useListConfig } from 'composables/listConfig'
 import { useSmartRequest } from 'composables/smartRequest'
 import { useUiStore } from 'stores/ui'
 import { useAuthStore } from 'stores/auth'
+import { useReferencesStore } from 'stores/references'
 
 import Breadcrumbs from 'components/ui/Breadcrumbs'
 import TableResults from 'components/ui/TableResults'
@@ -61,6 +62,7 @@ import { useFilterHelper } from 'composables/filterHelper'
 import { useCopyPackageSets } from 'composables/copyPackageSets'
 
 const uiStore = useUiStore()
+const referencesStore = useReferencesStore()
 const { $gettext } = useGettext()
 const { smartRequest } = useSmartRequest()
 const authStore = useAuthStore()
@@ -152,14 +154,14 @@ const { setFilterItems } = useFilterHelper(columns)
 
 const loadFilters = async () => {
   try {
-    const [projectsResponse, storesResponse] = await Promise.all([
-      smartRequest('/api/v1/token/projects/'),
+    const [projectsList, storesResponse] = await Promise.all([
+      referencesStore.getProjects(),
       smartRequest('/api/v1/token/stores/'),
     ])
 
     setFilterItems(
       'project.name',
-      projectsResponse.data.results.map(({ id, name }) => ({
+      projectsList.map(({ id, name }) => ({
         value: id,
         text: name,
       })),

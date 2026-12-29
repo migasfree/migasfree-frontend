@@ -74,8 +74,8 @@ import { useRoute } from 'vue-router'
 import { useGettext } from 'vue3-gettext'
 import { useMeta } from 'quasar'
 
-import { api } from 'boot/axios'
 import { useUiStore } from 'stores/ui'
+import { useReferencesStore } from 'stores/references'
 
 import EntitySelect from 'components/ui/EntitySelect'
 import ItemDetail from 'components/ui/ItemDetail'
@@ -85,6 +85,7 @@ import { appIcon, modelIcon } from 'composables/element'
 const { $gettext } = useGettext()
 const route = useRoute()
 const uiStore = useUiStore()
+const referencesStore = useReferencesStore()
 
 const title = ref($gettext('Store'))
 const windowTitle = ref(title.value)
@@ -129,8 +130,7 @@ const isValid = computed(() => {
 
 const loadRelated = async () => {
   try {
-    const { data } = await api.get('/api/v1/token/projects/')
-    projects.value = data.results
+    projects.value = await referencesStore.getProjects()
 
     if (route.query.project)
       element.project =

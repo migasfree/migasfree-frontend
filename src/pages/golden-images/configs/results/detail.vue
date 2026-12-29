@@ -203,8 +203,8 @@ import { ref, reactive, computed } from 'vue'
 import { useGettext } from 'vue3-gettext'
 import { useMeta } from 'quasar'
 
-import { api } from 'boot/axios'
 import { useUiStore } from 'stores/ui'
+import { useReferencesStore } from 'stores/references'
 
 import ItemDetail from 'components/ui/ItemDetail'
 import CodeEditor from 'components/ui/CodeEditor'
@@ -213,6 +213,7 @@ import MigasLink from 'components/MigasLink'
 import { appIcon, modelIcon } from 'composables/element'
 
 const uiStore = useUiStore()
+const referencesStore = useReferencesStore()
 const { $gettext } = useGettext()
 
 const title = ref($gettext('Configuration'))
@@ -308,8 +309,7 @@ const isValid = computed(() => {
 
 const loadRelated = async () => {
   try {
-    const { data } = await api.get('/api/v1/token/projects/')
-    projects.value = data.results
+    projects.value = await referencesStore.getProjects()
 
     if (element.id && element.project) {
       const resolved = projects.value.find((p) => p.id === element.project)

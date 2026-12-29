@@ -98,6 +98,7 @@ import { useMeta } from 'quasar'
 
 import { api } from 'boot/axios'
 import { useUiStore } from 'stores/ui'
+import { useReferencesStore } from 'stores/references'
 import { useAuthStore } from 'stores/auth'
 
 import EntitySelect from 'components/ui/EntitySelect'
@@ -111,6 +112,7 @@ const { $gettext } = useGettext()
 const { inputRef: primaryInput } = useAutoFocus()
 const route = useRoute()
 const uiStore = useUiStore()
+const referencesStore = useReferencesStore()
 const authStore = useAuthStore()
 
 const title = ref($gettext('Scope'))
@@ -159,14 +161,14 @@ const isValid = computed(() => {
 
 const loadRelated = async () => {
   try {
-    const [domainsResponse, profilesResponse] = await Promise.all([
-      api.get('/api/v1/token/domains/'),
+    const [domainsList, profilesResponse] = await Promise.all([
+      referencesStore.getDomains(),
       authStore.user.is_superuser
         ? api.get('/api/v1/token/user-profiles/')
         : Promise.resolve(null),
     ])
 
-    domains.value = domainsResponse.data.results.map((item) => ({
+    domains.value = domainsList.map((item) => ({
       id: item.id,
       name: item.name,
     }))

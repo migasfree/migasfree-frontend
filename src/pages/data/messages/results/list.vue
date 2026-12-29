@@ -54,8 +54,8 @@ import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useGettext } from 'vue3-gettext'
 import { useListConfig } from 'composables/listConfig'
 
-import { api } from 'boot/axios'
 import { useUiStore } from 'stores/ui'
+import { useReferencesStore } from 'stores/references'
 
 import Breadcrumbs from 'components/ui/Breadcrumbs'
 import TableResults from 'components/ui/TableResults'
@@ -66,6 +66,7 @@ import { useFilterHelper } from 'composables/filterHelper'
 
 const { $gettext, interpolate } = useGettext()
 const uiStore = useUiStore()
+const referencesStore = useReferencesStore()
 
 const tableResults = ref(null)
 
@@ -139,11 +140,11 @@ const { setFilterItems } = useFilterHelper(columns)
 
 const loadFilters = async () => {
   try {
-    const { data } = await api.get('/api/v1/token/projects/')
+    const projectsList = await referencesStore.getProjects()
 
     setFilterItems(
       'project.name',
-      data.results.map(({ id, name }) => ({
+      projectsList.map(({ id, name }) => ({
         value: id,
         text: name,
       })),
