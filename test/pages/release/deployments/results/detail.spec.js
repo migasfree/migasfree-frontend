@@ -7,6 +7,11 @@ const mocks = vi.hoisted(() => ({
   router: { push: vi.fn() },
   route: { query: {}, fullPath: '/deployments/detail' },
   api: { get: vi.fn(), post: vi.fn() },
+  references: {
+    getProjects: vi.fn().mockResolvedValue([{ id: 1, name: 'Project 1' }]),
+    getDomains: vi.fn().mockResolvedValue([{ id: 1, name: 'Domain 1' }]),
+    getSchedules: vi.fn().mockResolvedValue([{ id: 1, name: 'Schedule 1' }]),
+  },
   elementComposables: {
     appIcon: () => 'icon-app',
     modelIcon: () => 'icon-model',
@@ -20,6 +25,10 @@ vi.mock('vue-router', () => ({
 
 vi.mock('boot/axios', () => ({
   api: mocks.api,
+}))
+
+vi.mock('stores/references', () => ({
+  useReferencesStore: () => mocks.references,
 }))
 
 vi.mock('composables/element', () => mocks.elementComposables)
@@ -103,9 +112,9 @@ describe('release/deployments/results/detail.vue', () => {
     await wrapper.findComponent({ name: 'ItemDetail' }).vm.$emit('load-related')
     await flushPromises()
 
-    expect(mocks.api.get).toHaveBeenCalledWith('/api/v1/token/projects/')
-    expect(mocks.api.get).toHaveBeenCalledWith('/api/v1/token/domains/')
-    expect(mocks.api.get).toHaveBeenCalledWith('/api/v1/token/schedules/')
+    expect(mocks.references.getProjects).toHaveBeenCalled()
+    expect(mocks.references.getDomains).toHaveBeenCalled()
+    expect(mocks.references.getSchedules).toHaveBeenCalled()
   })
 
   it('resets element back to defaults', () => {

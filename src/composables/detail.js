@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 
 import { api } from 'boot/axios'
 import { useUiStore } from 'stores/ui'
+import { useReferencesStore } from 'stores/references'
 
 import { appIcon, modelIcon, useElement } from 'composables/element'
 
@@ -45,6 +46,7 @@ export default function useDetail(
   elementData = defaultElementData,
 ) {
   const uiStore = useUiStore()
+  const referencesStore = useReferencesStore()
   const route = useRoute()
   const router = useRouter()
   const { $gettext } = useGettext()
@@ -149,6 +151,7 @@ export default function useDetail(
       }
 
       // Common success handling
+      referencesStore.invalidate(model)
       emit('updateRelated')
       uiStore.notifySuccess(
         isUpdate
@@ -180,6 +183,7 @@ export default function useDetail(
   const remove = async () => {
     try {
       await api.delete(`/api/v1/token/${model}/${element.id}/`)
+      referencesStore.invalidate(model)
       emit('postRemove')
       router.push({ name: routes.list })
     } catch (error) {

@@ -7,6 +7,11 @@ const mocks = vi.hoisted(() => ({
   router: { push: vi.fn() },
   route: { query: {}, fullPath: '/deployments' },
   api: { get: vi.fn(), post: vi.fn() },
+  references: {
+    getProjects: vi.fn().mockResolvedValue([]),
+    getDomains: vi.fn().mockResolvedValue([]),
+    getSchedules: vi.fn().mockResolvedValue([]),
+  },
   elementComposables: {
     appIcon: (key) => `icon-app-${key || ''}`,
     modelIcon: (key) => `icon-model-${key || ''}`,
@@ -20,6 +25,10 @@ vi.mock('vue-router', () => ({
 
 vi.mock('boot/axios', () => ({
   api: mocks.api,
+}))
+
+vi.mock('stores/references', () => ({
+  useReferencesStore: () => mocks.references,
 }))
 
 vi.mock('composables/element', () => mocks.elementComposables)
@@ -110,9 +119,9 @@ describe('release/deployments/results/list.vue', () => {
   it('loads filter options on mount', async () => {
     wrapper = createWrapper()
     await flushPromises()
-    expect(mocks.api.get).toHaveBeenCalledWith('/api/v1/token/projects/')
-    expect(mocks.api.get).toHaveBeenCalledWith('/api/v1/token/domains/')
-    expect(mocks.api.get).toHaveBeenCalledWith('/api/v1/token/schedules/')
+    expect(mocks.references.getProjects).toHaveBeenCalled()
+    expect(mocks.references.getDomains).toHaveBeenCalled()
+    expect(mocks.references.getSchedules).toHaveBeenCalled()
   })
 
   it('parses deployment copy result correctly', async () => {

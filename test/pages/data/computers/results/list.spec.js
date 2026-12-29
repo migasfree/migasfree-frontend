@@ -7,6 +7,9 @@ const mocks = vi.hoisted(() => ({
   router: { push: vi.fn() },
   route: { query: {}, fullPath: '/computers' },
   api: { get: vi.fn() },
+  references: {
+    getProjects: vi.fn().mockResolvedValue([]),
+  },
   elementComposables: {
     appIcon: (key) => `icon-app-${key}`,
     useElement: () => ({
@@ -23,6 +26,10 @@ vi.mock('vue-router', () => ({
 
 vi.mock('boot/axios', () => ({
   api: mocks.api,
+}))
+
+vi.mock('stores/references', () => ({
+  useReferencesStore: () => mocks.references,
 }))
 
 vi.mock('composables/element', () => mocks.elementComposables)
@@ -84,7 +91,7 @@ describe('data/computers/results/list.vue', () => {
   it('loads project filter on mount', async () => {
     wrapper = createWrapper()
     await flushPromises()
-    expect(mocks.api.get).toHaveBeenCalledWith('/api/v1/token/projects/')
+    expect(mocks.references.getProjects).toHaveBeenCalled()
   })
 
   it('navigates to computer events on button click', async () => {

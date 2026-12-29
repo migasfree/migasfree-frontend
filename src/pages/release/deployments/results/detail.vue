@@ -85,6 +85,7 @@ import { useMeta } from 'quasar'
 
 import { api } from 'boot/axios'
 import { useUiStore } from 'stores/ui'
+import { useReferencesStore } from 'stores/references'
 
 import ItemDetail from 'components/ui/ItemDetail'
 
@@ -101,6 +102,7 @@ const { $gettext } = useGettext()
 const { showDate } = useDate()
 const route = useRoute()
 const uiStore = useUiStore()
+const referencesStore = useReferencesStore()
 
 const title = ref($gettext('Deployment'))
 const windowTitle = ref(title.value)
@@ -223,26 +225,23 @@ const updateSchedule = async () => {
 
 const loadRelated = async () => {
   try {
-    const [projectsResponse, domainsResponse, schedulesResponse] =
-      await Promise.all([
-        api.get('/api/v1/token/projects/'),
-        api.get('/api/v1/token/domains/'),
-        api.get('/api/v1/token/schedules/'),
-      ])
+    const [projectsList, domainsList, schedulesList] = await Promise.all([
+      referencesStore.getProjects(),
+      referencesStore.getDomains(),
+      referencesStore.getSchedules(),
+    ])
 
-    projects.value = projectsResponse.data.results
+    projects.value = projectsList
 
-    domains.value = Object.values(domainsResponse.data.results).map((item) => ({
+    domains.value = domainsList.map((item) => ({
       id: item.id,
       name: item.name,
     }))
 
-    schedules.value = Object.values(schedulesResponse.data.results).map(
-      (item) => ({
-        id: item.id,
-        name: item.name,
-      }),
-    )
+    schedules.value = schedulesList.map((item) => ({
+      id: item.id,
+      name: item.name,
+    }))
 
     if (route.query.project)
       element.project =

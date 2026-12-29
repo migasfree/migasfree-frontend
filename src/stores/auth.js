@@ -5,6 +5,7 @@ import { LocalStorage } from 'quasar'
 import { api } from 'boot/axios'
 import { gettext } from 'boot/gettext'
 import { useUiStore } from './ui.js'
+import { useReferencesStore } from './references.js'
 
 export const useAuthStore = defineStore('auth', () => {
   const token = ref(LocalStorage.getItem('auth.token') || '')
@@ -101,6 +102,7 @@ export const useAuthStore = defineStore('auth', () => {
   const reset = () => {
     setToken('')
     LocalStorage.remove('auth.loggedIn')
+    useReferencesStore().clear()
     resetUser()
     resetDomains()
     resetScopes()

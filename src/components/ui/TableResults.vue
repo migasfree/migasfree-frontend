@@ -222,6 +222,7 @@ import { computed, toRef, onMounted, useSlots } from 'vue'
 import { useRoute } from 'vue-router'
 
 import { useUiStore } from 'stores/ui'
+import { useReferencesStore } from 'stores/references'
 
 import Header from 'components/ui/Header'
 import TablePagination from 'components/ui/TablePagination'
@@ -253,6 +254,7 @@ const props = defineProps({
 defineEmits(['post-remove'])
 
 const uiStore = useUiStore()
+const referencesStore = useReferencesStore()
 const route = useRoute()
 const slots = useSlots()
 const { elementIcon } = useElement()
@@ -454,13 +456,23 @@ onMounted(async () => {
   if (!props.moreFilters.length) return
 
   if (props.moreFilters.includes('platform')) {
-    await loadFilter('/api/v1/token/platforms/', 'platform', 'platform_id')
+    try {
+      const items = await referencesStore.getPlatforms()
+      tableFilters.platform.items.push(...items)
+      if (route.query.platform_id) {
+        tableFilters.platform.selected = tableFilters.platform.items.find(
+          (x) => x.id == route.query.platform_id,
+        )
+      }
+    } catch (error) {
+      uiStore.notifyError(error)
+    }
   }
 
   if (props.moreFilters.includes('project')) {
     try {
-      const { data } = await smartRequest('/api/v1/token/projects/')
-      tableFilters.project.items.push(...data.results)
+      const items = await referencesStore.getProjects()
+      tableFilters.project.items.push(...items)
 
       const projectQuery =
         route.query.packages_by_project_project_id ||

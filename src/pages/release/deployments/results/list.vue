@@ -112,6 +112,7 @@ import { useListConfig } from 'composables/listConfig'
 import { api } from 'boot/axios'
 import { useUiStore } from 'stores/ui'
 import { useAuthStore } from 'stores/auth'
+import { useReferencesStore } from 'stores/references'
 
 import Breadcrumbs from 'components/ui/Breadcrumbs'
 import TableResults from 'components/ui/TableResults'
@@ -128,6 +129,7 @@ import { useCopyDeployments } from 'composables/copyDeployments'
 const { $gettext } = useGettext()
 const uiStore = useUiStore()
 const authStore = useAuthStore()
+const referencesStore = useReferencesStore()
 
 const isSuperUser = computed(() => authStore.user?.is_superuser)
 
@@ -254,16 +256,15 @@ const { setFilterItems } = useFilterHelper(columns)
 
 const loadFilters = async () => {
   try {
-    const [projectsResponse, domainsResponse, schedulesResponse] =
-      await Promise.all([
-        api.get('/api/v1/token/projects/'),
-        api.get('/api/v1/token/domains/'),
-        api.get('/api/v1/token/schedules/'),
-      ])
+    const [projectsList, domainsList, schedulesList] = await Promise.all([
+      referencesStore.getProjects(),
+      referencesStore.getDomains(),
+      referencesStore.getSchedules(),
+    ])
 
     setFilterItems(
       'project.name',
-      projectsResponse.data.results.map(({ id, name }) => ({
+      projectsList.map(({ id, name }) => ({
         value: id,
         text: name,
       })),
@@ -271,7 +272,7 @@ const loadFilters = async () => {
 
     setFilterItems(
       'domain.name',
-      domainsResponse.data.results.map(({ id, name }) => ({
+      domainsList.map(({ id, name }) => ({
         value: id,
         text: name,
       })),
@@ -279,7 +280,7 @@ const loadFilters = async () => {
 
     setFilterItems(
       'schedule.name',
-      schedulesResponse.data.results.map(({ id, name }) => ({
+      schedulesList.map(({ id, name }) => ({
         value: id,
         text: name,
       })),

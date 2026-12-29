@@ -4,6 +4,7 @@ import { useQuasar } from 'quasar'
 import { useGettext } from 'vue3-gettext'
 
 import { useUiStore } from 'stores/ui'
+import { useReferencesStore } from 'stores/references'
 import { api } from 'boot/axios'
 
 import { appIcon } from 'composables/element'
@@ -27,6 +28,7 @@ export function useDataOperations(deps) {
   const $q = useQuasar()
   const { $gettext } = useGettext()
   const uiStore = useUiStore()
+  const referencesStore = useReferencesStore()
   const { emit } = getCurrentInstance()
   const { smartRequest, smartExportRequest } = useSmartRequest()
 
@@ -55,6 +57,7 @@ export function useDataOperations(deps) {
   const remove = async (id, reload = true) => {
     try {
       await api.delete(`/api/v1/token/${model.value}/${id}/`)
+      referencesStore.invalidate(model.value)
       emit('postRemove', id)
       uiStore.notifySuccess($gettext('Item deleted!'))
       if (reload) loadItems()

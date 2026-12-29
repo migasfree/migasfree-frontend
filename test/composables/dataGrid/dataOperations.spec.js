@@ -12,6 +12,7 @@ const mockOnOk = vi.fn((cb) => {
 const mockDialog = vi.fn(() => ({ onOk: mockOnOk }))
 const mockNotifySuccess = vi.fn()
 const mockNotifyError = vi.fn()
+const mockInvalidate = vi.fn()
 const mockSmartRequest = vi.fn()
 const mockSmartExportRequest = vi.fn()
 const mockApiDelete = vi.fn()
@@ -42,6 +43,12 @@ vi.mock('stores/ui', () => ({
   useUiStore: () => ({
     notifySuccess: mockNotifySuccess,
     notifyError: mockNotifyError,
+  }),
+}))
+
+vi.mock('stores/references', () => ({
+  useReferencesStore: () => ({
+    invalidate: mockInvalidate,
   }),
 }))
 

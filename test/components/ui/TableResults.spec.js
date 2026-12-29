@@ -34,6 +34,14 @@ vi.mock('boot/axios', () => ({
   },
 }))
 
+// Mock stores/references
+vi.mock('stores/references', () => ({
+  useReferencesStore: () => ({
+    getProjects: vi.fn(() => Promise.resolve([])),
+    getPlatforms: vi.fn(() => Promise.resolve([])),
+  }),
+}))
+
 // Mock stores/ui
 const mockUiStore = {
   notifyError: vi.fn(),

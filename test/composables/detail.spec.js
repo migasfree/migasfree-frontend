@@ -16,6 +16,7 @@ const mocks = vi.hoisted(() => ({
   },
   notifySuccess: vi.fn(),
   notifyError: vi.fn(),
+  invalidate: vi.fn(),
   emit: vi.fn(),
 }))
 
@@ -34,6 +35,12 @@ vi.mock('stores/ui', () => ({
   useUiStore: () => ({
     notifySuccess: mocks.notifySuccess,
     notifyError: mocks.notifyError,
+  }),
+}))
+
+vi.mock('stores/references', () => ({
+  useReferencesStore: () => ({
+    invalidate: mocks.invalidate,
   }),
 }))
 
