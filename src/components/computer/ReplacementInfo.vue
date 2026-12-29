@@ -139,19 +139,10 @@ const { attributeValue, computerStatus, elementIcon } = useElement()
 </script>
 
 <style scoped>
+@import '../ui/replacement-info.css';
+
 .replacement-info-container {
-  display: flex;
-  flex-direction: column;
   gap: 20px;
-}
-
-.info-section {
-  padding-bottom: 12px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-}
-
-.info-section:last-child {
-  border-bottom: none;
 }
 
 .info-grid {
@@ -175,15 +166,6 @@ const { attributeValue, computerStatus, elementIcon } = useElement()
   font-weight: 600;
   color: var(--text-main);
   display: inline-flex;
-  align-items: center;
-}
-
-.section-title {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text-main);
-  margin-bottom: 10px;
-  display: flex;
   align-items: center;
 }
 
@@ -214,26 +196,5 @@ const { attributeValue, computerStatus, elementIcon } = useElement()
 
 .device-item:hover {
   background: rgba(var(--brand-primary-rgb), 0.05);
-}
-
-.loading-container {
-  min-height: 150px;
-}
-
-/* Transitions */
-.info-enter-active {
-  transition: all 0.5s ease;
-}
-.info-leave-active {
-  transition: all 0.3s cubic-bezier(1, 0.5, 0.8, 1);
-}
-.info-enter-from,
-.info-leave-to {
-  transform: translateY(10px);
-  opacity: 0;
-}
-
-[data-theme='dark'] .info-section {
-  border-bottom-color: rgba(255, 255, 255, 0.1);
 }
 </style>

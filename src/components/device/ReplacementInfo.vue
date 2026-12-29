@@ -172,28 +172,10 @@ watch(
 </script>
 
 <style scoped>
-.replacement-info-container {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.info-section {
-  padding-bottom: 12px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-}
-
-.info-section:last-child {
-  border-bottom: none;
-}
+@import '../ui/replacement-info.css';
 
 .section-title {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text-main);
   margin-bottom: 12px;
-  display: flex;
-  align-items: center;
 }
 
 .info-item {
@@ -232,26 +214,5 @@ watch(
 
 .computer-item:hover {
   background: rgba(var(--brand-primary-rgb), 0.05);
-}
-
-.loading-container {
-  min-height: 150px;
-}
-
-/* Transitions */
-.info-enter-active {
-  transition: all 0.5s ease;
-}
-.info-leave-active {
-  transition: all 0.3s cubic-bezier(1, 0.5, 0.8, 1);
-}
-.info-enter-from,
-.info-leave-to {
-  transform: translateY(10px);
-  opacity: 0;
-}
-
-[data-theme='dark'] .info-section {
-  border-bottom-color: rgba(255, 255, 255, 0.1);
 }
 </style>
