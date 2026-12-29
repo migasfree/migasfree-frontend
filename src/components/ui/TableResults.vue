@@ -21,6 +21,7 @@
     :model="model"
     @search="onSearch"
     @search-clear="onSearchClear"
+    @update-filter="handleUpdateFilter"
     @filter-change="handleFilterChange"
     @reset-filters="resetFilters"
   />
@@ -338,6 +339,19 @@ const filterHandlers = {
   uninstallDate: onUninstallDateFilter,
   syncEndDateRange: onSyncEndDateRangeFilter,
   syncEndDate: onSyncEndDateFilter,
+}
+
+const TEXT_FILTER_KEYS = new Set(['search', 'serial', 'mac', 'uuid'])
+
+const handleUpdateFilter = (filterName, value) => {
+  if (TEXT_FILTER_KEYS.has(filterName)) {
+    tableFilters[filterName] = value
+  } else if (
+    tableFilters[filterName] &&
+    typeof tableFilters[filterName] === 'object'
+  ) {
+    tableFilters[filterName].selected = value
+  }
 }
 
 const handleFilterChange = (filterName, value) => {

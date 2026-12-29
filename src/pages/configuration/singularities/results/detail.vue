@@ -86,63 +86,12 @@
           </div>
         </q-card-section>
 
-        <q-card-section>
-          <div class="text-h5 q-mt-sm q-mb-xs">{{ $gettext('Code') }}</div>
-
-          <div class="row q-col-gutter-lg q-pt-md">
-            <div class="col-12 col-md-4">
-              <q-select
-                v-model="element.language"
-                :label="$gettext('Language')"
-                :options="languages"
-                option-value="id"
-                option-label="name"
-                lazy-rules
-                :rules="[(val) => !!val || $gettext('* Required')]"
-              />
-            </div>
-          </div>
-
-          <div class="row q-col-gutter-lg q-pt-sm">
-            <div class="col-12 q-mb-xl">
-              <CodeEditor v-model="element.code" :language="highlightLang" />
-
-              <div class="text-caption opacity-80 q-mt-sm flex column gap-sm">
-                <p class="q-ma-none">
-                  {{
-                    $gettext(
-                      'This code will execute in the client computer, and it must put in the standard output the value of the attribute correspondent to this property.',
-                    )
-                  }}
-                </p>
-                <p class="q-ma-none">
-                  {{
-                    $gettext(
-                      "The format of this value is 'name~description', where 'description' is optional.",
-                    )
-                  }}
-                </p>
-                <p class="q-ma-none">
-                  <strong class="text-weight-bold">{{
-                    $gettext('Example of code:')
-                  }}</strong>
-                </p>
-                <div
-                  class="code-example q-ma-none q-pa-sm rounded-borders text-body2 font-monospace"
-                >
-                  <div class="opacity-60">
-                    {{
-                      $gettext(
-                        '# Create an attribute with the name of computer from bash',
-                      )
-                    }}
-                  </div>
-                  <div>echo $HOSTNAME</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </q-card-section>
+        <CodeSection
+          v-model:language="element.language"
+          v-model:code="element.code"
+          :languages="languages"
+          :highlight-lang="highlightLang"
+        />
       </template>
     </ItemDetail>
   </q-page>
@@ -160,7 +109,7 @@ import { useUiStore } from 'stores/ui'
 import EntitySelect from 'components/ui/EntitySelect'
 import ItemDetail from 'components/ui/ItemDetail'
 import SelectAttributes from 'components/ui/SelectAttributes'
-import CodeEditor from 'components/ui/CodeEditor'
+import CodeSection from 'components/ui/CodeSection'
 
 import { appIcon, modelIcon } from 'composables/element'
 import useAutoFocus from 'composables/autoFocus'

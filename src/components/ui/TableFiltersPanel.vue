@@ -1,4 +1,3 @@
-<!-- eslint-disable vue/no-mutating-props -->
 <template>
   <q-list v-if="moreFilters.length > 0" class="more-filters" bordered>
     <q-expansion-item
@@ -7,8 +6,9 @@
       role="listitem"
     >
       <SearchFilter
-        v-model="modelSearch"
+        :model-value="tableFilters.search"
         class="q-pa-sm"
+        @update:model-value="$emit('update-filter', 'search', $event)"
         @search="$emit('search', $event)"
         @clear="$emit('search-clear')"
       />
@@ -19,10 +19,10 @@
           class="col-12 col-sm-6 col-md-4"
         >
           <FilterSelect
-            v-model="tableFilters.platform.selected"
+            :model-value="tableFilters.platform.selected"
             :options="tableFilters.platform.items"
             :label="$gettext('By Platform')"
-            @update:model-value="$emit('filter-change', 'platform', $event)"
+            @update:model-value="onSelectFilter('platform', $event)"
           />
         </div>
 
@@ -31,10 +31,10 @@
           class="col-12 col-sm-6 col-md-4"
         >
           <FilterSelect
-            v-model="tableFilters.project.selected"
+            :model-value="tableFilters.project.selected"
             :options="tableFilters.project.items"
             :label="$gettext('By Project')"
-            @update:model-value="$emit('filter-change', 'project', $event)"
+            @update:model-value="onSelectFilter('project', $event)"
           />
         </div>
 
@@ -43,10 +43,10 @@
           class="col-12 col-sm-6 col-md-4"
         >
           <FilterSelect
-            v-model="tableFilters.architecture.selected"
+            :model-value="tableFilters.architecture.selected"
             :options="tableFilters.architecture.items"
             :label="$gettext('By Architecture')"
-            @update:model-value="$emit('filter-change', 'architecture', $event)"
+            @update:model-value="onSelectFilter('architecture', $event)"
           />
         </div>
 
@@ -55,9 +55,10 @@
           class="col-12 col-sm-6 col-md-4"
         >
           <q-input
-            v-model="tableFilters.serial"
+            :model-value="tableFilters.serial"
             clearable
             :label="$gettext('By Serial Number')"
+            @update:model-value="$emit('update-filter', 'serial', $event)"
             @blur="$emit('filter-change', 'serial')"
             @keydown.enter="$event.target.blur()"
             @clear="$emit('filter-change', 'serial')"
@@ -75,9 +76,10 @@
           class="col-12 col-sm-6 col-md-4"
         >
           <q-input
-            v-model="tableFilters.mac"
+            :model-value="tableFilters.mac"
             clearable
             :label="$gettext('By MAC Address')"
+            @update:model-value="$emit('update-filter', 'mac', $event)"
             @blur="$emit('filter-change', 'mac')"
             @keydown.enter="$event.target.blur()"
             @clear="$emit('filter-change', 'mac')"
@@ -95,9 +97,10 @@
           class="col-12 col-sm-6 col-md-4"
         >
           <q-input
-            v-model="tableFilters.uuid"
+            :model-value="tableFilters.uuid"
             clearable
             :label="$gettext('By UUID')"
+            @update:model-value="$emit('update-filter', 'uuid', $event)"
             @blur="$emit('filter-change', 'uuid')"
             @keydown.enter="$event.target.blur()"
             @clear="$emit('filter-change', 'uuid')"
@@ -115,12 +118,10 @@
           class="col-12 col-sm-6 col-md-4"
         >
           <FilterSelect
-            v-model="tableFilters.softwareInventory.selected"
+            :model-value="tableFilters.softwareInventory.selected"
             :options="tableFilters.softwareInventory.items"
             :label="$gettext('By Software Inventory')"
-            @update:model-value="
-              $emit('filter-change', 'softwareInventory', $event)
-            "
+            @update:model-value="onSelectFilter('softwareInventory', $event)"
           />
         </div>
 
@@ -130,10 +131,11 @@
         >
           <SelectTree
             ref="statusTree"
-            v-model="tableFilters.statusIn.selected"
+            :model-value="tableFilters.statusIn.selected"
             :placeholder="$gettext('By Status')"
             :prepend-icon="appIcon('filter')"
             :options="tableFilters.statusIn.items"
+            @update:model-value="$emit('update-filter', 'statusIn', $event)"
             @select="$emit('filter-change', 'statusIn', $event)"
           />
         </div>
@@ -144,10 +146,11 @@
         >
           <SelectTree
             ref="machineTree"
-            v-model="tableFilters.machine.selected"
+            :model-value="tableFilters.machine.selected"
             :placeholder="$gettext('By Machine')"
             :prepend-icon="appIcon('filter')"
             :options="tableFilters.machine.items"
+            @update:model-value="$emit('update-filter', 'machine', $event)"
             @select="$emit('filter-change', 'machine', $event)"
           />
         </div>
@@ -157,10 +160,10 @@
           class="col-12 col-sm-6 col-md-4"
         >
           <FilterSelect
-            v-model="tableFilters.user.selected"
+            :model-value="tableFilters.user.selected"
             :options="tableFilters.user.items"
             :label="$gettext('By Assignment')"
-            @update:model-value="$emit('filter-change', 'user', $event)"
+            @update:model-value="onSelectFilter('user', $event)"
           />
         </div>
 
@@ -170,9 +173,12 @@
         >
           <DateRangeInput
             ref="startDateRange"
-            v-model="tableFilters.startDateRange.selected"
+            :model-value="tableFilters.startDateRange.selected"
             :prepend-icon="appIcon('filter')"
             :label="$gettext('By Start Date (range)')"
+            @update:model-value="
+              $emit('update-filter', 'startDateRange', $event)
+            "
             @select="$emit('filter-change', 'startDateRange', $event)"
           />
         </div>
@@ -183,12 +189,15 @@
         >
           <DateRangeInput
             ref="createdAtRange"
-            v-model="tableFilters.createdAtRange.selected"
+            :model-value="tableFilters.createdAtRange.selected"
             :prepend-icon="appIcon('filter')"
             :label="
               model === 'syncs'
                 ? $gettext('By End Date (range)')
                 : $gettext('By Subscribed Date (range)')
+            "
+            @update:model-value="
+              $emit('update-filter', 'createdAtRange', $event)
             "
             @select="$emit('filter-change', 'createdAtRange', $event)"
           />
@@ -199,10 +208,10 @@
           class="col-12 col-sm-6 col-md-4"
         >
           <FilterSelect
-            v-model="tableFilters.schedule.selected"
+            :model-value="tableFilters.schedule.selected"
             :options="tableFilters.schedule.items"
             :label="$gettext('By Schedule')"
-            @update:model-value="$emit('filter-change', 'schedule', $event)"
+            @update:model-value="onSelectFilter('schedule', $event)"
           />
         </div>
 
@@ -211,10 +220,10 @@
           class="col-12 col-sm-6 col-md-4"
         >
           <FilterSelect
-            v-model="tableFilters.model.selected"
+            :model-value="tableFilters.model.selected"
             :options="tableFilters.model.items"
             :label="$gettext('By Model')"
-            @update:model-value="$emit('filter-change', 'model', $event)"
+            @update:model-value="onSelectFilter('model', $event)"
           />
         </div>
 
@@ -224,9 +233,12 @@
         >
           <DateRangeInput
             ref="installDateRange"
-            v-model="tableFilters.installDateRange.selected"
+            :model-value="tableFilters.installDateRange.selected"
             :prepend-icon="appIcon('filter')"
             :label="$gettext('By Install Date (range)')"
+            @update:model-value="
+              $emit('update-filter', 'installDateRange', $event)
+            "
             @select="$emit('filter-change', 'installDateRange', $event)"
           />
         </div>
@@ -237,9 +249,12 @@
         >
           <DateRangeInput
             ref="uninstallDateRange"
-            v-model="tableFilters.uninstallDateRange.selected"
+            :model-value="tableFilters.uninstallDateRange.selected"
             :prepend-icon="appIcon('filter')"
             :label="$gettext('By Uninstall Date (range)')"
+            @update:model-value="
+              $emit('update-filter', 'uninstallDateRange', $event)
+            "
             @select="$emit('filter-change', 'uninstallDateRange', $event)"
           />
         </div>
@@ -249,12 +264,10 @@
           class="col-12 col-sm-6 col-md-4"
         >
           <FilterSelect
-            v-model="tableFilters.uninstallDate.selected"
+            :model-value="tableFilters.uninstallDate.selected"
             :options="tableFilters.uninstallDate.items"
             :label="$gettext('By Uninstall Date')"
-            @update:model-value="
-              $emit('filter-change', 'uninstallDate', $event)
-            "
+            @update:model-value="onSelectFilter('uninstallDate', $event)"
           />
         </div>
 
@@ -264,9 +277,12 @@
         >
           <DateRangeInput
             ref="syncEndDateRange"
-            v-model="tableFilters.syncEndDateRange.selected"
+            :model-value="tableFilters.syncEndDateRange.selected"
             :prepend-icon="appIcon('filter')"
             :label="$gettext('By Last Sync Date (range)')"
+            @update:model-value="
+              $emit('update-filter', 'syncEndDateRange', $event)
+            "
             @select="$emit('filter-change', 'syncEndDateRange', $event)"
           />
         </div>
@@ -276,10 +292,10 @@
           class="col-12 col-sm-6 col-md-4"
         >
           <FilterSelect
-            v-model="tableFilters.syncEndDate.selected"
+            :model-value="tableFilters.syncEndDate.selected"
             :options="tableFilters.syncEndDate.items"
             :label="$gettext('By last sync date')"
-            @update:model-value="$emit('filter-change', 'syncEndDate', $event)"
+            @update:model-value="onSelectFilter('syncEndDate', $event)"
           />
         </div>
       </div>
@@ -300,8 +316,9 @@
 
   <template v-else>
     <SearchFilter
-      v-model="modelSearch"
+      :model-value="tableFilters.search"
       class="q-pb-sm"
+      @update:model-value="$emit('update-filter', 'search', $event)"
       @search="$emit('search', $event)"
       @clear="$emit('search-clear')"
     />
@@ -321,9 +338,7 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
-
-/* eslint-disable vue/no-mutating-props */
+import { ref } from 'vue'
 
 import FilterSelect from 'components/ui/FilterSelect'
 import SearchFilter from 'components/ui/SearchFilter'
@@ -334,20 +349,24 @@ import { appIcon } from 'composables/element'
 
 defineOptions({ name: 'TableFiltersPanel' })
 
-const props = defineProps({
+defineProps({
   tableFilters: { type: Object, required: true },
   moreFilters: { type: Array, default: () => [] },
   model: { type: String, default: '' },
 })
 
-defineEmits(['search', 'search-clear', 'filter-change', 'reset-filters'])
+const emit = defineEmits([
+  'search',
+  'search-clear',
+  'filter-change',
+  'update-filter',
+  'reset-filters',
+])
 
-const modelSearch = computed({
-  get: () => props.tableFilters.search,
-  set: (val) => {
-    props.tableFilters.search = val
-  },
-})
+const onSelectFilter = (name, value) => {
+  emit('update-filter', name, value)
+  emit('filter-change', name, value)
+}
 
 // Expose refs for parent access
 const statusTree = ref(null)
