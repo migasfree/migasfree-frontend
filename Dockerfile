@@ -2,15 +2,18 @@
 FROM node:22-alpine AS builder
 WORKDIR /app
 
+ENV HUSKY=0 \
+    CYPRESS_INSTALL_BINARY=0
+
 RUN corepack enable
 
-# Cache dependency installation layer
+# Cache dependency download layer without running workspace postinstall yet
 COPY package.json yarn.lock .yarnrc.yml ./
-RUN yarnpkg install --immutable
+RUN yarnpkg install --immutable --mode=skip-build
 
-# Copy source and build SPA
+# Copy source, run native/workspace builds, and build SPA
 COPY . .
-RUN yarnpkg build
+RUN yarnpkg rebuild && yarnpkg build
 
 # runtime stage
 FROM nginxinc/nginx-unprivileged:1.27-alpine
