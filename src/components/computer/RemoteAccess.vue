@@ -305,71 +305,34 @@
 
         <!-- Console View Area -->
         <q-card-section class="console-container col relative-position bg-dark">
-          <!-- SSH / SYNC Terminal Container -->
-          <div
-            v-show="selectedService === 'ssh' || selectedService === 'sync'"
-            ref="terminalRef"
-            class="terminal-view"
-          ></div>
+          <SshTerminal
+            v-if="
+              activeWsUrl &&
+              (selectedService === 'ssh' || selectedService === 'sync')
+            "
+            :ws-url="activeWsUrl"
+            :service="selectedService"
+            :cid="cid"
+            :username="credentials.username"
+            @connection-change="isConnected = $event"
+            @request-close="consoleDialogOpen = false"
+          />
 
-          <!-- VNC Canvas Container -->
-          <div
-            v-show="selectedService === 'vnc'"
-            ref="vncContainerRef"
-            class="vnc-view"
-          ></div>
+          <VncViewer
+            v-else-if="activeWsUrl && selectedService === 'vnc'"
+            ref="vncViewerRef"
+            :ws-url="activeWsUrl"
+            :password="credentials.password.trim()"
+            :scaling="vncScaling"
+            @connection-change="isConnected = $event"
+          />
 
-          <!-- RDP Instruction Panel -->
-          <div
-            v-if="selectedService === 'rdp'"
-            class="rdp-view flex flex-center text-white q-pa-xl"
-          >
-            <q-card class="rdp-info-card text-center q-pa-lg">
-              <q-card-section>
-                <q-icon
-                  name="mdi-microsoft-windows"
-                  size="64px"
-                  class="text-primary q-mb-md"
-                />
-                <div class="text-h5 text-weight-bold q-mb-md">
-                  {{ $gettext('Remote RDP Connection') }}
-                </div>
-                <div class="text-body2 opacity-80 max-width-text q-mx-auto">
-                  {{
-                    $gettext(
-                      'To connect via RDP, copy and run the following command in your local system terminal:',
-                    )
-                  }}
-                </div>
-              </q-card-section>
-
-              <q-card-section class="command-block-section q-mt-md">
-                <code class="command-code">{{ rdpCommand }}</code>
-                <q-btn
-                  flat
-                  round
-                  dense
-                  icon="mdi-content-copy"
-                  color="primary"
-                  class="copy-command-btn"
-                  :aria-label="$gettext('Copy command')"
-                  @click="copyRdpCommand"
-                >
-                  <q-tooltip>{{ $gettext('Copy command') }}</q-tooltip>
-                </q-btn>
-              </q-card-section>
-
-              <q-card-section class="q-mt-md">
-                <div class="text-caption opacity-60">
-                  {{
-                    $gettext(
-                      'Make sure you have "migasfree-connect" utility installed on your local machine.',
-                    )
-                  }}
-                </div>
-              </q-card-section>
-            </q-card>
-          </div>
+          <RdpInstructions
+            v-else-if="consoleDialogOpen && selectedService === 'rdp'"
+            :cid="cid"
+            :username="credentials.username"
+            @connection-change="isConnected = $event"
+          />
         </q-card-section>
       </q-card>
     </q-dialog>
@@ -381,6 +344,10 @@ import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
 import { useGettext } from 'vue3-gettext'
 import { api } from 'boot/axios'
 import { useQuasar } from 'quasar'
+
+import SshTerminal from './remote-access/SshTerminal.vue'
+import VncViewer from './remote-access/VncViewer.vue'
+import RdpInstructions from './remote-access/RdpInstructions.vue'
 
 defineOptions({
   name: 'ComputerRemoteAccess',
@@ -417,6 +384,18 @@ const credentials = ref({
 const usernameInput = ref(null)
 const passwordInput = ref(null)
 
+// Embedded Console Refs
+const consoleDialogOpen = ref(false)
+const isConnected = ref(false)
+const isFullscreen = ref(false)
+const activeWsUrl = ref('')
+const vncViewerRef = ref(null)
+const vncClipboardText = ref('')
+const vncScaling = ref(true)
+
+let pollingInterval = null
+let ticketAbortController = null
+
 const onDialogShow = () => {
   nextTick(() => {
     if (selectedService.value === 'ssh' || selectedService.value === 'rdp') {
@@ -431,26 +410,6 @@ const onDialogShow = () => {
   })
 }
 
-// Embedded Console Refs
-const consoleDialogOpen = ref(false)
-const isConnected = ref(false)
-const isFullscreen = ref(false)
-const terminalRef = ref(null)
-const vncContainerRef = ref(null)
-const rdpCommand = ref('')
-const vncClipboardText = ref('')
-const vncScaling = ref(true)
-
-let pollingInterval = null
-let resizeTimer = null
-let closeDialogTimer = null
-let ticketAbortController = null
-let ws = null
-let term = null
-let fitAddon = null
-let rfb = null
-let resizeListener = null
-
 // Dynamic Badge Styling
 const statusClass = computed(() => {
   if (agentData.value.status === 'online') return 'status-badge--online'
@@ -463,15 +422,6 @@ const statusLabel = computed(() => {
   if (agentData.value.status === 'offline') return $gettext('Offline')
   return $gettext('Unknown')
 })
-
-const stripControlChars = (value) =>
-  String(value)
-    .split('')
-    .filter((ch) => {
-      const code = ch.charCodeAt(0)
-      return code >= 0x20 && code !== 0x7f
-    })
-    .join('')
 
 const fetchStatus = async () => {
   if (loading.value || !hasPermission.value || document.hidden) return
@@ -499,7 +449,7 @@ const fetchStatus = async () => {
       return
     }
     let errMsg = $gettext('Connection error')
-    if (err.response && err.response.data && err.response.data.error) {
+    if (err.response?.data?.error) {
       errMsg = err.response.data.error
     } else if (err.message) {
       errMsg = err.message
@@ -555,11 +505,9 @@ const confirmConnection = () => {
 
   const service = selectedService.value.toLowerCase()
   if (service === 'ssh' || service === 'rdp') {
-    const user = credentials.value.username.trim()
-    if (!user) return
+    if (!credentials.value.username.trim()) return
   } else if (service === 'vnc') {
-    const pwd = credentials.value.password.trim()
-    if (!pwd) return
+    if (!credentials.value.password.trim()) return
   }
 
   dialogOpen.value = false
@@ -585,50 +533,6 @@ const getWsUrl = (cid, service, ticket, user) => {
   return url
 }
 
-// RDP Setup
-const SAFE_RDP_USER_RE = /^[a-zA-Z0-9._\\@-]+$/
-const shellQuote = (value) => `'${String(value).replace(/'/g, `'\\''`)}'`
-
-const setupRdpInfo = () => {
-  const cid = String(props.cid)
-  if (!/^\d+$/.test(cid)) {
-    $q.notify({
-      type: 'negative',
-      message: $gettext('Invalid computer identifier'),
-    })
-    return
-  }
-
-  const rawUser = credentials.value.username.trim()
-  if (rawUser && !SAFE_RDP_USER_RE.test(rawUser)) {
-    $q.notify({
-      type: 'negative',
-      message: $gettext('Invalid username characters'),
-    })
-    return
-  }
-
-  const managerUrl = window.location.origin
-  const userPart = rawUser ? ` ${shellQuote(rawUser)}` : ''
-  rdpCommand.value = `migasfree-connect -t rdp -a ${cid} -m ${shellQuote(managerUrl)}${userPart}`
-  isConnected.value = true
-}
-
-const copyRdpCommand = () => {
-  navigator.clipboard
-    .writeText(rdpCommand.value)
-    .then(() => {
-      $q.notify({
-        type: 'positive',
-        message: $gettext('Command copied to clipboard'),
-        timeout: 2000,
-      })
-    })
-    .catch((err) => {
-      console.error('Failed to copy: ', err)
-    })
-}
-
 // Fullscreen
 const toggleFullscreen = () => {
   const el = document.documentElement
@@ -649,16 +553,11 @@ const toggleFullscreen = () => {
 // Console Initialization
 const initConsole = async () => {
   isConnected.value = false
-  const service = selectedService.value.toLowerCase()
-
-  if (service === 'rdp') {
-    setupRdpInfo()
-    return
-  }
+  activeWsUrl.value = ''
+  const service = selectedService.value?.toLowerCase()
+  if (!service || service === 'rdp') return
 
   const userParam = service === 'ssh' ? credentials.value.username.trim() : ''
-  const vncPassword = service === 'vnc' ? credentials.value.password.trim() : ''
-
   const targetService = service === 'sync' ? 'exec' : service
 
   if (ticketAbortController) {
@@ -674,202 +573,12 @@ const initConsole = async () => {
       { signal },
     )
     if (signal.aborted || !consoleDialogOpen.value) return
-    const wsUrl = getWsUrl(
+    activeWsUrl.value = getWsUrl(
       props.cid,
       targetService,
       ticketData.ticket,
       userParam,
     )
-
-    if (service === 'ssh' || service === 'sync') {
-      const [{ Terminal }, { FitAddon }] = await Promise.all([
-        import('@xterm/xterm'),
-        import('@xterm/addon-fit'),
-        import('@xterm/xterm/css/xterm.css'),
-      ])
-      if (signal.aborted || !consoleDialogOpen.value || !terminalRef.value) {
-        return
-      }
-      ws = new WebSocket(wsUrl)
-      term = new Terminal({
-        fontFamily: 'JetBrains Mono, monospace',
-        fontSize: 14,
-        cursorBlink: true,
-        convertEol: true,
-        theme: {
-          background: '#121214',
-          foreground: '#e4e4e7',
-          cursor: '#00cc66',
-          black: '#121214',
-          red: '#ff5555',
-          green: '#50fa7b',
-          yellow: '#f1fa8c',
-          blue: '#bd93f9',
-          magenta: '#ff79c6',
-          cyan: '#8be9fd',
-          white: '#bfbfbf',
-        },
-      })
-
-      fitAddon = new FitAddon()
-      term.loadAddon(fitAddon)
-      term.open(terminalRef.value)
-      fitAddon.fit()
-
-      const handleResize = () => {
-        if (fitAddon) {
-          fitAddon.fit()
-          if (ws && ws.readyState === WebSocket.OPEN) {
-            ws.send(
-              JSON.stringify({
-                type: 'resize',
-                cols: term.cols,
-                rows: term.rows,
-              }),
-            )
-          }
-        }
-      }
-
-      resizeListener = handleResize
-      window.addEventListener('resize', resizeListener)
-
-      term.onResize((size) => {
-        if (ws && ws.readyState === WebSocket.OPEN) {
-          ws.send(
-            JSON.stringify({
-              type: 'resize',
-              cols: size.cols,
-              rows: size.rows,
-            }),
-          )
-        }
-      })
-
-      term.onData((data) => {
-        if (ws && ws.readyState === WebSocket.OPEN) {
-          const hexData = Array.from(data)
-            .map((char) => char.charCodeAt(0).toString(16).padStart(2, '0'))
-            .join('')
-          ws.send(JSON.stringify({ data: hexData }))
-        }
-      })
-
-      term.clear()
-      const connMsg =
-        service === 'ssh'
-          ? `→ Connecting to ${stripControlChars(credentials.value.username.trim())}@Computer ${stripControlChars(props.cid)}...`
-          : `→ Connecting to execute Sync on Computer ${stripControlChars(props.cid)}...`
-      term.writeln(`\x1b[1;36m${connMsg}\x1b[0m`)
-
-      ws.onopen = () => {
-        isConnected.value = true
-        term.writeln('\x1b[1;32m✓ Connected to WebSocket Proxy!\x1b[0m')
-        term.writeln('')
-        term.focus()
-
-        if (service === 'sync') {
-          ws.send(
-            JSON.stringify({
-              type: 'execute_command',
-              command: 'migasfree sync',
-            }),
-          )
-        }
-
-        if (resizeTimer) clearTimeout(resizeTimer)
-        resizeTimer = setTimeout(handleResize, 200)
-      }
-
-      ws.onmessage = (event) => {
-        try {
-          const message = JSON.parse(event.data)
-          if (message.type === 'data' && message.data) {
-            const hexData = message.data
-            const match = hexData.match(/.{1,2}/g)
-            if (match) {
-              const bytes = new Uint8Array(
-                match.map((byte) => parseInt(byte, 16)),
-              )
-              const text = new TextDecoder('utf-8').decode(bytes)
-              term.write(text)
-            }
-          } else if (message.type === 'output') {
-            term.write(message.data)
-          } else if (message.type === 'command_complete') {
-            term.writeln(
-              '\r\n\x1b[1;32m✓ Synchronization completed successfully\x1b[0m',
-            )
-          } else if (message.type === 'command_error') {
-            term.writeln(
-              `\r\n\x1b[1;31m✗ Synchronization failed: ${stripControlChars(message.error)}\x1b[0m`,
-            )
-          } else if (message.status === 'closed') {
-            term.writeln(
-              '\r\n\x1b[1;33m✗ Connection closed by remote host\x1b[0m',
-            )
-            isConnected.value = false
-          } else if (message.error) {
-            term.writeln(
-              `\r\n\x1b[1;31m✗ Error: ${stripControlChars(message.error)}\x1b[0m`,
-            )
-          }
-        } catch (err) {
-          console.error(err)
-        }
-      }
-
-      ws.onerror = (error) => {
-        console.error(error)
-        term.writeln('\r\n\x1b[1;31m✗ WebSocket connection error\x1b[0m')
-        isConnected.value = false
-      }
-
-      ws.onclose = () => {
-        term.writeln('\r\n\x1b[1;33m✗ Connection disconnected\x1b[0m')
-        isConnected.value = false
-        if (service === 'ssh') {
-          if (closeDialogTimer) clearTimeout(closeDialogTimer)
-          closeDialogTimer = setTimeout(() => {
-            consoleDialogOpen.value = false
-            closeDialogTimer = null
-          }, 1500)
-        }
-      }
-    } else if (service === 'vnc') {
-      const { default: RFB } = await import('@novnc/novnc')
-      if (
-        signal.aborted ||
-        !consoleDialogOpen.value ||
-        !vncContainerRef.value
-      ) {
-        return
-      }
-      vncContainerRef.value.innerHTML = ''
-      await new Promise((resolve) =>
-        requestAnimationFrame(() => requestAnimationFrame(resolve)),
-      )
-
-      rfb = new RFB(vncContainerRef.value, wsUrl, {
-        credentials: { password: vncPassword },
-      })
-
-      rfb.addEventListener('connect', () => {
-        isConnected.value = true
-        rfb.focus()
-        rfb.scaleViewport = vncScaling.value
-        rfb.resizeSession = false
-      })
-
-      rfb.addEventListener('disconnect', (e) => {
-        isConnected.value = false
-        if (e.detail.clean) {
-          console.log('Clean VNC disconnect')
-        } else {
-          console.error('VNC Disconnect Error', e)
-        }
-      })
-    }
   } catch (err) {
     if (signal.aborted || err?.code === 'ERR_CANCELED') return
     console.error(err)
@@ -887,64 +596,30 @@ const closeConsole = () => {
     ticketAbortController.abort()
     ticketAbortController = null
   }
-  if (resizeTimer) {
-    clearTimeout(resizeTimer)
-    resizeTimer = null
-  }
-  if (closeDialogTimer) {
-    clearTimeout(closeDialogTimer)
-    closeDialogTimer = null
-  }
+  activeWsUrl.value = ''
   if (document.fullscreenElement) {
     document.exitFullscreen()
     isFullscreen.value = false
-  }
-
-  if (ws) {
-    ws.close()
-    ws = null
-  }
-  if (term) {
-    term.dispose()
-    term = null
-  }
-  if (fitAddon) {
-    fitAddon = null
-  }
-  if (rfb) {
-    rfb.disconnect()
-    rfb = null
-  }
-  if (resizeListener) {
-    window.removeEventListener('resize', resizeListener)
-    resizeListener = null
   }
   isConnected.value = false
 }
 
 // VNC Tool Helpers
 const sendCtrlAltDel = () => {
-  if (rfb) {
-    rfb.sendCtrlAltDel()
-  }
+  vncViewerRef.value?.sendCtrlAltDel()
 }
 
 const sendSuperKey = () => {
-  if (rfb) {
-    rfb.sendKey(0xffeb)
-  }
+  vncViewerRef.value?.sendSuperKey()
 }
 
 const toggleVncScaling = () => {
-  if (rfb) {
-    vncScaling.value = !vncScaling.value
-    rfb.scaleViewport = vncScaling.value
-  }
+  vncScaling.value = !vncScaling.value
 }
 
 const sendVncClipboard = () => {
-  if (rfb && vncClipboardText.value) {
-    rfb.clipboardPasteFrom(vncClipboardText.value)
+  if (vncClipboardText.value) {
+    vncViewerRef.value?.sendClipboard(vncClipboardText.value)
     vncClipboardText.value = ''
   }
 }
@@ -955,7 +630,6 @@ const handleVisibilityChange = () => {
   }
 }
 
-// Lifecycle Hooks (Polling setup)
 onMounted(() => {
   fetchStatus()
   pollingInterval = setInterval(fetchStatus, 30000)
@@ -1205,81 +879,6 @@ onUnmounted(() => {
   background: #121214;
   overflow: hidden;
   padding: 0;
-}
-
-/* SSH & SYNC View */
-.terminal-view {
-  width: 100%;
-  height: 100%;
-  padding: 12px;
-  box-sizing: border-box;
-}
-
-.terminal-view :deep(.xterm) {
-  padding: 8px;
-}
-
-/* VNC View */
-.vnc-view {
-  width: 100%;
-  height: 100%;
-  overflow: auto;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.vnc-view :deep(canvas) {
-  max-width: 100%;
-  max-height: 100%;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
-  border-radius: 8px;
-}
-
-/* RDP Styling */
-.rdp-view {
-  width: 100%;
-  height: 100%;
-}
-
-.rdp-info-card {
-  background: #1e1e24;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  max-width: 550px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
-}
-
-.max-width-text {
-  max-width: 400px;
-}
-
-.command-block-section {
-  background: #121214;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 16px;
-}
-
-.command-code {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.9rem;
-  color: #a78bfa;
-  word-break: break-all;
-  text-align: left;
-}
-
-.copy-command-btn {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-}
-
-.copy-command-btn:hover {
-  background: rgba(var(--brand-primary-rgb), 0.1);
 }
 
 /* VNC Specific Dropdown menus */
