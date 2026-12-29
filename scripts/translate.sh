@@ -1,14 +1,20 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
+
+VENV_DIR=".venv-translate"
+POLIB_SPEC="polib>=1.2.0,<2"
+TRANSLATOR_SPEC="deep-translator>=1.11.4,<2"
+
+cleanup() {
+  rm -rf "${VENV_DIR}"
+}
+trap cleanup EXIT
 
 echo "Setting up temporary translation environment..."
-python3 -m venv .venv-translate
-.venv-translate/bin/pip install --quiet polib deep-translator
+python3 -m venv "${VENV_DIR}"
+"${VENV_DIR}/bin/pip" install --quiet "${POLIB_SPEC}" "${TRANSLATOR_SPEC}"
 
 echo "Running translation script..."
-.venv-translate/bin/python scripts/translate.py
-
-echo "Cleaning up..."
-rm -rf .venv-translate
+"${VENV_DIR}/bin/python" scripts/translate.py
 
 echo "Translation complete."

@@ -157,6 +157,10 @@ export default [
   },
   {
     path: '/driver/add',
+    redirect: { name: 'driver-add' },
+  },
+  {
+    path: '/drivers/add',
     name: 'driver-add',
     component: () => import('pages/devices/drivers/results/detail.vue'),
   },

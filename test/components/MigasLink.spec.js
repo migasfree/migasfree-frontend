@@ -42,6 +42,7 @@ vi.mock('composables/element', () => ({
 
 vi.mock('config/app.conf', () => ({
   MAX_PREFIX_LEN: 3,
+  MIGASFREE_SERVER: 'http://localhost',
 }))
 
 // Mock vue3-gettext
@@ -51,6 +52,7 @@ const mockGettext = {
 
 vi.mock('vue3-gettext', () => ({
   useGettext: () => mockGettext,
+  createGettext: () => ({ $gettext: (msg) => msg }),
 }))
 
 describe('MigasLink.vue', () => {

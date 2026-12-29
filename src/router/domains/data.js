@@ -155,11 +155,13 @@ export default [
 
   {
     path: '/messages',
+    meta: { requiresSuperuser: true },
     redirect: { name: 'messages-list' },
   },
   {
     path: '/messages/results',
     name: 'messages-list',
+    meta: { requiresSuperuser: true },
     component: () => import('pages/data/messages/results/list.vue'),
   },
 

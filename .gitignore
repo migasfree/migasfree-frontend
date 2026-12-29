@@ -7,20 +7,6 @@ node_modules
 /dist
 /quasar.config.*.temporary.compiled*
 
-# Cordova related directories and files
-/src-cordova/node_modules
-/src-cordova/platforms
-/src-cordova/plugins
-/src-cordova/www
-
-# Capacitor related directories and files
-/src-capacitor/www
-/src-capacitor/node_modules
-
-# BEX related directories and files
-/src-bex/www
-/src-bex/js/core
-
 # Log files
 npm-debug.log*
 yarn-debug.log*
@@ -42,6 +28,5 @@ yarn-error.log*
 /coverage
 /debug-storybook.log
 /storybook-static/
-forensic_audit_report.md
 /cypress/wcag-violations.json
 /cypress/screenshots

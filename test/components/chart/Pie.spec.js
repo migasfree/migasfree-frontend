@@ -61,6 +61,7 @@ const mockGettext = {
 
 vi.mock('vue3-gettext', () => ({
   useGettext: () => mockGettext,
+  createGettext: () => ({ $gettext: (msg) => msg }),
 }))
 
 vi.mock('quasar', () => ({

@@ -12,11 +12,17 @@ const mockGettext = {
 
 vi.mock('vue3-gettext', () => ({
   useGettext: () => mockGettext,
+  createGettext: () => ({
+    $gettext: (msg) => msg,
+    $ngettext: (msg1, msg2, n, params) =>
+      (n === 1 ? msg1 : msg2).replace('%{num}', params?.num || n),
+  }),
 }))
 
 // Mock config
 vi.mock('config/app.conf', () => ({
   MIN_CHARS_SEARCH: 1,
+  MIGASFREE_SERVER: 'http://localhost',
 }))
 
 describe('FilteredMultiSelect.vue', () => {

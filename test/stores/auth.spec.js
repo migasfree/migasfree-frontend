@@ -81,7 +81,12 @@ describe('Auth Store', () => {
       const store = useAuthStore()
       // Set some state first
       store.token = 'test-token'
-      store.loggedIn = true
+
+      // Verify derived loggedIn
+      expect(store.loggedIn).toBe(true)
+
+      // Seed stale legacy flag and verify reset clears it
+      mockLocalStorage.set('auth.loggedIn', true)
 
       // Reset
       store.reset()
@@ -89,6 +94,7 @@ describe('Auth Store', () => {
       // Verify reset
       expect(store.token).toBe('')
       expect(store.loggedIn).toBe(false)
+      expect(mockLocalStorage.has('auth.loggedIn')).toBe(false)
     })
   })
 
@@ -287,7 +293,7 @@ describe('Auth Store', () => {
       const store = useAuthStore()
       // Set initial logged in state
       store.token = 'test-token'
-      store.loggedIn = true
+      expect(store.loggedIn).toBe(true)
 
       mockApiPost.mockResolvedValueOnce({})
 

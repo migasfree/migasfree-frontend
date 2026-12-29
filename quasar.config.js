@@ -116,7 +116,7 @@ export default defineConfig((ctx) => {
       config: {},
 
       iconSet: 'mdi-v7', // Quasar icon set
-      lang: 'en-US', // Quasar language pack
+      lang: 'es', // Quasar language pack (matches boot/gettext defaultLanguage: 'es_ES')
 
       // For special cases outside of where the auto-import strategy can have an impact
       // (like functional components as one of the examples),

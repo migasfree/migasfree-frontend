@@ -1,3 +1,6 @@
+export const MIGASFREE_SERVER =
+  process.env.MIGASFREE_SERVER || 'http://localhost'
+
 export const MIN_CHARS_SEARCH = 1
 export const MIN_PASSWORD_LEN = 4
 export const MIN_PASSWORD_RECOMMENDED_LEN = 8

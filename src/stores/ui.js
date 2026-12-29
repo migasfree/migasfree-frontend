@@ -3,11 +3,13 @@ import { defineStore } from 'pinia'
 import { scroll, Notify } from 'quasar'
 
 import { appIcon } from 'composables/element'
+import { gettext } from 'boot/gettext'
+import { MIGASFREE_SERVER } from '../config/app.conf.js'
 
 export const useUiStore = defineStore('ui', () => {
   const isLoading = ref(false)
   const currentPageTable = ref(1)
-  const server = ref(process.env.MIGASFREE_SERVER || 'http://localhost')
+  const server = ref(MIGASFREE_SERVER)
 
   const scrollToElement = (element) => {
     if (!element) return
@@ -34,22 +36,22 @@ export const useUiStore = defineStore('ui', () => {
     if (status) {
       switch (status) {
         case 401:
-          message = 'UnAuthorized'
+          message = gettext.$gettext('UnAuthorized')
           break
         case 403:
-          message = 'Forbidden'
+          message = gettext.$gettext('Forbidden')
           break
         case 404:
-          message = 'API Route is Missing or Undefined'
+          message = gettext.$gettext('API Route is Missing or Undefined')
           break
         case 405:
-          message = 'API Route Method Not Allowed'
+          message = gettext.$gettext('API Route Method Not Allowed')
           break
         case 422:
-          message = 'Validation Error'
+          message = gettext.$gettext('Validation Error')
           break
         default:
-          if (status >= 500) message = 'Server Error'
+          if (status >= 500) message = gettext.$gettext('Server Error')
       }
     }
 

@@ -8,7 +8,7 @@ import { useUiStore } from './ui.js'
 
 export const useAuthStore = defineStore('auth', () => {
   const token = ref(LocalStorage.getItem('auth.token') || '')
-  const loggedIn = ref(LocalStorage.getItem('auth.loggedIn') || false)
+  const loggedIn = computed(() => Boolean(token.value))
   const user = ref(LocalStorage.getItem('auth.user') || {})
   const server = ref(LocalStorage.getItem('auth.server') || {})
   const domains = ref(
@@ -48,11 +48,11 @@ export const useAuthStore = defineStore('auth', () => {
 
       setToken(data.key)
       if (token.value) {
-        setLoggedIn(true)
         await getUser()
         await Promise.all([getServerInfo(), loadDomains(), loadScopes()])
       }
     } catch (error) {
+      reset()
       uiStore.notifyError(error)
       throw error
     }
@@ -100,7 +100,7 @@ export const useAuthStore = defineStore('auth', () => {
 
   const reset = () => {
     setToken('')
-    setLoggedIn(false)
+    LocalStorage.remove('auth.loggedIn')
     resetUser()
     resetDomains()
     resetScopes()
@@ -166,11 +166,6 @@ export const useAuthStore = defineStore('auth', () => {
     } catch (error) {
       uiStore.notifyError(error)
     }
-  }
-
-  const setLoggedIn = (value) => {
-    loggedIn.value = value
-    LocalStorage.set('auth.loggedIn', loggedIn.value)
   }
 
   const setUser = (value) => {

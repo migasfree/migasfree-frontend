@@ -5,6 +5,7 @@ import { stringify } from 'qs'
 
 import { gettext } from 'boot/gettext'
 import { useAuthStore } from 'stores/auth'
+import { MIGASFREE_SERVER } from '../config/app.conf.js'
 
 const isPublicApiUrl = (url, baseURL) => {
   if (!url || typeof url !== 'string') return false
@@ -45,7 +46,7 @@ const api = axios.create({
   paramsSerializer: {
     serialize: serializeParams,
   },
-  baseURL: process.env.MIGASFREE_SERVER || 'http://localhost',
+  baseURL: MIGASFREE_SERVER,
 })
 
 const getAcceptLanguage = (lang) => {

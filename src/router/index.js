@@ -48,6 +48,12 @@ export default route(function (/* { store, ssrContext } */) {
         return { name: 'login', query: { nextUrl: to.fullPath } }
       }
     }
+
+    if (to.matched.some((item) => item.meta.requiresSuperuser)) {
+      if (!authStore.user?.is_superuser) {
+        return { name: 'home' }
+      }
+    }
   })
 
   // Catch chunk load errors (e.g. when there has been a deployment and hashes change)
