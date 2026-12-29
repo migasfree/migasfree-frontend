@@ -107,8 +107,8 @@ export default defineConfig((ctx) => {
       // exclude: [],
       // cache: false,
       // rawEsbuildEslintOptions: {},
-      warnings: false,
-      errors: false,
+      warnings: true,
+      errors: true,
     },
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-file#framework

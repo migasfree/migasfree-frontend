@@ -103,5 +103,30 @@ describe('useCopyPaste composable', () => {
 
       expect(mockNotifyError).toHaveBeenCalledWith('Invalid callback function')
     })
+
+    it('rejects invalid or path-traversal model keys from clipboard', async () => {
+      const originalClipboard = navigator.clipboard
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: {
+          readText: vi.fn().mockResolvedValueOnce(
+            JSON.stringify({
+              '../../rest-auth/user': [1],
+            }),
+          ),
+        },
+      })
+
+      const cb = vi.fn()
+      await copyPaste.pasteList(cb)
+
+      expect(mockApiGet).not.toHaveBeenCalled()
+      expect(cb).not.toHaveBeenCalled()
+
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: originalClipboard,
+      })
+    })
   })
 })

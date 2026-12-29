@@ -76,6 +76,15 @@ export default function useCopyPaste() {
       if (typeof data !== 'object' || data == null) return
 
       const model = Object.keys(data)[0]
+      if (
+        !model ||
+        !/^[a-z0-9/-]+$/i.test(model) ||
+        model.startsWith('/') ||
+        model.endsWith('/') ||
+        model.includes('//')
+      ) {
+        return
+      }
       const items = Array.isArray(data[model]) ? data[model] : []
       const numberIds = items.filter((id) => typeof id === 'number')
 

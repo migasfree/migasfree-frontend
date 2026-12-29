@@ -2,6 +2,8 @@ import { describe, it, expect } from 'vitest'
 import {
   abbreviateNumber,
   arrayToTree,
+  humanizeCount,
+  isHtmlString,
   pluralize,
   safeHref,
 } from 'src/utils/format'
@@ -101,6 +103,47 @@ describe('format utils', () => {
       expect(safeHref('//evil.example/x')).toBeUndefined()
       expect(safeHref('')).toBeUndefined()
       expect(safeHref(null)).toBeUndefined()
+    })
+  })
+
+  describe('humanizeCount', () => {
+    it('returns empty string for null or undefined', () => {
+      expect(humanizeCount(null)).toBe('')
+      expect(humanizeCount(undefined)).toBe('')
+    })
+
+    it('returns stringified value for NaN', () => {
+      expect(humanizeCount('abc')).toBe('abc')
+    })
+
+    it('formats thousands, millions, and billions', () => {
+      expect(humanizeCount(15400)).toBe('15.4k')
+      expect(humanizeCount(10000)).toBe('10k')
+      expect(humanizeCount(9360527)).toBe('9.36M')
+      expect(humanizeCount(2500000000)).toBe('2.5B')
+      expect(humanizeCount(-15400)).toBe('-15.4k')
+    })
+
+    it('formats smaller numbers via locale string', () => {
+      expect(humanizeCount(42)).toBe((42).toLocaleString())
+      expect(humanizeCount(9999)).toBe((9999).toLocaleString())
+    })
+  })
+
+  describe('isHtmlString', () => {
+    it('detects html documents regardless of case or leading whitespace', () => {
+      expect(isHtmlString('<!DOCTYPE html><html><body>x</body></html>')).toBe(
+        true,
+      )
+      expect(isHtmlString('  <!doctype   HTML>')).toBe(true)
+      expect(isHtmlString('<html lang="es">')).toBe(true)
+    })
+
+    it('returns false for non-html strings and non-strings', () => {
+      expect(isHtmlString('{"detail":"error"}')).toBe(false)
+      expect(isHtmlString('plain text error')).toBe(false)
+      expect(isHtmlString(null)).toBe(false)
+      expect(isHtmlString({})).toBe(false)
     })
   })
 })

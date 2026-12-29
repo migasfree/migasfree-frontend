@@ -6,6 +6,7 @@ import { stringify } from 'qs'
 import { gettext } from 'boot/gettext'
 import { useAuthStore } from 'stores/auth'
 import { MIGASFREE_SERVER } from '../config/app.conf.js'
+import { isHtmlString } from '../utils/format.js'
 
 const isPublicApiUrl = (url, baseURL) => {
   if (!url || typeof url !== 'string') return false
@@ -267,9 +268,7 @@ export default boot(({ app, router, store }) => {
               error.message || gettext.$gettext('An unexpected error occurred')
 
             // If the response is HTML, we avoid showing the raw content
-            const isHtml =
-              typeof data === 'string' &&
-              /<\s*(!doctype\s+)?html[\s>]/i.test(data)
+            const isHtml = isHtmlString(data)
 
             if (isHtml) {
               caption = gettext.$gettext(

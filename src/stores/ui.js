@@ -5,6 +5,7 @@ import { scroll, Notify } from 'quasar'
 import { appIcon } from 'composables/element'
 import { gettext } from 'boot/gettext'
 import { MIGASFREE_SERVER } from '../config/app.conf.js'
+import { isHtmlString } from '../utils/format.js'
 
 export const useUiStore = defineStore('ui', () => {
   const isLoading = ref(false)
@@ -59,8 +60,7 @@ export const useUiStore = defineStore('ui', () => {
     const data = error?.response?.data
     if (data) {
       if (typeof data === 'string') {
-        const isHtml = /<\s*(!doctype\s+)?html[\s>]/i.test(data)
-        if (!isHtml) {
+        if (!isHtmlString(data)) {
           message = data
         }
       } else if (typeof data === 'object' && Object.keys(data).length) {

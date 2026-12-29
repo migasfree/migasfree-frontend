@@ -115,7 +115,6 @@ let recentlyWasMiniTimer = null
 
 const setGroupRef = (index, el) => {
   if (el) {
-    /* eslint-disable-next-line security/detect-object-injection */
     groupRefs[index] = el
   }
 }
@@ -174,7 +173,7 @@ const findActiveGroupIndex = () => {
   if (!route.name) return -1
   const menuItems = items.value
   for (let i = 0; i < menuItems.length; i++) {
-    const group = menuItems[i] // eslint-disable-line security/detect-object-injection
+    const group = menuItems[i]
     if (group.options.some((opt) => isActiveRoute(opt.to))) {
       return i
     }

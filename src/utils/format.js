@@ -150,3 +150,18 @@ export function safeHref(url) {
   }
   return undefined
 }
+
+/**
+ * Checks whether a string looks like an HTML document response (O(1), no regex).
+ * @param {unknown} value
+ * @returns {boolean}
+ */
+export function isHtmlString(value) {
+  if (typeof value !== 'string') return false
+  const head = value.trimStart().slice(0, 64).toLowerCase()
+  return (
+    head.startsWith('<html') ||
+    (head.startsWith('<!doctype') &&
+      head.slice(9).trimStart().startsWith('html'))
+  )
+}

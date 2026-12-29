@@ -50,6 +50,11 @@ export default [
       'vue/no-reserved-component-names': 'off',
       'vue/valid-attribute-name': 'off',
 
+      // Disabled after manual audit of object/bracket sinks: produces ~90 false positives
+      // on trusted maps, fixed key lists, and hasOwnProperty-guarded lookups.
+      // High-signal security rules (unsafe-regex, non-literal-regexp, eval, child-process, etc.) remain enabled.
+      'security/detect-object-injection': 'off',
+
       // allow debugger during development only
       'no-debugger': process.env.NODE_ENV === 'production' ? 'error' : 'off',
     },

@@ -341,7 +341,6 @@ const filterHandlers = {
 }
 
 const handleFilterChange = (filterName, value) => {
-  /* eslint-disable-next-line security/detect-object-injection */
   const handler = filterHandlers[filterName]
   if (handler) handler(value)
 }
@@ -420,18 +419,15 @@ const loadFilter = async (endpoint, filterKey, queryParam) => {
 
   try {
     const { data } = await smartRequest(endpoint)
-    /* eslint-disable-next-line security/detect-object-injection */
+
     tableFilters[filterKey].items.push(...data.results)
 
     if (
       queryParam &&
       ALLOWED_QUERY_PARAMS.has(queryParam) &&
-      /* eslint-disable-next-line security/detect-object-injection */
       route.query[queryParam]
     ) {
-      /* eslint-disable-next-line security/detect-object-injection */
       tableFilters[filterKey].selected = tableFilters[filterKey].items.find(
-        /* eslint-disable-next-line security/detect-object-injection */
         (x) => x.id == route.query[queryParam],
       )
     }

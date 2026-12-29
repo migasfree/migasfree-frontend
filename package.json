@@ -17,7 +17,7 @@
   },
   "private": true,
   "scripts": {
-    "lint": "eslint -c ./eslint.config.js \"./src*/**/*.{js,cjs,mjs,ts,vue}\"",
+    "lint": "eslint --max-warnings 0 -c ./eslint.config.js \"./src*/**/*.{js,cjs,mjs,ts,vue}\"",
     "format": "prettier --write \"**/*.{js,vue,css,html,md,json}\" --ignore-path .gitignore",
     "format:check": "prettier --check . --ignore-path .gitignore",
     "test": "vitest run",

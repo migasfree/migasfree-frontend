@@ -289,8 +289,15 @@ export const useElement = () => {
     return `mdi-cpu-${value}-bit`
   }
 
-  const chunk = (str, n) =>
-    str.match(new RegExp(`.{1,${Number(n)}}`, 'g')) || []
+  const chunk = (str, n) => {
+    const size = Number(n)
+    if (!str || !Number.isInteger(size) || size <= 0) return []
+    const result = []
+    for (let i = 0; i < str.length; i += size) {
+      result.push(str.slice(i, i + size))
+    }
+    return result
+  }
 
   const humanMacAddress = (value) => {
     if (!value) return ''
